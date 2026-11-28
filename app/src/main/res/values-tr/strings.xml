@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">Wallet\'ı Aç</string>
+    <string name="biometric_unlock_subtitle">Açmak için biyometrik bilgilerinizi doğrulayın</string>
+
+    <string name="pass_imported">Kart içe aktarıldı</string>
+    <string name="unsupported_pass_format">Desteklenmeyen kart biçimi</string>
+    <string name="invalid_pkpass_file">Geçersiz .pkpass dosyası</string>
+
+    <string name="action_delete">Sil</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_export">Dışa Aktar</string>
+    <string name="action_restore">Geri Yükle</string>
+    <string name="action_copied">Kopyalandı</string>
+    <string name="action_copy_number">Numarayı Kopyala</string>
+    <string name="action_copy_code">Kodu Kopyala</string>
+    <string name="action_copy_id">Kimlik No Kopyala</string>
+    <string name="action_mask">Gizle</string>
+    <string name="action_reveal">Göster</string>
+    <string name="action_show_barcode">Barkodu Göster</string>
+    <string name="action_mark_active">Aktif İşaretle</string>
+    <string name="action_mark_redeemed">Kullanıldı İşaretle</string>
+    <string name="action_save_card">Kartı Kaydet</string>
+    <string name="action_update_card">Kartı Güncelle</string>
+    <string name="action_save_pass">Bileti Kaydet</string>
+    <string name="action_update_pass">Bileti Güncelle</string>
+    <string name="action_save_identity">Kimliği Kaydet</string>
+    <string name="action_update_identity">Kimliği Güncelle</string>
+
+    <string name="cd_settings">Ayarlar</string>
+    <string name="cd_add">Ekle</string>
+    <string name="cd_timeline">Zaman Çizelgesi</string>
+    <string name="cd_clear">Temizle</string>
+    <string name="cd_back">Geri</string>
+    <string name="cd_remove">Kaldır</string>
+    <string name="cd_scan">Tara</string>
+    <string name="cd_full_image">Tam Görsel</string>
+    <string name="cd_side_image">%1$s Görseli</string>
+
+    <string name="tab_payments">Ödemeler</string>
+    <string name="tab_cards">Kartlar</string>
+    <string name="tab_passes">Biletler</string>
+    <string name="tab_identity">Kimlik</string>
+
+    <string name="delete_dialog_title">Silinsin mi?</string>
+    <string name="delete_card_title">Kart Silinsin mi?</string>
+    <string name="delete_pass_title">Bilet Silinsin mi?</string>
+    <string name="delete_identity_title">Kimlik Kartı Silinsin mi?</string>
+    <string name="delete_confirm_message">\"%1$s\" öğesini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
+
+    <string name="search_cards_hint">Kartlarda ara...</string>
+    <string name="search_passes_hint">Biletlerde ara...</string>
+    <string name="search_identities_hint">Kimliklerde ara...</string>
+
+    <string name="filter_all">TÜMÜ</string>
+    <string name="pass_cat_loyalty">SADAKAT</string>
+    <string name="pass_cat_gift_card">HEDİYE KARTI</string>
+    <string name="pass_cat_offer">TEKLİF</string>
+    <string name="pass_cat_event_ticket">ETKİNLİK</string>
+    <string name="pass_cat_boarding_pass">BİNİŞ KARTI</string>
+    <string name="pass_cat_transit">ULAŞIM</string>
+    <string name="pass_cat_generic">GENEL</string>
+
+    <string name="empty_cards">Henüz kredi veya banka kartı yok.\nEklemek için \'+\' simgesine dokunun.</string>
+    <string name="empty_cards_search">Kart bulunamadı.</string>
+    <string name="empty_passes">Henüz bilet eklenmedi.\nEklemek için \'+\' simgesine dokunun.</string>
+    <string name="empty_passes_search">Bilet bulunamadı.</string>
+    <string name="empty_identities">Henüz kimlik kartı yok.\nEklemek için \'+\' simgesine dokunun.</string>
+    <string name="empty_identities_search">Kimlik kartı bulunamadı.</string>
+
+    <string name="title_settings">Ayarlar</string>
+    <string name="title_add_payment">Kart Ekle</string>
+    <string name="title_edit_card">Kartı Düzenle</string>
+    <string name="title_add_pass">Bilet Ekle</string>
+    <string name="title_edit_pass">Bileti Düzenle</string>
+    <string name="title_add_identity">Kimlik Ekle</string>
+    <string name="title_edit_identity">Kimliği Düzenle</string>
+    <string name="title_card_details">Kart Detayları</string>
+
+    <string name="section_startup_layout">Başlangıç ve Düzen</string>
+    <string name="setting_auth_screen">Doğrulama Ekranı</string>
+    <string name="setting_auth_subtitle">Uygulama açılışında biyometri iste</string>
+    <string name="setting_default_screen">Varsayılan Ekran</string>
+    <string name="section_appearance">Görünüm</string>
+    <string name="setting_app_theme">Uygulama Teması</string>
+    <string name="dialog_choose_theme">Tema Seç</string>
+    <string name="option_follow_system">Sistemi Takip Et</string>
+    <string name="option_dark">Koyu</string>
+    <string name="option_light">Açık</string>
+    <string name="setting_language">Dil</string>
+    <string name="dialog_choose_language">Dil Seç</string>
+    <string name="section_data_management">Veri Yönetimi</string>
+    <string name="setting_create_backup">Yedek Oluştur</string>
+    <string name="setting_create_backup_subtitle">Verilerinizin şifreli bir kopyasını kaydedin</string>
+    <string name="setting_restore_backup">Yedekten Geri Yükle</string>
+    <string name="setting_restore_backup_subtitle">Mevcut verileri bir yedek dosyasıyla değiştirin</string>
+    <string name="setting_trademark_notice">Ticari Marka Bildirimi</string>
+    <string name="setting_trademark_subtitle">Kart ağı logoları sahiplerinin ticari markalarıdır</string>
+    <string name="dialog_trademark_title">Ticari Marka Adil Kullanım Bildirimi</string>
+    <string name="dialog_trademark_body">Bu uygulamada gösterilen Visa, Mastercard, RuPay, American Express ve Discover logoları kendi sahiplerinin tescilli ticari markalarıdır.\n\nBu logolar yalnızca kart ağını tanımlamak için kullanılır.\n\nBu uygulama bu şirketlerden herhangi biriyle bağlantılı değildir veya desteklenmemektedir.</string>
+    <string name="section_about">Hakkında</string>
+    <string name="setting_report_error">Hata Bildir</string>
+    <string name="setting_report_error_subtitle">Bir hata mı buldunuz? GitHub\'da bize bildirin.</string>
+
+    <string name="dialog_export_title">Şifreli Yedeği Dışa Aktar</string>
+    <string name="dialog_export_message">Bu yedek dosyasını şifrelemek için bir parola girin:</string>
+    <string name="dialog_restore_title">Yedeği Geri Yükle</string>
+    <string name="dialog_restore_message">Bu yedeği şifrelemek için kullanılan parolayı girin:</string>
+    <string name="field_password">Parola</string>
+    <string name="progress_processing_backup">Şifreli yedek işleniyor...</string>
+    <string name="error_open_output_file">Çıkış dosyası açılamıyor</string>
+    <string name="error_read_backup_file">Yedek dosyası okunamıyor</string>
+    <string name="error_unknown">Bilinmeyen hata</string>
+    <string name="toast_backup_exported">Yedek başarıyla dışa aktarıldı</string>
+    <string name="toast_export_failed">Dışa aktarma başarısız: %1$s</string>
+    <string name="toast_restore_failed">Geri yükleme başarısız: %1$s</string>
+    <string name="toast_backup_restored">Yedek başarıyla geri yüklendi!</string>
+    <string name="toast_incorrect_password">Yanlış parola veya bozuk dosya</string>
+
+    <string name="toast_copied">%1$s kopyalandı</string>
+    <string name="toast_barcode_copied">Barkod değeri kopyalandı</string>
+    <string name="toast_id_copied">Kimlik numarası kopyalandı</string>
+    <string name="toast_decrypt_pdf_failed">PDF belgesinin şifresi çözülemedi</string>
+    <string name="toast_cannot_open_pdf">PDF belgesi açılamıyor</string>
+
+    <string name="section_financial_details">FİNANSAL DETAYLAR</string>
+    <string name="section_pass_details">BİLET DETAYLARI</string>
+    <string name="section_identity_details">KİMLİK DETAYLARI</string>
+    <string name="section_attachments">EKLER</string>
+    <string name="section_color_theme">RENK TEMASI</string>
+    <string name="section_card_network">KART AĞI</string>
+    <string name="section_pass_color">BİLET RENGİ</string>
+    <string name="section_pass_type">BİLET TÜRÜ</string>
+    <string name="section_barcode_format">BARKOD BİÇİMİ</string>
+    <string name="section_id_card_type">KİMLİK KARTI TÜRÜ</string>
+
+    <string name="detail_cardholder">Kart Sahibi</string>
+    <string name="detail_expires">Son Kullanma</string>
+    <string name="detail_network">Ağ</string>
+    <string name="detail_issuer">Kurum</string>
+    <string name="detail_note">Not</string>
+    <string name="detail_organization">Kuruluş</string>
+    <string name="detail_barcode_value">Barkod Değeri</string>
+    <string name="detail_format">Biçim</string>
+    <string name="detail_alt_text">Alt Metin</string>
+    <string name="detail_pass_type">Bilet Türü</string>
+    <string name="detail_description">Açıklama</string>
+    <string name="detail_relevant_date">İlgili Tarih</string>
+    <string name="detail_name">Ad Soyad</string>
+    <string name="detail_id_type">Kimlik Türü</string>
+
+    <string name="label_card_default">Kart</string>
+    <string name="label_front">Ön</string>
+    <string name="label_back">Arka</string>
+    <string name="label_tap_to_open_doc">Belgeyi açmak için dokunun</string>
+    <string name="attachment_front_attached">Ön Yüz Eklendi</string>
+    <string name="attachment_front_image">Ön Görsel</string>
+    <string name="attachment_back_attached">Arka Yüz Eklendi</string>
+    <string name="attachment_back_image">Arka Görsel</string>
+    <string name="attachment_pdf_attached">PDF Eklendi</string>
+    <string name="attachment_attach_pdf">PDF Belgesi Ekle</string>
+
+    <string name="camera_permission_required">Tarama için kamera izni gerekiyor</string>
+
+    <string name="preview_card_name">KART ADI</string>
+    <string name="preview_organization_name">KURULUŞ ADI</string>
+    <string name="preview_full_name">AD SOYAD</string>
+
+    <string name="field_additional_note">Ek Not (isteğe bağlı)</string>
+    <string name="field_cardholder_name">Kart Adı</string>
+    <string name="field_card_number">Kart Numarası</string>
+    <string name="label_allow_long_number">16 haneden fazlasına izin ver (19\'a kadar)</string>
+    <string name="field_expiry">Son Kullanma</string>
+    <string name="field_issuer">Kurum</string>
+    <string name="field_pass_name">Bilet Adı</string>
+    <string name="field_code_value">Kod Değeri</string>
+    <string name="field_full_name">Ad Soyad</string>
+    <string name="field_id_number">Kimlik Numarası</string>
+
+    <string name="field_origin_code">Kalkış Kodu</string>
+    <string name="field_dest_code">Varış Kodu</string>
+    <string name="field_origin_city">Kalkış Şehri</string>
+    <string name="field_dest_city">Varış Şehri</string>
+    <string name="field_dep_terminal">Kalkış Term.</string>
+    <string name="field_arr_terminal">Varış Term.</string>
+    <string name="field_carrier">Taşıyıcı</string>
+    <string name="field_flight_num">Uçuş #</string>
+    <string name="field_gate">Kapı</string>
+    <string name="field_seat">Koltuk</string>
+    <string name="field_group">Grup</string>
+    <string name="field_boarding">Biniş</string>
+    <string name="field_passenger_name">Yolcu Adı</string>
+    <string name="field_cabin_class">Kabin Sınıfı</string>
+    <string name="field_confirmation_pnr">Onay / PNR Kodu</string>
+
+    <string name="field_venue_name">Mekan Adı</string>
+    <string name="field_venue_address">Mekan Adresi (isteğe bağlı)</string>
+    <string name="field_section">Bölüm</string>
+    <string name="field_row">Sıra</string>
+    <string name="field_holder_name">Sahip Adı</string>
+    <string name="field_ticket_type">Bilet Türü</string>
+    <string name="field_ticket_number">Bilet Numarası</string>
+    <string name="field_confirmation">Onay</string>
+
+    <string name="field_balance">Bakiye</string>
+    <string name="field_currency">Para Birimi</string>
+
+    <string name="field_account_name">Hesap Adı</string>
+    <string name="field_account_id">Hesap ID</string>
+    <string name="field_points">Puanlar</string>
+    <string name="field_points_label">Puan Etiketi</string>
+    <string name="field_second_points">İkincil Puanlar</string>
+    <string name="field_second_label">İkincil Etiket</string>
+    <string name="field_membership_tier">Üyelik Seviyesi</string>
+
+    <string name="field_trip_type">Yolculuk Türü</string>
+    <string name="field_origin_station">Kalkış İstasyonu</string>
+    <string name="field_dest_station">Varış İstasyonu</string>
+    <string name="field_code">Kod</string>
+    <string name="field_zone">Bölge</string>
+    <string name="field_fare">Ücret</string>
+
+    <string name="field_offer_headline">Teklif Başlığı</string>
+    <string name="field_promo_code">Promosyon Kodu</string>
+    <string name="field_channel">Kanal</string>
+    <string name="field_valid_from">Başlangıç (isteğe bağlı)</string>
+    <string name="field_terms">Şartlar ve Koşullar (isteğe bağlı)</string>
+
+    <string name="label_additional_info">Ek Bilgiler</string>
+    <string name="field_card_title_event">Başlık / Program / Etkinlik Adı</string>
+    <string name="field_barcode_alt_text">Barkod Alt Metni (isteğe bağlı)</string>
+    <string name="field_description_note">Açıklama / Alt Başlık / Not</string>
+    <string name="field_date_validity">Tarih / Geçerlilik (isteğe bağlı)</string>
+
+    <string name="id_type_passport">Pasaport</string>
+    <string name="id_type_drivers_license">Ehliyet</string>
+    <string name="id_type_national_id">Kimlik Kartı</string>
+    <string name="id_type_other">Diğer</string>
+
+    <string name="pass_sub_boarding_pass">Biniş kartı</string>
+    <string name="pass_sub_event_ticket">Etkinlik bileti</string>
+    <string name="pass_sub_gift_card">Hediye kartı</string>
+    <string name="pass_sub_loyalty_card">Sadakat kartı</string>
+    <string name="pass_sub_transit_pass">Ulaşım kartı</string>
+    <string name="pass_sub_offer">Teklif</string>
+    <string name="pass_sub_pass">Bilet</string>
+
+    <string name="badge_redeemed">KULLANILDI</string>
+
+</resources>

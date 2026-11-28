@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">Разблокировать Wallet</string>
+    <string name="biometric_unlock_subtitle">Подтвердите биометрию для входа</string>
+
+    <string name="pass_imported">Пропуск импортирован</string>
+    <string name="unsupported_pass_format">Неподдерживаемый формат пропуска</string>
+    <string name="invalid_pkpass_file">Неверный файл .pkpass</string>
+
+    <string name="action_delete">Удалить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_export">Экспорт</string>
+    <string name="action_restore">Восстановить</string>
+    <string name="action_copied">Скопировано</string>
+    <string name="action_copy_number">Копировать номер</string>
+    <string name="action_copy_code">Копировать код</string>
+    <string name="action_copy_id">Копировать номер ID</string>
+    <string name="action_mask">Скрыть</string>
+    <string name="action_reveal">Показать</string>
+    <string name="action_show_barcode">Показать штрихкод</string>
+    <string name="action_mark_active">Отметить активным</string>
+    <string name="action_mark_redeemed">Отметить использованным</string>
+    <string name="action_save_card">Сохранить карту</string>
+    <string name="action_update_card">Обновить карту</string>
+    <string name="action_save_pass">Сохранить пропуск</string>
+    <string name="action_update_pass">Обновить пропуск</string>
+    <string name="action_save_identity">Сохранить документ</string>
+    <string name="action_update_identity">Обновить документ</string>
+
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_add">Добавить</string>
+    <string name="cd_timeline">Хронология</string>
+    <string name="cd_clear">Очистить</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_remove">Удалить</string>
+    <string name="cd_scan">Сканировать</string>
+    <string name="cd_full_image">Полное изображение</string>
+    <string name="cd_side_image">Изображение (%1$s)</string>
+
+    <string name="tab_payments">Карты</string>
+    <string name="tab_cards">Карты</string>
+    <string name="tab_passes">Пропуска</string>
+    <string name="tab_identity">Документы</string>
+
+    <string name="delete_dialog_title">Удалить?</string>
+    <string name="delete_card_title">Удалить карту?</string>
+    <string name="delete_pass_title">Удалить пропуск?</string>
+    <string name="delete_identity_title">Удалить документ?</string>
+    <string name="delete_confirm_message">Вы уверены, что хотите удалить «%1$s»? Это действие нельзя отменить.</string>
+
+    <string name="search_cards_hint">Поиск карт...</string>
+    <string name="search_passes_hint">Поиск пропусков...</string>
+    <string name="search_identities_hint">Поиск документов...</string>
+
+    <string name="filter_all">ВСЕ</string>
+    <string name="pass_cat_loyalty">ЛОЯЛЬНОСТЬ</string>
+    <string name="pass_cat_gift_card">ПОДАРОЧНАЯ</string>
+    <string name="pass_cat_offer">СКИДКА</string>
+    <string name="pass_cat_event_ticket">БИЛЕТ</string>
+    <string name="pass_cat_boarding_pass">ПОСАДОЧНЫЙ</string>
+    <string name="pass_cat_transit">ТРАНСПОРТ</string>
+    <string name="pass_cat_generic">ОБЩИЙ</string>
+
+    <string name="empty_cards">Пока нет банковских карт.\nНажмите \'+\', чтобы добавить.</string>
+    <string name="empty_cards_search">Карты не найдены.</string>
+    <string name="empty_passes">Пока нет пропусков.\nНажмите \'+\', чтобы добавить.</string>
+    <string name="empty_passes_search">Пропуска не найдены.</string>
+    <string name="empty_identities">Пока нет документов.\nНажмите \'+\', чтобы добавить.</string>
+    <string name="empty_identities_search">Документы не найдены.</string>
+
+    <string name="title_settings">Настройки</string>
+    <string name="title_add_payment">Добавить карту</string>
+    <string name="title_edit_card">Изменить карту</string>
+    <string name="title_add_pass">Добавить пропуск</string>
+    <string name="title_edit_pass">Изменить пропуск</string>
+    <string name="title_add_identity">Добавить документ</string>
+    <string name="title_edit_identity">Изменить документ</string>
+    <string name="title_card_details">Данные карты</string>
+
+    <string name="section_startup_layout">Запуск и макет</string>
+    <string name="setting_auth_screen">Экран блокировки</string>
+    <string name="setting_auth_subtitle">Запрашивать биометрию при запуске</string>
+    <string name="setting_default_screen">Экран по умолчанию</string>
+    <string name="section_appearance">Внешний вид</string>
+    <string name="setting_app_theme">Тема приложения</string>
+    <string name="dialog_choose_theme">Выберите тему</string>
+    <string name="option_follow_system">Как в системе</string>
+    <string name="option_dark">Тёмная</string>
+    <string name="option_light">Светлая</string>
+    <string name="setting_language">Язык</string>
+    <string name="dialog_choose_language">Выберите язык</string>
+    <string name="section_data_management">Управление данными</string>
+    <string name="setting_create_backup">Создать резервную копию</string>
+    <string name="setting_create_backup_subtitle">Сохранить зашифрованную копию данных</string>
+    <string name="setting_restore_backup">Восстановить из копии</string>
+    <string name="setting_restore_backup_subtitle">Заменить текущие данные из файла копии</string>
+    <string name="setting_trademark_notice">Товарные знаки</string>
+    <string name="setting_trademark_subtitle">Логотипы платёжных систем принадлежат их владельцам</string>
+    <string name="dialog_trademark_title">Уведомление о товарных знаках</string>
+    <string name="dialog_trademark_body">Логотипы Visa, Mastercard, RuPay, American Express и Discover, отображаемые в приложении, являются зарегистрированными товарными знаками их владельцев.\n\nОни используются исключительно для обозначения платёжной системы.\n\nЭто приложение не связано с этими компаниями и не спонсируется ими.</string>
+    <string name="section_about">О приложении</string>
+    <string name="setting_report_error">Сообщить об ошибке</string>
+    <string name="setting_report_error_subtitle">Нашли ошибку? Сообщите нам на GitHub.</string>
+
+    <string name="dialog_export_title">Экспорт зашифрованной копии</string>
+    <string name="dialog_export_message">Введите пароль для шифрования резервной копии:</string>
+    <string name="dialog_restore_title">Восстановить копию</string>
+    <string name="dialog_restore_message">Введите пароль, использованный для шифрования копии:</string>
+    <string name="field_password">Пароль</string>
+    <string name="progress_processing_backup">Обработка зашифрованной копии...</string>
+    <string name="error_open_output_file">Не удалось открыть выходной файл</string>
+    <string name="error_read_backup_file">Не удалось прочитать файл копии</string>
+    <string name="error_unknown">Неизвестная ошибка</string>
+    <string name="toast_backup_exported">Резервная копия экспортирована</string>
+    <string name="toast_export_failed">Ошибка экспорта: %1$s</string>
+    <string name="toast_restore_failed">Ошибка восстановления: %1$s</string>
+    <string name="toast_backup_restored">Копия успешно восстановлена!</string>
+    <string name="toast_incorrect_password">Неверный пароль или повреждённый файл</string>
+
+    <string name="toast_copied">%1$s скопирован</string>
+    <string name="toast_barcode_copied">Значение штрихкода скопировано</string>
+    <string name="toast_id_copied">Номер ID скопирован</string>
+    <string name="toast_decrypt_pdf_failed">Не удалось расшифровать PDF</string>
+    <string name="toast_cannot_open_pdf">Не удалось открыть PDF</string>
+
+    <string name="section_financial_details">ФИНАНСОВЫЕ ДАННЫЕ</string>
+    <string name="section_pass_details">ДАННЫЕ ПРОПУСКА</string>
+    <string name="section_identity_details">ДАННЫЕ ДОКУМЕНТА</string>
+    <string name="section_attachments">ВЛОЖЕНИЯ</string>
+    <string name="section_color_theme">ЦВЕТОВАЯ ТЕМА</string>
+    <string name="section_card_network">ПЛАТЁЖНАЯ СИСТЕМА</string>
+    <string name="section_pass_color">ЦВЕТ ПРОПУСКА</string>
+    <string name="section_pass_type">ТИП ПРОПУСКА</string>
+    <string name="section_barcode_format">ФОРМАТ ШТРИХКОДА</string>
+    <string name="section_id_card_type">ТИП ДОКУМЕНТА</string>
+
+    <string name="detail_cardholder">Владелец</string>
+    <string name="detail_expires">Срок</string>
+    <string name="detail_network">Система</string>
+    <string name="detail_issuer">Эмитент</string>
+    <string name="detail_note">Заметка</string>
+    <string name="detail_organization">Организация</string>
+    <string name="detail_barcode_value">Штрихкод</string>
+    <string name="detail_format">Формат</string>
+    <string name="detail_alt_text">Альт. текст</string>
+    <string name="detail_pass_type">Тип пропуска</string>
+    <string name="detail_description">Описание</string>
+    <string name="detail_relevant_date">Дата</string>
+    <string name="detail_name">Имя</string>
+    <string name="detail_id_type">Тип документа</string>
+
+    <string name="label_card_default">Карта</string>
+    <string name="label_front">Лицевая</string>
+    <string name="label_back">Оборотная</string>
+    <string name="label_tap_to_open_doc">Нажмите, чтобы открыть</string>
+    <string name="attachment_front_attached">Лицевая прикреплена</string>
+    <string name="attachment_front_image">Лицевая сторона</string>
+    <string name="attachment_back_attached">Оборотная прикреплена</string>
+    <string name="attachment_back_image">Оборотная сторона</string>
+    <string name="attachment_pdf_attached">PDF прикреплён</string>
+    <string name="attachment_attach_pdf">Прикрепить PDF</string>
+
+    <string name="camera_permission_required">Для сканирования нужен доступ к камере</string>
+
+    <string name="preview_card_name">ИМЯ НА КАРТЕ</string>
+    <string name="preview_organization_name">ОРГАНИЗАЦИЯ</string>
+    <string name="preview_full_name">ПОЛНОЕ ИМЯ</string>
+
+    <string name="field_additional_note">Доп. заметка (необязательно)</string>
+    <string name="field_cardholder_name">Название карты</string>
+    <string name="field_card_number">Номер карты</string>
+    <string name="label_allow_long_number">Разрешить &gt;16 цифр (до 19)</string>
+    <string name="field_expiry">Срок</string>
+    <string name="field_issuer">Банк / Эмитент</string>
+    <string name="field_pass_name">Название пропуска</string>
+    <string name="field_code_value">Значение кода</string>
+    <string name="field_full_name">Полное имя</string>
+    <string name="field_id_number">Номер документа</string>
+
+    <string name="field_origin_code">Код вылета</string>
+    <string name="field_dest_code">Код прилёта</string>
+    <string name="field_origin_city">Город вылета</string>
+    <string name="field_dest_city">Город прилёта</string>
+    <string name="field_dep_terminal">Терм. вылета</string>
+    <string name="field_arr_terminal">Терм. прилёта</string>
+    <string name="field_carrier">Перевозчик</string>
+    <string name="field_flight_num">Рейс #</string>
+    <string name="field_gate">Выход</string>
+    <string name="field_seat">Место</string>
+    <string name="field_group">Группа</string>
+    <string name="field_boarding">Посадка</string>
+    <string name="field_passenger_name">Имя пассажира</string>
+    <string name="field_cabin_class">Класс</string>
+    <string name="field_confirmation_pnr">Код брони / PNR</string>
+
+    <string name="field_venue_name">Место проведения</string>
+    <string name="field_venue_address">Адрес (необязательно)</string>
+    <string name="field_section">Сектор</string>
+    <string name="field_row">Ряд</string>
+    <string name="field_holder_name">Владелец</string>
+    <string name="field_ticket_type">Тип билета</string>
+    <string name="field_ticket_number">Номер билета</string>
+    <string name="field_confirmation">Подтверждение</string>
+
+    <string name="field_balance">Баланс</string>
+    <string name="field_currency">Валюта</string>
+
+    <string name="field_account_name">Имя аккаунта</string>
+    <string name="field_account_id">ID аккаунта</string>
+    <string name="field_points">Баллы</string>
+    <string name="field_points_label">Подпись баллов</string>
+    <string name="field_second_points">Доп. баллы</string>
+    <string name="field_second_label">Доп. подпись</string>
+    <string name="field_membership_tier">Уровень</string>
+
+    <string name="field_trip_type">Тип поездки</string>
+    <string name="field_origin_station">Станция отпр.</string>
+    <string name="field_dest_station">Станция назн.</string>
+    <string name="field_code">Код</string>
+    <string name="field_zone">Зона</string>
+    <string name="field_fare">Тариф</string>
+
+    <string name="field_offer_headline">Заголовок акции</string>
+    <string name="field_promo_code">Промокод</string>
+    <string name="field_channel">Канал</string>
+    <string name="field_valid_from">Действует с (необяз.)</string>
+    <string name="field_terms">Условия (необяз.)</string>
+
+    <string name="label_additional_info">Доп. информация</string>
+    <string name="field_card_title_event">Название / Программа / Событие</string>
+    <string name="field_barcode_alt_text">Альт. текст кода (необяз.)</string>
+    <string name="field_description_note">Описание / Подзаголовок</string>
+    <string name="field_date_validity">Дата / Срок действия (необяз.)</string>
+
+    <string name="id_type_passport">Паспорт</string>
+    <string name="id_type_drivers_license">Вод. права</string>
+    <string name="id_type_national_id">Удостоверение</string>
+    <string name="id_type_other">Другое</string>
+
+    <string name="pass_sub_boarding_pass">Посадочный талон</string>
+    <string name="pass_sub_event_ticket">Билет на событие</string>
+    <string name="pass_sub_gift_card">Подарочная карта</string>
+    <string name="pass_sub_loyalty_card">Карта лояльности</string>
+    <string name="pass_sub_transit_pass">Проездной</string>
+    <string name="pass_sub_offer">Скидка</string>
+    <string name="pass_sub_pass">Пропуск</string>
+
+    <string name="badge_redeemed">ИСПОЛЬЗОВАН</string>
+
+</resources>

@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">வாலட்டைத் திற</string>
+    <string name="biometric_unlock_subtitle">திறக்க உங்கள் பயோமெட்ரிக் சான்றை உறுதிப்படுத்தவும்</string>
+
+    <string name="pass_imported">பாஸ் இறக்குமதி செய்யப்பட்டது</string>
+    <string name="unsupported_pass_format">ஆதரிக்கப்படாத பாஸ் வடிவம்</string>
+    <string name="invalid_pkpass_file">தவறான .pkpass கோப்பு</string>
+
+    <string name="action_delete">நீக்கு</string>
+    <string name="action_cancel">ரத்து செய்</string>
+    <string name="action_edit">திருத்து</string>
+    <string name="action_close">மூடு</string>
+    <string name="action_export">ஏற்றுமதி</string>
+    <string name="action_restore">மீட்டமை</string>
+    <string name="action_copied">நகலெடுக்கப்பட்டது</string>
+    <string name="action_copy_number">எண்ணை நகலெடு</string>
+    <string name="action_copy_code">குறியீட்டை நகலெடு</string>
+    <string name="action_copy_id">அடையாள எண்ணை நகலெடு</string>
+    <string name="action_mask">மறை</string>
+    <string name="action_reveal">காட்டு</string>
+    <string name="action_show_barcode">பார்கோடைக் காட்டு</string>
+    <string name="action_mark_active">செயலில் எனக் குறி</string>
+    <string name="action_mark_redeemed">பயன்படுத்தப்பட்டது எனக் குறி</string>
+    <string name="action_save_card">கார்டைச் சேமி</string>
+    <string name="action_update_card">கார்டைப் புதுப்பி</string>
+    <string name="action_save_pass">பாஸைச் சேமி</string>
+    <string name="action_update_pass">பாஸைப் புதுப்பி</string>
+    <string name="action_save_identity">அடையாளத்தைச் சேமி</string>
+    <string name="action_update_identity">அடையாளத்தைப் புதுப்பி</string>
+
+    <string name="cd_settings">அமைப்புகள்</string>
+    <string name="cd_add">சேர்</string>
+    <string name="cd_timeline">காலவரிசை</string>
+    <string name="cd_clear">அழி</string>
+    <string name="cd_back">பின்</string>
+    <string name="cd_remove">நீக்கு</string>
+    <string name="cd_scan">ஸ்கேன்</string>
+    <string name="cd_full_image">முழு படம்</string>
+    <string name="cd_side_image">%1$s படம்</string>
+
+    <string name="tab_payments">பணம்</string>
+    <string name="tab_cards">கார்டுகள்</string>
+    <string name="tab_passes">பாஸ்கள்</string>
+    <string name="tab_identity">அடையாளம்</string>
+
+    <string name="delete_dialog_title">நீக்கவா?</string>
+    <string name="delete_card_title">கார்டை நீக்கவா?</string>
+    <string name="delete_pass_title">பாஸை நீக்கவா?</string>
+    <string name="delete_identity_title">அடையாள அட்டையை நீக்கவா?</string>
+    <string name="delete_confirm_message">\"%1$s\" ஐ நிச்சயமாக நீக்க விரும்புகிறீர்களா? இதை மாற்ற முடியாது.</string>
+
+    <string name="search_cards_hint">கார்டுகளைத் தேடு...</string>
+    <string name="search_passes_hint">பாஸ்களைத் தேடு...</string>
+    <string name="search_identities_hint">அடையாளங்களைத் தேடு...</string>
+
+    <string name="filter_all">அனைத்தும்</string>
+    <string name="pass_cat_loyalty">லாயல்டி</string>
+    <string name="pass_cat_gift_card">பரிசு அட்டை</string>
+    <string name="pass_cat_offer">சலுகை</string>
+    <string name="pass_cat_event_ticket">நிகழ்வு டிக்கெட்</string>
+    <string name="pass_cat_boarding_pass">போர்டிங் பாஸ்</string>
+    <string name="pass_cat_transit">போக்குவரத்து</string>
+    <string name="pass_cat_generic">பொது</string>
+
+    <string name="empty_cards">கிரெடிட் அல்லது டெபிட் கார்டுகள் இல்லை.\nசேர்க்க \'+\' ஐத் தட்டவும்.</string>
+    <string name="empty_cards_search">கார்டுகள் எதுவும் இல்லை.</string>
+    <string name="empty_passes">பாஸ்கள் எதுவும் சேர்க்கப்படவில்லை.\nசேர்க்க \'+\' ஐத் தட்டவும்.</string>
+    <string name="empty_passes_search">பாஸ்கள் எதுவும் இல்லை.</string>
+    <string name="empty_identities">அடையாள அட்டைகள் எதுவும் இல்லை.\nசேர்க்க \'+\' ஐத் தட்டவும்.</string>
+    <string name="empty_identities_search">அடையாள அட்டைகள் எதுவும் இல்லை.</string>
+
+    <string name="title_settings">அமைப்புகள்</string>
+    <string name="title_add_payment">கார்டு சேர்</string>
+    <string name="title_edit_card">கார்டைத் திருத்து</string>
+    <string name="title_add_pass">பாஸ் சேர்</string>
+    <string name="title_edit_pass">பாஸைத் திருத்து</string>
+    <string name="title_add_identity">அடையாளம் சேர்</string>
+    <string name="title_edit_identity">அடையாளத்தைத் திருத்து</string>
+    <string name="title_card_details">கார்டு விவரங்கள்</string>
+
+    <string name="section_startup_layout">தொடக்கம் &amp; அமைப்பு</string>
+    <string name="setting_auth_screen">அங்கீகாரத் திரை</string>
+    <string name="setting_auth_subtitle">ஆப் தொடங்கும் போது பயோமெட்ரிக் தேவை</string>
+    <string name="setting_default_screen">இயல்புநிலைத் திரை</string>
+    <string name="section_appearance">தோற்றம்</string>
+    <string name="setting_app_theme">ஆப் தீம்</string>
+    <string name="dialog_choose_theme">தீமைத் தேர்ந்தெடு</string>
+    <string name="option_follow_system">கணினியைப் பின்பற்று</string>
+    <string name="option_dark">இருள்</string>
+    <string name="option_light">ஒளி</string>
+    <string name="setting_language">மொழி</string>
+    <string name="dialog_choose_language">மொழியைத் தேர்ந்தெடு</string>
+    <string name="section_data_management">தரவு மேலாண்மை</string>
+    <string name="setting_create_backup">காப்புப்பிரதி உருவாக்கு</string>
+    <string name="setting_create_backup_subtitle">உங்கள் தரவின் மறைகுறியாக்கப்பட்ட நகலைச் சேமி</string>
+    <string name="setting_restore_backup">காப்புப்பிரதியிலிருந்து மீட்டமை</string>
+    <string name="setting_restore_backup_subtitle">காப்புப்பிரதி கோப்பிலிருந்து தற்போதைய தரவை மாற்று</string>
+    <string name="setting_trademark_notice">வணிக முத்திரை அறிவிப்பு</string>
+    <string name="setting_trademark_subtitle">கார்டு நெட்வொர்க் லோகோக்கள் அவற்றின் உரிமையாளர்களின் முத்திரைகள்</string>
+    <string name="dialog_trademark_title">வணிக முத்திரை நியாயமான பயன்பாட்டு அறிவிப்பு</string>
+    <string name="dialog_trademark_body">இந்த பயன்பாட்டில் காட்டப்படும் Visa, Mastercard, RuPay, American Express மற்றும் Discover லோகோக்கள் அவற்றின் உரிமையாளர்களின் பதிவு செய்யப்பட்ட வணிக முத்திரைகள் ஆகும்.\n\nஇந்த லோகோக்கள் கார்டு நெட்வொர்க்கை அடையாளம் காண மட்டுமே பயன்படுத்தப்படுகின்றன.\n\nஇந்த பயன்பாடு இந்த நிறுவனங்களுடன் இணைக்கப்படவில்லை அல்லது நிதியுதவி பெறவில்லை.</string>
+    <string name="section_about">பற்றி</string>
+    <string name="setting_report_error">பிழையைப் புகாரளி</string>
+    <string name="setting_report_error_subtitle">பிழை கண்டறிந்தீர்களா? GitHub-ல் எங்களுக்குத் தெரியப்படுத்துங்கள்.</string>
+
+    <string name="dialog_export_title">மறைகுறியாக்கப்பட்ட காப்புப்பிரதி ஏற்றுமதி</string>
+    <string name="dialog_export_message">இந்த காப்புப்பிரதியை மறைகுறியாக்க கடவுச்சொல்லை உள்ளிடவும்:</string>
+    <string name="dialog_restore_title">காப்புப்பிரதியை மீட்டமை</string>
+    <string name="dialog_restore_message">இந்த காப்புப்பிரதியை மறைகுறியாக்கப் பயன்படுத்திய கடவுச்சொல்லை உள்ளிடவும்:</string>
+    <string name="field_password">கடவுச்சொல்</string>
+    <string name="progress_processing_backup">மறைகுறியாக்கப்பட்ட காப்புப்பிரதி செயலாக்கப்படுகிறது...</string>
+    <string name="error_open_output_file">வெளியீட்டு கோப்பைத் திறக்க முடியவில்லை</string>
+    <string name="error_read_backup_file">காப்புப்பிரதி கோப்பைப் படிக்க முடியவில்லை</string>
+    <string name="error_unknown">தெரியாத பிழை</string>
+    <string name="toast_backup_exported">காப்புப்பிரதி வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது</string>
+    <string name="toast_export_failed">ஏற்றுமதி தோல்வி: %1$s</string>
+    <string name="toast_restore_failed">மீட்டமைப்பு தோல்வி: %1$s</string>
+    <string name="toast_backup_restored">காப்புப்பிரதி வெற்றிகரமாக மீட்டமைக்கப்பட்டது!</string>
+    <string name="toast_incorrect_password">தவறான கடவுச்சொல் அல்லது சேதமடைந்த கோப்பு</string>
+
+    <string name="toast_copied">%1$s நகலெடுக்கப்பட்டது</string>
+    <string name="toast_barcode_copied">பார்கோட் மதிப்பு நகலெடுக்கப்பட்டது</string>
+    <string name="toast_id_copied">அடையாள எண் நகலெடுக்கப்பட்டது</string>
+    <string name="toast_decrypt_pdf_failed">PDF ஆவணத்தை மறைகுறியாக்கம் நீக்க முடியவில்லை</string>
+    <string name="toast_cannot_open_pdf">PDF ஆவணத்தைத் திறக்க முடியவில்லை</string>
+
+    <string name="section_financial_details">நிதி விவரங்கள்</string>
+    <string name="section_pass_details">பாஸ் விவரங்கள்</string>
+    <string name="section_identity_details">அடையாள விவரங்கள்</string>
+    <string name="section_attachments">இணைப்புகள்</string>
+    <string name="section_color_theme">நிற தீம்</string>
+    <string name="section_card_network">கார்டு நெட்வொர்க்</string>
+    <string name="section_pass_color">பாஸ் நிறம்</string>
+    <string name="section_pass_type">பாஸ் வகை</string>
+    <string name="section_barcode_format">பார்கோட் வடிவம்</string>
+    <string name="section_id_card_type">அடையாள அட்டை வகை</string>
+
+    <string name="detail_cardholder">கார்டு வைத்திருப்பவர்</string>
+    <string name="detail_expires">காலாவதி</string>
+    <string name="detail_network">நெட்வொர்க்</string>
+    <string name="detail_issuer">வழங்குநர்</string>
+    <string name="detail_note">குறிப்பு</string>
+    <string name="detail_organization">நிறுவனம்</string>
+    <string name="detail_barcode_value">பார்கோட் மதிப்பு</string>
+    <string name="detail_format">வடிவம்</string>
+    <string name="detail_alt_text">மாற்று உரை</string>
+    <string name="detail_pass_type">பாஸ் வகை</string>
+    <string name="detail_description">விளக்கம்</string>
+    <string name="detail_relevant_date">தொடர்புடைய தேதி</string>
+    <string name="detail_name">பெயர்</string>
+    <string name="detail_id_type">அடையாள வகை</string>
+
+    <string name="label_card_default">கார்டு</string>
+    <string name="label_front">முன்பக்கம்</string>
+    <string name="label_back">பின்பக்கம்</string>
+    <string name="label_tap_to_open_doc">ஆவணத்தைத் திறக்க தட்டவும்</string>
+    <string name="attachment_front_attached">முன்பக்கம் இணைக்கப்பட்டது</string>
+    <string name="attachment_front_image">முன்பக்க படம்</string>
+    <string name="attachment_back_attached">பின்பக்கம் இணைக்கப்பட்டது</string>
+    <string name="attachment_back_image">பின்பக்க படம்</string>
+    <string name="attachment_pdf_attached">PDF இணைக்கப்பட்டது</string>
+    <string name="attachment_attach_pdf">PDF ஆவணத்தை இணை</string>
+
+    <string name="camera_permission_required">ஸ்கேன் செய்ய கேமரா அனுமதி தேவை</string>
+
+    <string name="preview_card_name">கார்டு பெயர்</string>
+    <string name="preview_organization_name">நிறுவனத்தின் பெயர்</string>
+    <string name="preview_full_name">முழுப் பெயர்</string>
+
+    <string name="field_additional_note">கூடுதல் குறிப்பு (விருப்பம்)</string>
+    <string name="field_cardholder_name">கார்டு பெயர்</string>
+    <string name="field_card_number">கார்டு எண்</string>
+    <string name="label_allow_long_number">16 இலக்கங்களுக்கு மேல் அனுமதி (19 வரை)</string>
+    <string name="field_expiry">காலாவதி</string>
+    <string name="field_issuer">வழங்குநர்</string>
+    <string name="field_pass_name">பாஸ் பெயர்</string>
+    <string name="field_code_value">குறியீடு மதிப்பு</string>
+    <string name="field_full_name">முழுப் பெயர்</string>
+    <string name="field_id_number">அடையாள எண்</string>
+
+    <string name="field_origin_code">புறப்படும் குறியீடு</string>
+    <string name="field_dest_code">சேரும் குறியீடு</string>
+    <string name="field_origin_city">புறப்படும் நகரம்</string>
+    <string name="field_dest_city">சேரும் நகரம்</string>
+    <string name="field_dep_terminal">புறப்படும் முனையம்</string>
+    <string name="field_arr_terminal">சேரும் முனையம்</string>
+    <string name="field_carrier">நிறுவனம்</string>
+    <string name="field_flight_num">விமானம் #</string>
+    <string name="field_gate">வாயில்</string>
+    <string name="field_seat">இருக்கை</string>
+    <string name="field_group">குழு</string>
+    <string name="field_boarding">போர்டிங்</string>
+    <string name="field_passenger_name">பயணி பெயர்</string>
+    <string name="field_cabin_class">வகுப்பு</string>
+    <string name="field_confirmation_pnr">உறுதிப்படுத்தல் / PNR</string>
+
+    <string name="field_venue_name">இடத்தின் பெயர்</string>
+    <string name="field_venue_address">இடத்தின் முகவரி (விருப்பம்)</string>
+    <string name="field_section">பிரிவு</string>
+    <string name="field_row">வரிசை</string>
+    <string name="field_holder_name">உரிமையாளர் பெயர்</string>
+    <string name="field_ticket_type">டிக்கெட் வகை</string>
+    <string name="field_ticket_number">டிக்கெட் எண்</string>
+    <string name="field_confirmation">உறுதிப்படுத்தல்</string>
+
+    <string name="field_balance">இருப்பு</string>
+    <string name="field_currency">நாணயம்</string>
+
+    <string name="field_account_name">கணக்கு பெயர்</string>
+    <string name="field_account_id">கணக்கு ID</string>
+    <string name="field_points">புள்ளிகள்</string>
+    <string name="field_points_label">புள்ளி லேபிள்</string>
+    <string name="field_second_points">கூடுதல் புள்ளிகள்</string>
+    <string name="field_second_label">கூடுதல் லேபிள்</string>
+    <string name="field_membership_tier">உறுப்பினர் நிலை</string>
+
+    <string name="field_trip_type">பயண வகை</string>
+    <string name="field_origin_station">புறப்படும் நிலையம்</string>
+    <string name="field_dest_station">சேரும் நிலையம்</string>
+    <string name="field_code">குறியீடு</string>
+    <string name="field_zone">மண்டலம்</string>
+    <string name="field_fare">கட்டணம்</string>
+
+    <string name="field_offer_headline">சலுகை தலைப்பு</string>
+    <string name="field_promo_code">விளம்பரக் குறியீடு</string>
+    <string name="field_channel">சேனல்</string>
+    <string name="field_valid_from">செல்லுபடியாகும் தேதி (விருப்பம்)</string>
+    <string name="field_terms">விதிமுறைகள் (விருப்பம்)</string>
+
+    <string name="label_additional_info">கூடுதல் தகவல்</string>
+    <string name="field_card_title_event">தலைப்பு / திட்டம் / நிகழ்வு</string>
+    <string name="field_barcode_alt_text">பார்கோட் மாற்று உரை (விருப்பம்)</string>
+    <string name="field_description_note">விளக்கம் / துணைத் தலைப்பு / குறிப்பு</string>
+    <string name="field_date_validity">தேதி / செல்லுபடி (விருப்பம்)</string>
+
+    <string name="id_type_passport">பாஸ்போர்ட்</string>
+    <string name="id_type_drivers_license">ஓட்டுநர் உரிமம்</string>
+    <string name="id_type_national_id">தேசிய அடையாள அட்டை</string>
+    <string name="id_type_other">மற்றவை</string>
+
+    <string name="pass_sub_boarding_pass">போர்டிங் பாஸ்</string>
+    <string name="pass_sub_event_ticket">நிகழ்வு டிக்கெட்</string>
+    <string name="pass_sub_gift_card">பரிசு அட்டை</string>
+    <string name="pass_sub_loyalty_card">லாயல்டி அட்டை</string>
+    <string name="pass_sub_transit_pass">போக்குவரத்து பாஸ்</string>
+    <string name="pass_sub_offer">சலுகை</string>
+    <string name="pass_sub_pass">பாஸ்</string>
+
+    <string name="badge_redeemed">பயன்படுத்தப்பட்டது</string>
+
+</resources>

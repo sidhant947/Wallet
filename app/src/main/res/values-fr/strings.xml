@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">Déverrouiller Wallet</string>
+    <string name="biometric_unlock_subtitle">Confirmez vos données biométriques pour ouvrir</string>
+
+    <string name="pass_imported">Carte importée</string>
+    <string name="unsupported_pass_format">Format de carte non pris en charge</string>
+    <string name="invalid_pkpass_file">Fichier .pkpass invalide</string>
+
+    <string name="action_delete">Supprimer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_export">Exporter</string>
+    <string name="action_restore">Restaurer</string>
+    <string name="action_copied">Copié</string>
+    <string name="action_copy_number">Copier le numéro</string>
+    <string name="action_copy_code">Copier le code</string>
+    <string name="action_copy_id">Copier le n° d\'ID</string>
+    <string name="action_mask">Masquer</string>
+    <string name="action_reveal">Afficher</string>
+    <string name="action_show_barcode">Afficher le code</string>
+    <string name="action_mark_active">Marquer actif</string>
+    <string name="action_mark_redeemed">Marquer utilisé</string>
+    <string name="action_save_card">Enregistrer la carte</string>
+    <string name="action_update_card">Mettre à jour la carte</string>
+    <string name="action_save_pass">Enregistrer le passe</string>
+    <string name="action_update_pass">Mettre à jour le passe</string>
+    <string name="action_save_identity">Enregistrer la pièce</string>
+    <string name="action_update_identity">Mettre à jour la pièce</string>
+
+    <string name="cd_settings">Paramètres</string>
+    <string name="cd_add">Ajouter</string>
+    <string name="cd_timeline">Chronologie</string>
+    <string name="cd_clear">Effacer</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_remove">Retirer</string>
+    <string name="cd_scan">Scanner</string>
+    <string name="cd_full_image">Image complète</string>
+    <string name="cd_side_image">Image (%1$s)</string>
+
+    <string name="tab_payments">Paiements</string>
+    <string name="tab_cards">Cartes</string>
+    <string name="tab_passes">Passes</string>
+    <string name="tab_identity">Identité</string>
+
+    <string name="delete_dialog_title">Supprimer ?</string>
+    <string name="delete_card_title">Supprimer la carte ?</string>
+    <string name="delete_pass_title">Supprimer le passe ?</string>
+    <string name="delete_identity_title">Supprimer la pièce d\'identité ?</string>
+    <string name="delete_confirm_message">Voulez-vous vraiment supprimer « %1$s » ? Cette action est irréversible.</string>
+
+    <string name="search_cards_hint">Rechercher des cartes...</string>
+    <string name="search_passes_hint">Rechercher des passes...</string>
+    <string name="search_identities_hint">Rechercher des pièces...</string>
+
+    <string name="filter_all">TOUS</string>
+    <string name="pass_cat_loyalty">FIDÉLITÉ</string>
+    <string name="pass_cat_gift_card">CARTE CADEAU</string>
+    <string name="pass_cat_offer">OFFRE</string>
+    <string name="pass_cat_event_ticket">BILLET</string>
+    <string name="pass_cat_boarding_pass">EMBARQUEMENT</string>
+    <string name="pass_cat_transit">TRANSPORT</string>
+    <string name="pass_cat_generic">GÉNÉRIQUE</string>
+
+    <string name="empty_cards">Aucune carte de crédit ou débit.\nAppuyez sur \'+\' pour en ajouter une.</string>
+    <string name="empty_cards_search">Aucune carte trouvée.</string>
+    <string name="empty_passes">Aucun passe ajouté.\nAppuyez sur \'+\' pour en ajouter un.</string>
+    <string name="empty_passes_search">Aucun passe trouvé.</string>
+    <string name="empty_identities">Aucune pièce d\'identité.\nAppuyez sur \'+\' pour en ajouter une.</string>
+    <string name="empty_identities_search">Aucune pièce d\'identité trouvée.</string>
+
+    <string name="title_settings">Paramètres</string>
+    <string name="title_add_payment">Ajouter une carte</string>
+    <string name="title_edit_card">Modifier la carte</string>
+    <string name="title_add_pass">Ajouter un passe</string>
+    <string name="title_edit_pass">Modifier le passe</string>
+    <string name="title_add_identity">Ajouter une identité</string>
+    <string name="title_edit_identity">Modifier l\'identité</string>
+    <string name="title_card_details">Détails de la carte</string>
+
+    <string name="section_startup_layout">Démarrage et disposition</string>
+    <string name="setting_auth_screen">Écran d\'authentification</string>
+    <string name="setting_auth_subtitle">Exiger la biométrie au démarrage</string>
+    <string name="setting_default_screen">Écran par défaut</string>
+    <string name="section_appearance">Apparence</string>
+    <string name="setting_app_theme">Thème de l\'application</string>
+    <string name="dialog_choose_theme">Choisir le thème</string>
+    <string name="option_follow_system">Suivre le système</string>
+    <string name="option_dark">Sombre</string>
+    <string name="option_light">Clair</string>
+    <string name="setting_language">Langue</string>
+    <string name="dialog_choose_language">Choisir la langue</string>
+    <string name="section_data_management">Gestion des données</string>
+    <string name="setting_create_backup">Créer une sauvegarde</string>
+    <string name="setting_create_backup_subtitle">Enregistrer une copie chiffrée de vos données</string>
+    <string name="setting_restore_backup">Restaurer depuis une sauvegarde</string>
+    <string name="setting_restore_backup_subtitle">Remplacer les données actuelles depuis un fichier</string>
+    <string name="setting_trademark_notice">Mentions légales</string>
+    <string name="setting_trademark_subtitle">Les logos sont des marques de leurs propriétaires</string>
+    <string name="dialog_trademark_title">Avis d\'usage loyal des marques</string>
+    <string name="dialog_trademark_body">Les logos Visa, Mastercard, RuPay, American Express et Discover affichés dans cette application sont des marques déposées de leurs propriétaires respectifs.\n\nCes logos sont utilisés uniquement pour identifier le réseau de cartes.\n\nCette application n\'est ni affiliée, ni approuvée, ni sponsorisée par aucune de ces entreprises.</string>
+    <string name="section_about">À propos</string>
+    <string name="setting_report_error">Signaler une erreur</string>
+    <string name="setting_report_error_subtitle">Un bug ? Dites-le-nous sur GitHub.</string>
+
+    <string name="dialog_export_title">Exporter la sauvegarde chiffrée</string>
+    <string name="dialog_export_message">Entrez un mot de passe pour chiffrer cette sauvegarde :</string>
+    <string name="dialog_restore_title">Restaurer la sauvegarde</string>
+    <string name="dialog_restore_message">Entrez le mot de passe utilisé pour chiffrer cette sauvegarde :</string>
+    <string name="field_password">Mot de passe</string>
+    <string name="progress_processing_backup">Traitement de la sauvegarde chiffrée...</string>
+    <string name="error_open_output_file">Impossible d\'ouvrir le fichier de sortie</string>
+    <string name="error_read_backup_file">Impossible de lire le fichier de sauvegarde</string>
+    <string name="error_unknown">Erreur inconnue</string>
+    <string name="toast_backup_exported">Sauvegarde exportée avec succès</string>
+    <string name="toast_export_failed">Échec de l\'exportation : %1$s</string>
+    <string name="toast_restore_failed">Échec de la restauration : %1$s</string>
+    <string name="toast_backup_restored">Sauvegarde restaurée avec succès !</string>
+    <string name="toast_incorrect_password">Mot de passe incorrect ou fichier corrompu</string>
+
+    <string name="toast_copied">%1$s copié</string>
+    <string name="toast_barcode_copied">Valeur du code-barres copiée</string>
+    <string name="toast_id_copied">Numéro d\'ID copié</string>
+    <string name="toast_decrypt_pdf_failed">Échec du déchiffrement du document PDF</string>
+    <string name="toast_cannot_open_pdf">Impossible d\'ouvrir le document PDF</string>
+
+    <string name="section_financial_details">DÉTAILS FINANCIERS</string>
+    <string name="section_pass_details">DÉTAILS DU PASSE</string>
+    <string name="section_identity_details">DÉTAILS D\'IDENTITÉ</string>
+    <string name="section_attachments">PIÈCES JOINTES</string>
+    <string name="section_color_theme">THÈME DE COULEUR</string>
+    <string name="section_card_network">RÉSEAU DE CARTE</string>
+    <string name="section_pass_color">COULEUR DU PASSE</string>
+    <string name="section_pass_type">TYPE DE PASSE</string>
+    <string name="section_barcode_format">FORMAT DU CODE</string>
+    <string name="section_id_card_type">TYPE DE PIÈCE</string>
+
+    <string name="detail_cardholder">Titulaire</string>
+    <string name="detail_expires">Expire</string>
+    <string name="detail_network">Réseau</string>
+    <string name="detail_issuer">Émetteur</string>
+    <string name="detail_note">Note</string>
+    <string name="detail_organization">Organisation</string>
+    <string name="detail_barcode_value">Valeur du code</string>
+    <string name="detail_format">Format</string>
+    <string name="detail_alt_text">Texte alternatif</string>
+    <string name="detail_pass_type">Type de passe</string>
+    <string name="detail_description">Description</string>
+    <string name="detail_relevant_date">Date pertinente</string>
+    <string name="detail_name">Nom</string>
+    <string name="detail_id_type">Type d\'ID</string>
+
+    <string name="label_card_default">Carte</string>
+    <string name="label_front">Recto</string>
+    <string name="label_back">Verso</string>
+    <string name="label_tap_to_open_doc">Appuyez pour ouvrir le document</string>
+    <string name="attachment_front_attached">Recto joint</string>
+    <string name="attachment_front_image">Image recto</string>
+    <string name="attachment_back_attached">Verso joint</string>
+    <string name="attachment_back_image">Image verso</string>
+    <string name="attachment_pdf_attached">PDF joint</string>
+    <string name="attachment_attach_pdf">Joindre un document PDF</string>
+
+    <string name="camera_permission_required">Permission caméra requise pour scanner</string>
+
+    <string name="preview_card_name">NOM DE CARTE</string>
+    <string name="preview_organization_name">ORGANISATION</string>
+    <string name="preview_full_name">NOM COMPLET</string>
+
+    <string name="field_additional_note">Note supplémentaire (optionnel)</string>
+    <string name="field_cardholder_name">Nom de la carte</string>
+    <string name="field_card_number">Numéro de carte</string>
+    <string name="label_allow_long_number">Autoriser &gt;16 chiffres (jusqu\'à 19)</string>
+    <string name="field_expiry">Expiration</string>
+    <string name="field_issuer">Émetteur</string>
+    <string name="field_pass_name">Nom du passe</string>
+    <string name="field_code_value">Valeur du code</string>
+    <string name="field_full_name">Nom complet</string>
+    <string name="field_id_number">Numéro d\'ID</string>
+
+    <string name="field_origin_code">Code départ</string>
+    <string name="field_dest_code">Code arrivée</string>
+    <string name="field_origin_city">Ville départ</string>
+    <string name="field_dest_city">Ville arrivée</string>
+    <string name="field_dep_terminal">Term. départ</string>
+    <string name="field_arr_terminal">Term. arrivée</string>
+    <string name="field_carrier">Compagnie</string>
+    <string name="field_flight_num">Vol #</string>
+    <string name="field_gate">Porte</string>
+    <string name="field_seat">Siège</string>
+    <string name="field_group">Groupe</string>
+    <string name="field_boarding">Embarquement</string>
+    <string name="field_passenger_name">Nom du passager</string>
+    <string name="field_cabin_class">Classe</string>
+    <string name="field_confirmation_pnr">Code de confirmation / PNR</string>
+
+    <string name="field_venue_name">Nom du lieu</string>
+    <string name="field_venue_address">Adresse du lieu (optionnel)</string>
+    <string name="field_section">Section</string>
+    <string name="field_row">Rangée</string>
+    <string name="field_holder_name">Titulaire</string>
+    <string name="field_ticket_type">Type de billet</string>
+    <string name="field_ticket_number">N° de billet</string>
+    <string name="field_confirmation">Confirmation</string>
+
+    <string name="field_balance">Solde</string>
+    <string name="field_currency">Devise</string>
+
+    <string name="field_account_name">Nom du compte</string>
+    <string name="field_account_id">ID de compte</string>
+    <string name="field_points">Points</string>
+    <string name="field_points_label">Libellé points</string>
+    <string name="field_second_points">Points secondaires</string>
+    <string name="field_second_label">Libellé secondaire</string>
+    <string name="field_membership_tier">Niveau d\'adhésion</string>
+
+    <string name="field_trip_type">Type de trajet</string>
+    <string name="field_origin_station">Gare de départ</string>
+    <string name="field_dest_station">Gare d\'arrivée</string>
+    <string name="field_code">Code</string>
+    <string name="field_zone">Zone</string>
+    <string name="field_fare">Tarif</string>
+
+    <string name="field_offer_headline">Titre de l\'offre</string>
+    <string name="field_promo_code">Code promo</string>
+    <string name="field_channel">Canal</string>
+    <string name="field_valid_from">Valide dès (optionnel)</string>
+    <string name="field_terms">Conditions générales (optionnel)</string>
+
+    <string name="label_additional_info">Informations supplémentaires</string>
+    <string name="field_card_title_event">Titre / Programme / Événement</string>
+    <string name="field_barcode_alt_text">Texte alternatif (optionnel)</string>
+    <string name="field_description_note">Description / Sous-titre / Note</string>
+    <string name="field_date_validity">Date / Expiration / Validité (optionnel)</string>
+
+    <string name="id_type_passport">Passeport</string>
+    <string name="id_type_drivers_license">Permis de conduire</string>
+    <string name="id_type_national_id">Carte d\'identité</string>
+    <string name="id_type_other">Autre</string>
+
+    <string name="pass_sub_boarding_pass">Carte d\'embarquement</string>
+    <string name="pass_sub_event_ticket">Billet d\'événement</string>
+    <string name="pass_sub_gift_card">Carte cadeau</string>
+    <string name="pass_sub_loyalty_card">Carte de fidélité</string>
+    <string name="pass_sub_transit_pass">Titre de transport</string>
+    <string name="pass_sub_offer">Offre</string>
+    <string name="pass_sub_pass">Passe</string>
+
+    <string name="badge_redeemed">UTILISÉ</string>
+
+</resources>

@@ -1,1 +1,1 @@
-Wallet
+Wallet: Offline Card Manager

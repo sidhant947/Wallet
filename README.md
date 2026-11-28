@@ -1,12 +1,6 @@
-# Important
-
-Wallet development is paused now , due to flutter being unreliable for wallet development. Project will be moved to Native Kotlin. V1.0.42 is last update until the kotlin app development is finished. New App will be published with V2.0.0 tag when ready. 
-
----
-
 ## Wallet 
 
-**Wallet** is a privacy-first, zero-knowledge card management application. It empowers you to store credit, debit, loyalty, and identity cards locally with military-grade encryption and **absolute zero internet access**.
+**Wallet** is a privacy-first, zero-knowledge card management application. It empowers you to store credit, debit, loyalty, and identity cards locally with military-grade encryption.
 
 ---
 
@@ -26,12 +20,6 @@ Stay secure on your favorite platform. Secure Wallet is available on several pri
 
 ---
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
-
-Check our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
-
 ## 📄 License
 
-This project is licensed under the terms of the **GPL License**. See [LICENSE](LICENSE) for more details.
+This project is licensed under the terms of the **AGPL License**. See [LICENSE](LICENSE) for more details.

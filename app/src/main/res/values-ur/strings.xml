@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">والٹ ان لاک کریں</string>
+    <string name="biometric_unlock_subtitle">کھولنے کے لیے اپنی بائیومیٹرک تصدیق کریں</string>
+
+    <string name="pass_imported">پاس درآمد ہو گیا</string>
+    <string name="unsupported_pass_format">غیر معاون پاس فارمیٹ</string>
+    <string name="invalid_pkpass_file">غلط .pkpass فائل</string>
+
+    <string name="action_delete">حذف کریں</string>
+    <string name="action_cancel">منسوخ</string>
+    <string name="action_edit">ترمیم</string>
+    <string name="action_close">بند کریں</string>
+    <string name="action_export">برآمد کریں</string>
+    <string name="action_restore">بحال کریں</string>
+    <string name="action_copied">کاپی ہو گیا</string>
+    <string name="action_copy_number">نمبر کاپی کریں</string>
+    <string name="action_copy_code">کوڈ کاپی کریں</string>
+    <string name="action_copy_id">آئی ڈی نمبر کاپی کریں</string>
+    <string name="action_mask">چھپائیں</string>
+    <string name="action_reveal">دکھائیں</string>
+    <string name="action_show_barcode">بارکوڈ دکھائیں</string>
+    <string name="action_mark_active">فعال نشان زد کریں</string>
+    <string name="action_mark_redeemed">استعمال شدہ نشان زد کریں</string>
+    <string name="action_save_card">کارڈ محفوظ کریں</string>
+    <string name="action_update_card">کارڈ اپ ڈیٹ کریں</string>
+    <string name="action_save_pass">پاس محفوظ کریں</string>
+    <string name="action_update_pass">پاس اپ ڈیٹ کریں</string>
+    <string name="action_save_identity">شناختی کارڈ محفوظ کریں</string>
+    <string name="action_update_identity">شناختی کارڈ اپ ڈیٹ کریں</string>
+
+    <string name="cd_settings">ترتیبات</string>
+    <string name="cd_add">شامل کریں</string>
+    <string name="cd_timeline">ٹائم لائن</string>
+    <string name="cd_clear">صاف کریں</string>
+    <string name="cd_back">واپس</string>
+    <string name="cd_remove">ہٹائیں</string>
+    <string name="cd_scan">اسکین</string>
+    <string name="cd_full_image">مکمل تصویر</string>
+    <string name="cd_side_image">%1$s تصویر</string>
+
+    <string name="tab_payments">ادائیگیاں</string>
+    <string name="tab_cards">کارڈز</string>
+    <string name="tab_passes">پاسز</string>
+    <string name="tab_identity">شناخت</string>
+
+    <string name="delete_dialog_title">حذف کریں؟</string>
+    <string name="delete_card_title">کارڈ حذف کریں؟</string>
+    <string name="delete_pass_title">پاس حذف کریں؟</string>
+    <string name="delete_identity_title">شناختی کارڈ حذف کریں؟</string>
+    <string name="delete_confirm_message">کیا آپ واقعی \"%1$s\" کو حذف کرنا چاہتے ہیں؟ یہ عمل واپس نہیں ہو سکتا۔</string>
+
+    <string name="search_cards_hint">کارڈز تلاش کریں...</string>
+    <string name="search_passes_hint">پاسز تلاش کریں...</string>
+    <string name="search_identities_hint">شناخت تلاش کریں...</string>
+
+    <string name="filter_all">سب</string>
+    <string name="pass_cat_loyalty">لائلٹی</string>
+    <string name="pass_cat_gift_card">گفٹ کارڈ</string>
+    <string name="pass_cat_offer">آفر</string>
+    <string name="pass_cat_event_ticket">ایونٹ ٹکٹ</string>
+    <string name="pass_cat_boarding_pass">بورڈنگ پاس</string>
+    <string name="pass_cat_transit">ٹرانزٹ</string>
+    <string name="pass_cat_generic">عمومی</string>
+
+    <string name="empty_cards">ابھی تک کوئی کریڈٹ یا ڈیبٹ کارڈ نہیں۔\nشامل کرنے کے لیے \'+\' پر ٹیپ کریں۔</string>
+    <string name="empty_cards_search">کوئی کارڈ نہیں ملا۔</string>
+    <string name="empty_passes">ابھی تک کوئی پاس شامل نہیں۔\nشامل کرنے کے لیے \'+\' پر ٹیپ کریں۔</string>
+    <string name="empty_passes_search">کوئی پاس نہیں ملا۔</string>
+    <string name="empty_identities">ابھی تک کوئی شناختی کارڈ نہیں۔\nشامل کرنے کے لیے \'+\' پر ٹیپ کریں۔</string>
+    <string name="empty_identities_search">کوئی شناختی کارڈ نہیں ملا۔</string>
+
+    <string name="title_settings">ترتیبات</string>
+    <string name="title_add_payment">کارڈ شامل کریں</string>
+    <string name="title_edit_card">کارڈ میں ترمیم</string>
+    <string name="title_add_pass">پاس شامل کریں</string>
+    <string name="title_edit_pass">پاس میں ترمیم</string>
+    <string name="title_add_identity">شناخت شامل کریں</string>
+    <string name="title_edit_identity">شناخت میں ترمیم</string>
+    <string name="title_card_details">کارڈ کی تفصیلات</string>
+
+    <string name="section_startup_layout">آغاز اور لے آؤٹ</string>
+    <string name="setting_auth_screen">توثیق کی اسکرین</string>
+    <string name="setting_auth_subtitle">ایپ شروع ہوتے وقت بائیومیٹرکس درکار</string>
+    <string name="setting_default_screen">ڈیفالٹ اسکرین</string>
+    <string name="section_appearance">ظاہری شکل</string>
+    <string name="setting_app_theme">ایپ تھیم</string>
+    <string name="dialog_choose_theme">تھیم منتخب کریں</string>
+    <string name="option_follow_system">سسٹم کے مطابق</string>
+    <string name="option_dark">تاریک</string>
+    <string name="option_light">روشن</string>
+    <string name="setting_language">زبان</string>
+    <string name="dialog_choose_language">زبان منتخب کریں</string>
+    <string name="section_data_management">ڈیٹا کا انتظام</string>
+    <string name="setting_create_backup">بیک اپ بنائیں</string>
+    <string name="setting_create_backup_subtitle">اپنے ڈیٹا کی انکرپٹڈ کاپی محفوظ کریں</string>
+    <string name="setting_restore_backup">بیک اپ سے بحال کریں</string>
+    <string name="setting_restore_backup_subtitle">بیک اپ فائل سے موجودہ ڈیٹا تبدیل کریں</string>
+    <string name="setting_trademark_notice">ٹریڈ مارک نوٹس</string>
+    <string name="setting_trademark_subtitle">کارڈ نیٹ ورک لوگو ان کے مالکان کے ٹریڈ مارک ہیں</string>
+    <string name="dialog_trademark_title">ٹریڈ مارک منصفانہ استعمال کا نوٹس</string>
+    <string name="dialog_trademark_body">اس ایپ میں دکھائے گئے Visa، Mastercard، RuPay، American Express اور Discover لوگو ان کے متعلقہ مالکان کے رجسٹرڈ ٹریڈ مارک ہیں۔\n\nیہ لوگو صرف کارڈ نیٹ ورک کی شناخت کے لیے استعمال ہوتے ہیں۔\n\nیہ ایپ ان میں سے کسی بھی کمپنی سے وابستہ یا اسپانسر شدہ نہیں ہے۔</string>
+    <string name="section_about">متعلق</string>
+    <string name="setting_report_error">خرابی کی اطلاع دیں</string>
+    <string name="setting_report_error_subtitle">کوئی بگ ملا؟ ہمیں GitHub پر بتائیں۔</string>
+
+    <string name="dialog_export_title">انکرپٹڈ بیک اپ برآمد کریں</string>
+    <string name="dialog_export_message">اس بیک اپ فائل کو انکرپٹ کرنے کے لیے پاس ورڈ درج کریں:</string>
+    <string name="dialog_restore_title">بیک اپ بحال کریں</string>
+    <string name="dialog_restore_message">اس بیک اپ کو انکرپٹ کرنے کے لیے استعمال شدہ پاس ورڈ درج کریں:</string>
+    <string name="field_password">پاس ورڈ</string>
+    <string name="progress_processing_backup">انکرپٹڈ بیک اپ پر کارروائی ہو رہی ہے...</string>
+    <string name="error_open_output_file">آؤٹ پٹ فائل کھولنے سے قاصر</string>
+    <string name="error_read_backup_file">بیک اپ فائل پڑھنے سے قاصر</string>
+    <string name="error_unknown">نامعلوم خرابی</string>
+    <string name="toast_backup_exported">بیک اپ کامیابی سے برآمد ہو گیا</string>
+    <string name="toast_export_failed">برآمد ناکام: %1$s</string>
+    <string name="toast_restore_failed">بحالی ناکام: %1$s</string>
+    <string name="toast_backup_restored">بیک اپ کامیابی سے بحال ہو گیا!</string>
+    <string name="toast_incorrect_password">غلط پاس ورڈ یا خراب فائل</string>
+
+    <string name="toast_copied">%1$s کاپی ہو گیا</string>
+    <string name="toast_barcode_copied">بارکوڈ ویلیو کاپی ہو گئی</string>
+    <string name="toast_id_copied">آئی ڈی نمبر کاپی ہو گیا</string>
+    <string name="toast_decrypt_pdf_failed">PDF دستاویز ڈیکرپٹ کرنے میں ناکامی</string>
+    <string name="toast_cannot_open_pdf">PDF دستاویز نہیں کھل سکی</string>
+
+    <string name="section_financial_details">مالی تفصیلات</string>
+    <string name="section_pass_details">پاس کی تفصیلات</string>
+    <string name="section_identity_details">شناخت کی تفصیلات</string>
+    <string name="section_attachments">منسلکات</string>
+    <string name="section_color_theme">رنگ تھیم</string>
+    <string name="section_card_network">کارڈ نیٹ ورک</string>
+    <string name="section_pass_color">پاس کا رنگ</string>
+    <string name="section_pass_type">پاس کی قسم</string>
+    <string name="section_barcode_format">بارکوڈ فارمیٹ</string>
+    <string name="section_id_card_type">شناختی کارڈ کی قسم</string>
+
+    <string name="detail_cardholder">کارڈ ہولڈر</string>
+    <string name="detail_expires">میعاد ختم</string>
+    <string name="detail_network">نیٹ ورک</string>
+    <string name="detail_issuer">جاری کنندہ</string>
+    <string name="detail_note">نوٹ</string>
+    <string name="detail_organization">ادارہ</string>
+    <string name="detail_barcode_value">بارکوڈ ویلیو</string>
+    <string name="detail_format">فارمیٹ</string>
+    <string name="detail_alt_text">متبادل متن</string>
+    <string name="detail_pass_type">پاس کی قسم</string>
+    <string name="detail_description">تفصیل</string>
+    <string name="detail_relevant_date">متعلقہ تاریخ</string>
+    <string name="detail_name">نام</string>
+    <string name="detail_id_type">آئی ڈی کی قسم</string>
+
+    <string name="label_card_default">کارڈ</string>
+    <string name="label_front">سامنے</string>
+    <string name="label_back">پیچھے</string>
+    <string name="label_tap_to_open_doc">دستاویز کھولنے کے لیے ٹیپ کریں</string>
+    <string name="attachment_front_attached">سامنے منسلک</string>
+    <string name="attachment_front_image">سامنے کی تصویر</string>
+    <string name="attachment_back_attached">پیچھے منسلک</string>
+    <string name="attachment_back_image">پیچھے کی تصویر</string>
+    <string name="attachment_pdf_attached">PDF منسلک</string>
+    <string name="attachment_attach_pdf">PDF دستاویز منسلک کریں</string>
+
+    <string name="camera_permission_required">اسکین کرنے کے لیے کیمرہ کی اجازت درکار ہے</string>
+
+    <string name="preview_card_name">کارڈ کا نام</string>
+    <string name="preview_organization_name">ادارے کا نام</string>
+    <string name="preview_full_name">پورا نام</string>
+
+    <string name="field_additional_note">اضافی نوٹ (اختیاری)</string>
+    <string name="field_cardholder_name">کارڈ کا نام</string>
+    <string name="field_card_number">کارڈ نمبر</string>
+    <string name="label_allow_long_number">16 سے زیادہ ہندسے اجازت دیں (19 تک)</string>
+    <string name="field_expiry">میعاد</string>
+    <string name="field_issuer">جاری کنندہ</string>
+    <string name="field_pass_name">پاس کا نام</string>
+    <string name="field_code_value">کوڈ ویلیو</string>
+    <string name="field_full_name">پورا نام</string>
+    <string name="field_id_number">آئی ڈی نمبر</string>
+
+    <string name="field_origin_code">روانگی کوڈ</string>
+    <string name="field_dest_code">منزل کوڈ</string>
+    <string name="field_origin_city">روانگی شہر</string>
+    <string name="field_dest_city">منزل شہر</string>
+    <string name="field_dep_terminal">روانگی ٹرمینل</string>
+    <string name="field_arr_terminal">آمد ٹرمینل</string>
+    <string name="field_carrier">ایئرلائن</string>
+    <string name="field_flight_num">فلائٹ #</string>
+    <string name="field_gate">گیٹ</string>
+    <string name="field_seat">سیٹ</string>
+    <string name="field_group">گروپ</string>
+    <string name="field_boarding">بورڈنگ</string>
+    <string name="field_passenger_name">مسافر کا نام</string>
+    <string name="field_cabin_class">کیبن کلاس</string>
+    <string name="field_confirmation_pnr">تصدیق / PNR کوڈ</string>
+
+    <string name="field_venue_name">مقام کا نام</string>
+    <string name="field_venue_address">مقام کا پتہ (اختیاری)</string>
+    <string name="field_section">سیکشن</string>
+    <string name="field_row">قطار</string>
+    <string name="field_holder_name">حامل کا نام</string>
+    <string name="field_ticket_type">ٹکٹ کی قسم</string>
+    <string name="field_ticket_number">ٹکٹ نمبر</string>
+    <string name="field_confirmation">تصدیق</string>
+
+    <string name="field_balance">بیلنس</string>
+    <string name="field_currency">کرنسی</string>
+
+    <string name="field_account_name">اکاؤنٹ کا نام</string>
+    <string name="field_account_id">اکاؤنٹ آئی ڈی</string>
+    <string name="field_points">پوائنٹس</string>
+    <string name="field_points_label">پوائنٹس لیبل</string>
+    <string name="field_second_points">اضافی پوائنٹس</string>
+    <string name="field_second_label">اضافی لیبل</string>
+    <string name="field_membership_tier">ممبرشپ درجہ</string>
+
+    <string name="field_trip_type">سفر کی قسم</string>
+    <string name="field_origin_station">روانگی اسٹیشن</string>
+    <string name="field_dest_station">منزل اسٹیشن</string>
+    <string name="field_code">کوڈ</string>
+    <string name="field_zone">زون</string>
+    <string name="field_fare">کرایہ</string>
+
+    <string name="field_offer_headline">آفر کی سرخی</string>
+    <string name="field_promo_code">پرومو کوڈ</string>
+    <string name="field_channel">چینل</string>
+    <string name="field_valid_from">قابل قبول از (اختیاری)</string>
+    <string name="field_terms">شرائط و ضوابط (اختیاری)</string>
+
+    <string name="label_additional_info">اضافی معلومات</string>
+    <string name="field_card_title_event">کارڈ عنوان / پروگرام / ایونٹ نام</string>
+    <string name="field_barcode_alt_text">بارکوڈ متبادل متن (اختیاری)</string>
+    <string name="field_description_note">تفصیل / ذیلی عنوان / نوٹ</string>
+    <string name="field_date_validity">تاریخ / میعاد (اختیاری)</string>
+
+    <string name="id_type_passport">پاسپورٹ</string>
+    <string name="id_type_drivers_license">ڈرائیونگ لائسنس</string>
+    <string name="id_type_national_id">قومی شناختی کارڈ</string>
+    <string name="id_type_other">دیگر</string>
+
+    <string name="pass_sub_boarding_pass">بورڈنگ پاس</string>
+    <string name="pass_sub_event_ticket">ایونٹ ٹکٹ</string>
+    <string name="pass_sub_gift_card">گفٹ کارڈ</string>
+    <string name="pass_sub_loyalty_card">لائلٹی کارڈ</string>
+    <string name="pass_sub_transit_pass">ٹرانزٹ پاس</string>
+    <string name="pass_sub_offer">آفر</string>
+    <string name="pass_sub_pass">پاس</string>
+
+    <string name="badge_redeemed">استعمال شدہ</string>
+
+</resources>

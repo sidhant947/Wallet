@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">解锁钱包</string>
+    <string name="biometric_unlock_subtitle">确认您的生物识别凭据以打开</string>
+
+    <string name="pass_imported">卡券已导入</string>
+    <string name="unsupported_pass_format">不支持的卡券格式</string>
+    <string name="invalid_pkpass_file">无效的 .pkpass 文件</string>
+
+    <string name="action_delete">删除</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_close">关闭</string>
+    <string name="action_export">导出</string>
+    <string name="action_restore">恢复</string>
+    <string name="action_copied">已复制</string>
+    <string name="action_copy_number">复制卡号</string>
+    <string name="action_copy_code">复制代码</string>
+    <string name="action_copy_id">复制证件号</string>
+    <string name="action_mask">隐藏</string>
+    <string name="action_reveal">显示</string>
+    <string name="action_show_barcode">显示条码</string>
+    <string name="action_mark_active">标记为有效</string>
+    <string name="action_mark_redeemed">标记为已使用</string>
+    <string name="action_save_card">保存卡片</string>
+    <string name="action_update_card">更新卡片</string>
+    <string name="action_save_pass">保存卡券</string>
+    <string name="action_update_pass">更新卡券</string>
+    <string name="action_save_identity">保存证件</string>
+    <string name="action_update_identity">更新证件</string>
+
+    <string name="cd_settings">设置</string>
+    <string name="cd_add">添加</string>
+    <string name="cd_timeline">时间线</string>
+    <string name="cd_clear">清除</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_remove">移除</string>
+    <string name="cd_scan">扫描</string>
+    <string name="cd_full_image">完整图片</string>
+    <string name="cd_side_image">%1$s图片</string>
+
+    <string name="tab_payments">银行卡</string>
+    <string name="tab_cards">卡片</string>
+    <string name="tab_passes">卡券</string>
+    <string name="tab_identity">证件</string>
+
+    <string name="delete_dialog_title">确认删除？</string>
+    <string name="delete_card_title">删除卡片？</string>
+    <string name="delete_pass_title">删除卡券？</string>
+    <string name="delete_identity_title">删除证件？</string>
+    <string name="delete_confirm_message">确定要删除“%1$s”吗？此操作无法撤销。</string>
+
+    <string name="search_cards_hint">搜索卡片...</string>
+    <string name="search_passes_hint">搜索卡券...</string>
+    <string name="search_identities_hint">搜索证件...</string>
+
+    <string name="filter_all">全部</string>
+    <string name="pass_cat_loyalty">会员卡</string>
+    <string name="pass_cat_gift_card">礼品卡</string>
+    <string name="pass_cat_offer">优惠券</string>
+    <string name="pass_cat_event_ticket">活动门票</string>
+    <string name="pass_cat_boarding_pass">登机牌</string>
+    <string name="pass_cat_transit">交通卡</string>
+    <string name="pass_cat_generic">通用</string>
+
+    <string name="empty_cards">暂无信用卡或借记卡。\n点击“+”添加。</string>
+    <string name="empty_cards_search">未找到卡片。</string>
+    <string name="empty_passes">暂无卡券。\n点击“+”添加。</string>
+    <string name="empty_passes_search">未找到卡券。</string>
+    <string name="empty_identities">暂无证件。\n点击“+”添加。</string>
+    <string name="empty_identities_search">未找到证件。</string>
+
+    <string name="title_settings">设置</string>
+    <string name="title_add_payment">添加银行卡</string>
+    <string name="title_edit_card">编辑卡片</string>
+    <string name="title_add_pass">添加卡券</string>
+    <string name="title_edit_pass">编辑卡券</string>
+    <string name="title_add_identity">添加证件</string>
+    <string name="title_edit_identity">编辑证件</string>
+    <string name="title_card_details">卡片详情</string>
+
+    <string name="section_startup_layout">启动与布局</string>
+    <string name="setting_auth_screen">身份验证</string>
+    <string name="setting_auth_subtitle">启动应用时需要生物识别</string>
+    <string name="setting_default_screen">默认页面</string>
+    <string name="section_appearance">外观</string>
+    <string name="setting_app_theme">应用主题</string>
+    <string name="dialog_choose_theme">选择主题</string>
+    <string name="option_follow_system">跟随系统</string>
+    <string name="option_dark">深色</string>
+    <string name="option_light">浅色</string>
+    <string name="setting_language">语言</string>
+    <string name="dialog_choose_language">选择语言</string>
+    <string name="section_data_management">数据管理</string>
+    <string name="setting_create_backup">创建备份</string>
+    <string name="setting_create_backup_subtitle">保存数据的加密副本</string>
+    <string name="setting_restore_backup">从备份恢复</string>
+    <string name="setting_restore_backup_subtitle">从备份文件替换当前数据</string>
+    <string name="setting_trademark_notice">商标声明</string>
+    <string name="setting_trademark_subtitle">卡组织徽标为其各自所有者的商标</string>
+    <string name="dialog_trademark_title">商标合理使用声明</string>
+    <string name="dialog_trademark_body">本应用中显示的 Visa、Mastercard、RuPay、American Express 和 Discover 徽标均是其各自所有者的注册商标。\n\n这些徽标仅用于识别银行卡网络，属于指示性合理使用。\n\n本应用与上述任何公司均无关联，亦未获得其认可或赞助。</string>
+    <string name="section_about">关于</string>
+    <string name="setting_report_error">报告错误</string>
+    <string name="setting_report_error_subtitle">发现问题？请在 GitHub 上告诉我们。</string>
+
+    <string name="dialog_export_title">导出加密备份</string>
+    <string name="dialog_export_message">输入用于加密此备份文件的密码：</string>
+    <string name="dialog_restore_title">恢复备份</string>
+    <string name="dialog_restore_message">输入加密此备份时使用的密码：</string>
+    <string name="field_password">密码</string>
+    <string name="progress_processing_backup">正在处理加密备份...</string>
+    <string name="error_open_output_file">无法打开输出文件</string>
+    <string name="error_read_backup_file">无法读取备份文件</string>
+    <string name="error_unknown">未知错误</string>
+    <string name="toast_backup_exported">备份导出成功</string>
+    <string name="toast_export_failed">导出失败：%1$s</string>
+    <string name="toast_restore_failed">恢复失败：%1$s</string>
+    <string name="toast_backup_restored">备份恢复成功！</string>
+    <string name="toast_incorrect_password">密码错误或文件已损坏</string>
+
+    <string name="toast_copied">已复制%1$s</string>
+    <string name="toast_barcode_copied">条码值已复制</string>
+    <string name="toast_id_copied">证件号已复制</string>
+    <string name="toast_decrypt_pdf_failed">解密 PDF 文档失败</string>
+    <string name="toast_cannot_open_pdf">无法打开 PDF 文档</string>
+
+    <string name="section_financial_details">财务详情</string>
+    <string name="section_pass_details">卡券详情</string>
+    <string name="section_identity_details">证件详情</string>
+    <string name="section_attachments">附件</string>
+    <string name="section_color_theme">颜色主题</string>
+    <string name="section_card_network">银行卡网络</string>
+    <string name="section_pass_color">卡券颜色</string>
+    <string name="section_pass_type">卡券类型</string>
+    <string name="section_barcode_format">条码格式</string>
+    <string name="section_id_card_type">证件类型</string>
+
+    <string name="detail_cardholder">持卡人</string>
+    <string name="detail_expires">有效期</string>
+    <string name="detail_network">网络</string>
+    <string name="detail_issuer">发卡行</string>
+    <string name="detail_note">备注</string>
+    <string name="detail_organization">机构</string>
+    <string name="detail_barcode_value">条码值</string>
+    <string name="detail_format">格式</string>
+    <string name="detail_alt_text">替代文本</string>
+    <string name="detail_pass_type">卡券类型</string>
+    <string name="detail_description">描述</string>
+    <string name="detail_relevant_date">相关日期</string>
+    <string name="detail_name">姓名</string>
+    <string name="detail_id_type">证件类型</string>
+
+    <string name="label_card_default">卡片</string>
+    <string name="label_front">正面</string>
+    <string name="label_back">背面</string>
+    <string name="label_tap_to_open_doc">点击打开文档</string>
+    <string name="attachment_front_attached">已附加正面</string>
+    <string name="attachment_front_image">正面图片</string>
+    <string name="attachment_back_attached">已附加背面</string>
+    <string name="attachment_back_image">背面图片</string>
+    <string name="attachment_pdf_attached">已附加 PDF</string>
+    <string name="attachment_attach_pdf">附加 PDF 文档</string>
+
+    <string name="camera_permission_required">扫描需要相机权限</string>
+
+    <string name="preview_card_name">持卡人姓名</string>
+    <string name="preview_organization_name">机构名称</string>
+    <string name="preview_full_name">姓名</string>
+
+    <string name="field_additional_note">附加备注（可选）</string>
+    <string name="field_cardholder_name">卡片名称</string>
+    <string name="field_card_number">卡号</string>
+    <string name="label_allow_long_number">允许超过 16 位数字（最多 19 位）</string>
+    <string name="field_expiry">有效期</string>
+    <string name="field_issuer">发卡行</string>
+    <string name="field_pass_name">卡券名称</string>
+    <string name="field_code_value">条码值</string>
+    <string name="field_full_name">姓名</string>
+    <string name="field_id_number">证件号码</string>
+
+    <string name="field_origin_code">出发地代码</string>
+    <string name="field_dest_code">目的地代码</string>
+    <string name="field_origin_city">出发城市</string>
+    <string name="field_dest_city">目的城市</string>
+    <string name="field_dep_terminal">出发航站楼</string>
+    <string name="field_arr_terminal">到达航站楼</string>
+    <string name="field_carrier">承运人</string>
+    <string name="field_flight_num">航班号</string>
+    <string name="field_gate">登机口</string>
+    <string name="field_seat">座位</string>
+    <string name="field_group">登机区</string>
+    <string name="field_boarding">登机时间</string>
+    <string name="field_passenger_name">乘客姓名</string>
+    <string name="field_cabin_class">舱位等级</string>
+    <string name="field_confirmation_pnr">确认码 / PNR</string>
+
+    <string name="field_venue_name">场馆名称</string>
+    <string name="field_venue_address">场馆地址（可选）</string>
+    <string name="field_section">区域</string>
+    <string name="field_row">排</string>
+    <string name="field_holder_name">持票人姓名</string>
+    <string name="field_ticket_type">门票类型</string>
+    <string name="field_ticket_number">票号</string>
+    <string name="field_confirmation">确认码</string>
+
+    <string name="field_balance">余额</string>
+    <string name="field_currency">货币</string>
+
+    <string name="field_account_name">账户名称</string>
+    <string name="field_account_id">账户 ID</string>
+    <string name="field_points">积分</string>
+    <string name="field_points_label">积分标签</string>
+    <string name="field_second_points">次级积分</string>
+    <string name="field_second_label">次级标签</string>
+    <string name="field_membership_tier">会员等级</string>
+
+    <string name="field_trip_type">行程类型</string>
+    <string name="field_origin_station">出发站</string>
+    <string name="field_dest_station">目的站</string>
+    <string name="field_code">代码</string>
+    <string name="field_zone">区域</string>
+    <string name="field_fare">票价</string>
+
+    <string name="field_offer_headline">优惠标题</string>
+    <string name="field_promo_code">优惠码</string>
+    <string name="field_channel">渠道</string>
+    <string name="field_valid_from">生效日期（可选）</string>
+    <string name="field_terms">条款与条件（可选）</string>
+
+    <string name="label_additional_info">附加信息</string>
+    <string name="field_card_title_event">卡片标题 / 项目 / 活动名称</string>
+    <string name="field_barcode_alt_text">条码替代文本（可选）</string>
+    <string name="field_description_note">描述 / 副标题 / 备注</string>
+    <string name="field_date_validity">日期 / 有效期（可选）</string>
+
+    <string name="id_type_passport">护照</string>
+    <string name="id_type_drivers_license">驾驶证</string>
+    <string name="id_type_national_id">身份证</string>
+    <string name="id_type_other">其他</string>
+
+    <string name="pass_sub_boarding_pass">登机牌</string>
+    <string name="pass_sub_event_ticket">活动门票</string>
+    <string name="pass_sub_gift_card">礼品卡</string>
+    <string name="pass_sub_loyalty_card">会员卡</string>
+    <string name="pass_sub_transit_pass">交通卡</string>
+    <string name="pass_sub_offer">优惠券</string>
+    <string name="pass_sub_pass">卡券</string>
+
+    <string name="badge_redeemed">已使用</string>
+
+</resources>

@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">वॉलेट अनलॉक करा</string>
+    <string name="biometric_unlock_subtitle">उघडण्यासाठी तुमचे बायोमेट्रिक प्रमाणित करा</string>
+
+    <string name="pass_imported">पास आयात केला</string>
+    <string name="unsupported_pass_format">असमर्थित पास स्वरूप</string>
+    <string name="invalid_pkpass_file">अवैध .pkpass फाइल</string>
+
+    <string name="action_delete">हटवा</string>
+    <string name="action_cancel">रद्द करा</string>
+    <string name="action_edit">संपादित करा</string>
+    <string name="action_close">बंद करा</string>
+    <string name="action_export">निर्यात करा</string>
+    <string name="action_restore">पुनर्संचयित करा</string>
+    <string name="action_copied">कॉपी केले</string>
+    <string name="action_copy_number">नंबर कॉपी करा</string>
+    <string name="action_copy_code">कोड कॉपी करा</string>
+    <string name="action_copy_id">आयडी नंबर कॉपी करा</string>
+    <string name="action_mask">लपवा</string>
+    <string name="action_reveal">दाखवा</string>
+    <string name="action_show_barcode">बारकोड दाखवा</string>
+    <string name="action_mark_active">सक्रिय चिन्हांकित करा</string>
+    <string name="action_mark_redeemed">वापरलेले चिन्हांकित करा</string>
+    <string name="action_save_card">कार्ड जतन करा</string>
+    <string name="action_update_card">कार्ड अद्यतनित करा</string>
+    <string name="action_save_pass">पास जतन करा</string>
+    <string name="action_update_pass">पास अद्यतनित करा</string>
+    <string name="action_save_identity">ओळखपत्र जतन करा</string>
+    <string name="action_update_identity">ओळखपत्र अद्यतनित करा</string>
+
+    <string name="cd_settings">सेटिंग्ज</string>
+    <string name="cd_add">जोडा</string>
+    <string name="cd_timeline">कालक्रम</string>
+    <string name="cd_clear">साफ करा</string>
+    <string name="cd_back">मागे</string>
+    <string name="cd_remove">काढा</string>
+    <string name="cd_scan">स्कॅन</string>
+    <string name="cd_full_image">पूर्ण प्रतिमा</string>
+    <string name="cd_side_image">%1$s प्रतिमा</string>
+
+    <string name="tab_payments">पेमेंट्स</string>
+    <string name="tab_cards">कार्ड्स</string>
+    <string name="tab_passes">पासेस</string>
+    <string name="tab_identity">ओळख</string>
+
+    <string name="delete_dialog_title">हटवायचे?</string>
+    <string name="delete_card_title">कार्ड हटवायचे?</string>
+    <string name="delete_pass_title">पास हटवायचा?</string>
+    <string name="delete_identity_title">ओळखपत्र हटवायचे?</string>
+    <string name="delete_confirm_message">तुम्हाला नक्की \"%1$s\" हटवायचे आहे का? ही कृती पूर्ववत करता येणार नाही.</string>
+
+    <string name="search_cards_hint">कार्ड शोधा...</string>
+    <string name="search_passes_hint">पास शोधा...</string>
+    <string name="search_identities_hint">ओळखपत्रे शोधा...</string>
+
+    <string name="filter_all">सर्व</string>
+    <string name="pass_cat_loyalty">लॉयल्टी</string>
+    <string name="pass_cat_gift_card">गिफ्ट कार्ड</string>
+    <string name="pass_cat_offer">ऑफर</string>
+    <string name="pass_cat_event_ticket">इव्हेंट तिकीट</string>
+    <string name="pass_cat_boarding_pass">बोर्डिंग पास</string>
+    <string name="pass_cat_transit">ट्रान्झिट</string>
+    <string name="pass_cat_generic">सामान्य</string>
+
+    <string name="empty_cards">अद्याप कोणतेही क्रेडिट किंवा डेबिट कार्ड नाही.\nजोडण्यासाठी \'+\' वर टॅप करा.</string>
+    <string name="empty_cards_search">कोणतेही कार्ड सापडले नाही.</string>
+    <string name="empty_passes">अद्याप कोणताही पास जोडलेला नाही.\nजोडण्यासाठी \'+\' वर टॅप करा.</string>
+    <string name="empty_passes_search">कोणताही पास सापडला नाही.</string>
+    <string name="empty_identities">अद्याप कोणतेही ओळखपत्र नाही.\nजोडण्यासाठी \'+\' वर टॅप करा.</string>
+    <string name="empty_identities_search">कोणतेही ओळखपत्र सापडले नाही.</string>
+
+    <string name="title_settings">सेटिंग्ज</string>
+    <string name="title_add_payment">कार्ड जोडा</string>
+    <string name="title_edit_card">कार्ड संपादित करा</string>
+    <string name="title_add_pass">पास जोडा</string>
+    <string name="title_edit_pass">पास संपादित करा</string>
+    <string name="title_add_identity">ओळख जोडा</string>
+    <string name="title_edit_identity">ओळख संपादित करा</string>
+    <string name="title_card_details">कार्ड तपशील</string>
+
+    <string name="section_startup_layout">स्टार्टअप आणि लेआउट</string>
+    <string name="setting_auth_screen">प्रमाणीकरण स्क्रीन</string>
+    <string name="setting_auth_subtitle">अॅप सुरू होताना बायोमेट्रिक्स आवश्यक करा</string>
+    <string name="setting_default_screen">डीफॉल्ट स्क्रीन</string>
+    <string name="section_appearance">दिसणे</string>
+    <string name="setting_app_theme">अॅप थीम</string>
+    <string name="dialog_choose_theme">थीम निवडा</string>
+    <string name="option_follow_system">सिस्टमनुसार</string>
+    <string name="option_dark">गडद</string>
+    <string name="option_light">प्रकाश</string>
+    <string name="setting_language">भाषा</string>
+    <string name="dialog_choose_language">भाषा निवडा</string>
+    <string name="section_data_management">डेटा व्यवस्थापन</string>
+    <string name="setting_create_backup">बॅकअप तयार करा</string>
+    <string name="setting_create_backup_subtitle">तुमच्या डेटाची एनक्रिप्टेड प्रत जतन करा</string>
+    <string name="setting_restore_backup">बॅकअपमधून पुनर्संचयित करा</string>
+    <string name="setting_restore_backup_subtitle">बॅकअप फाइलमधून सध्याचा डेटा बदला</string>
+    <string name="setting_trademark_notice">ट्रेडमार्क सूचना</string>
+    <string name="setting_trademark_subtitle">कार्ड नेटवर्क लोगो त्यांच्या मालकांचे ट्रेडमार्क आहेत</string>
+    <string name="dialog_trademark_title">ट्रेडमार्क योग्य वापर सूचना</string>
+    <string name="dialog_trademark_body">या अॅपमध्ये दर्शवलेले Visa, Mastercard, RuPay, American Express आणि Discover लोगो त्यांच्या संबंधित मालकांचे नोंदणीकृत ट्रेडमार्क आहेत.\n\nहे लोगो केवळ कार्ड नेटवर्क ओळखण्यासाठी वापरले जातात.\n\nहे अॅप यापैकी कोणत्याही कंपनीशी संलग्न, समर्थित किंवा प्रायोजित नाही.</string>
+    <string name="section_about">माहिती</string>
+    <string name="setting_report_error">त्रुटी नोंदवा</string>
+    <string name="setting_report_error_subtitle">बग सापडला? GitHub वर आम्हाला कळवा.</string>
+
+    <string name="dialog_export_title">एनक्रिप्टेड बॅकअप निर्यात करा</string>
+    <string name="dialog_export_message">ही बॅकअप फाइल एनक्रिप्ट करण्यासाठी पासवर्ड टाका:</string>
+    <string name="dialog_restore_title">बॅकअप पुनर्संचयित करा</string>
+    <string name="dialog_restore_message">हा बॅकअप एनक्रिप्ट करण्यासाठी वापरलेला पासवर्ड टाका:</string>
+    <string name="field_password">पासवर्ड</string>
+    <string name="progress_processing_backup">एनक्रिप्टेड बॅकअप प्रक्रिया सुरू आहे...</string>
+    <string name="error_open_output_file">आउटपुट फाइल उघडण्यात अक्षम</string>
+    <string name="error_read_backup_file">बॅकअप फाइल वाचण्यात अक्षम</string>
+    <string name="error_unknown">अज्ञात त्रुटी</string>
+    <string name="toast_backup_exported">बॅकअप यशस्वीरित्या निर्यात झाला</string>
+    <string name="toast_export_failed">निर्यात अयशस्वी: %1$s</string>
+    <string name="toast_restore_failed">पुनर्संचयित अयशस्वी: %1$s</string>
+    <string name="toast_backup_restored">बॅकअप यशस्वीरित्या पुनर्संचयित झाला!</string>
+    <string name="toast_incorrect_password">चुकीचा पासवर्ड किंवा खराब झालेली फाइल</string>
+
+    <string name="toast_copied">%1$s कॉपी केले</string>
+    <string name="toast_barcode_copied">बारकोड मूल्य कॉपी केले</string>
+    <string name="toast_id_copied">आयडी नंबर कॉपी केला</string>
+    <string name="toast_decrypt_pdf_failed">PDF दस्तऐवज डिक्रिप्ट करण्यात अयशस्वी</string>
+    <string name="toast_cannot_open_pdf">PDF दस्तऐवज उघडू शकत नाही</string>
+
+    <string name="section_financial_details">आर्थिक तपशील</string>
+    <string name="section_pass_details">पास तपशील</string>
+    <string name="section_identity_details">ओळख तपशील</string>
+    <string name="section_attachments">जोडण्या</string>
+    <string name="section_color_theme">रंग थीम</string>
+    <string name="section_card_network">कार्ड नेटवर्क</string>
+    <string name="section_pass_color">पास रंग</string>
+    <string name="section_pass_type">पास प्रकार</string>
+    <string name="section_barcode_format">बारकोड स्वरूप</string>
+    <string name="section_id_card_type">ओळखपत्र प्रकार</string>
+
+    <string name="detail_cardholder">कार्डधारक</string>
+    <string name="detail_expires">कालबाह्य</string>
+    <string name="detail_network">नेटवर्क</string>
+    <string name="detail_issuer">जारीकर्ता</string>
+    <string name="detail_note">टीप</string>
+    <string name="detail_organization">संस्था</string>
+    <string name="detail_barcode_value">बारकोड मूल्य</string>
+    <string name="detail_format">स्वरूप</string>
+    <string name="detail_alt_text">पर्यायी मजकूर</string>
+    <string name="detail_pass_type">पास प्रकार</string>
+    <string name="detail_description">वर्णन</string>
+    <string name="detail_relevant_date">संबंधित तारीख</string>
+    <string name="detail_name">नाव</string>
+    <string name="detail_id_type">आयडी प्रकार</string>
+
+    <string name="label_card_default">कार्ड</string>
+    <string name="label_front">पुढील</string>
+    <string name="label_back">मागील</string>
+    <string name="label_tap_to_open_doc">दस्तऐवज उघडण्यासाठी टॅप करा</string>
+    <string name="attachment_front_attached">पुढील बाजू जोडली</string>
+    <string name="attachment_front_image">पुढील प्रतिमा</string>
+    <string name="attachment_back_attached">मागील बाजू जोडली</string>
+    <string name="attachment_back_image">मागील प्रतिमा</string>
+    <string name="attachment_pdf_attached">PDF जोडले</string>
+    <string name="attachment_attach_pdf">PDF दस्तऐवज जोडा</string>
+
+    <string name="camera_permission_required">स्कॅन करण्यासाठी कॅमेरा परवानगी आवश्यक आहे</string>
+
+    <string name="preview_card_name">कार्डचे नाव</string>
+    <string name="preview_organization_name">संस्थेचे नाव</string>
+    <string name="preview_full_name">पूर्ण नाव</string>
+
+    <string name="field_additional_note">अतिरिक्त टीप (ऐच्छिक)</string>
+    <string name="field_cardholder_name">कार्डचे नाव</string>
+    <string name="field_card_number">कार्ड क्रमांक</string>
+    <string name="label_allow_long_number">16 पेक्षा जास्त अंक अनुमती द्या (19 पर्यंत)</string>
+    <string name="field_expiry">कालबाह्यता</string>
+    <string name="field_issuer">जारीकर्ता</string>
+    <string name="field_pass_name">पास नाव</string>
+    <string name="field_code_value">कोड मूल्य</string>
+    <string name="field_full_name">पूर्ण नाव</string>
+    <string name="field_id_number">आयडी क्रमांक</string>
+
+    <string name="field_origin_code">प्रारंभ कोड</string>
+    <string name="field_dest_code">गंतव्य कोड</string>
+    <string name="field_origin_city">प्रारंभ शहर</string>
+    <string name="field_dest_city">गंतव्य शहर</string>
+    <string name="field_dep_terminal">निर्गमन टर्मिनल</string>
+    <string name="field_arr_terminal">आगमन टर्मिनल</string>
+    <string name="field_carrier">वाहक</string>
+    <string name="field_flight_num">फ्लाइट #</string>
+    <string name="field_gate">गेट</string>
+    <string name="field_seat">सीट</string>
+    <string name="field_group">गट</string>
+    <string name="field_boarding">बोर्डिंग</string>
+    <string name="field_passenger_name">प्रवाशाचे नाव</string>
+    <string name="field_cabin_class">केबिन वर्ग</string>
+    <string name="field_confirmation_pnr">पुष्टीकरण / PNR कोड</string>
+
+    <string name="field_venue_name">ठिकाणाचे नाव</string>
+    <string name="field_venue_address">ठिकाणाचा पत्ता (ऐच्छिक)</string>
+    <string name="field_section">विभाग</string>
+    <string name="field_row">रांग</string>
+    <string name="field_holder_name">धारकाचे नाव</string>
+    <string name="field_ticket_type">तिकीट प्रकार</string>
+    <string name="field_ticket_number">तिकीट क्रमांक</string>
+    <string name="field_confirmation">पुष्टीकरण</string>
+
+    <string name="field_balance">शिल्लक</string>
+    <string name="field_currency">चलन</string>
+
+    <string name="field_account_name">खाते नाव</string>
+    <string name="field_account_id">खाते आयडी</string>
+    <string name="field_points">गुण</string>
+    <string name="field_points_label">गुण लेबल</string>
+    <string name="field_second_points">अतिरिक्त गुण</string>
+    <string name="field_second_label">अतिरिक्त लेबल</string>
+    <string name="field_membership_tier">सदस्यत्व स्तर</string>
+
+    <string name="field_trip_type">प्रवास प्रकार</string>
+    <string name="field_origin_station">प्रारंभ स्थानक</string>
+    <string name="field_dest_station">गंतव्य स्थानक</string>
+    <string name="field_code">कोड</string>
+    <string name="field_zone">झोन</string>
+    <string name="field_fare">भाडे</string>
+
+    <string name="field_offer_headline">ऑफर शीर्षक</string>
+    <string name="field_promo_code">प्रोमो कोड</string>
+    <string name="field_channel">चॅनेल</string>
+    <string name="field_valid_from">पासून वैध (ऐच्छिक)</string>
+    <string name="field_terms">अटी व शर्ती (ऐच्छिक)</string>
+
+    <string name="label_additional_info">अतिरिक्त माहिती</string>
+    <string name="field_card_title_event">शीर्षक / कार्यक्रम / इव्हेंट नाव</string>
+    <string name="field_barcode_alt_text">बारकोड पर्यायी मजकूर (ऐच्छिक)</string>
+    <string name="field_description_note">वर्णन / उपशीर्षक / टीप</string>
+    <string name="field_date_validity">तारीख / कालबाह्यता / वैधता (ऐच्छिक)</string>
+
+    <string name="id_type_passport">पासपोर्ट</string>
+    <string name="id_type_drivers_license">ड्रायव्हिंग लायसन्स</string>
+    <string name="id_type_national_id">राष्ट्रीय ओळखपत्र</string>
+    <string name="id_type_other">इतर</string>
+
+    <string name="pass_sub_boarding_pass">बोर्डिंग पास</string>
+    <string name="pass_sub_event_ticket">इव्हेंट तिकीट</string>
+    <string name="pass_sub_gift_card">गिफ्ट कार्ड</string>
+    <string name="pass_sub_loyalty_card">लॉयल्टी कार्ड</string>
+    <string name="pass_sub_transit_pass">ट्रान्झिट पास</string>
+    <string name="pass_sub_offer">ऑफर</string>
+    <string name="pass_sub_pass">पास</string>
+
+    <string name="badge_redeemed">वापरलेले</string>
+
+</resources>

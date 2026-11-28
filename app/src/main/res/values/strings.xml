@@ -1,0 +1,306 @@
+<resources>
+    <string name="app_name" translatable="false">Wallet</string>
+
+    <string name="biometric_unlock_title">Unlock Wallet</string>
+    <string name="biometric_unlock_subtitle">Confirm your biometric credentials to open</string>
+
+    <string name="pass_imported">Pass imported</string>
+    <string name="unsupported_pass_format">Unsupported pass format</string>
+    <string name="invalid_pkpass_file">Invalid .pkpass file</string>
+
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_close">Close</string>
+    <string name="action_export">Export</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_copied">Copied</string>
+    <string name="action_copy_number">Copy Number</string>
+    <string name="action_copy_code">Copy Code</string>
+    <string name="action_copy_id">Copy ID Number</string>
+    <string name="action_mask">Mask</string>
+    <string name="action_reveal">Reveal</string>
+    <string name="action_show_barcode">Show Barcode</string>
+    <string name="action_mark_active">Mark Active</string>
+    <string name="action_mark_redeemed">Mark Redeemed</string>
+    <string name="action_save_card">Save Card</string>
+    <string name="action_update_card">Update Card</string>
+    <string name="action_save_pass">Save Pass</string>
+    <string name="action_update_pass">Update Pass</string>
+    <string name="action_save_identity">Save Identity Card</string>
+    <string name="action_update_identity">Update Identity Card</string>
+
+    <string name="cd_github" translatable="false">GitHub</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_add">Add</string>
+    <string name="cd_timeline">Timeline</string>
+    <string name="cd_clear">Clear</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_remove">Remove</string>
+    <string name="cd_scan">Scan</string>
+    <string name="cd_import_pkpass" translatable="false">Import .pkpass</string>
+    <string name="cd_pdf_document" translatable="false">PDF Document</string>
+    <string name="cd_pdf_attached" translatable="false">PDF Attached</string>
+    <string name="cd_full_image">Full Image</string>
+    <string name="cd_side_image">%1$s Image</string>
+
+    <string name="tab_payments">Payments</string>
+    <string name="tab_cards">Cards</string>
+    <string name="tab_passes">Passes</string>
+    <string name="tab_identity">Identity</string>
+
+    <string name="delete_dialog_title">Delete?</string>
+    <string name="delete_card_title">Delete Card?</string>
+    <string name="delete_pass_title">Delete Pass?</string>
+    <string name="delete_identity_title">Delete Identity Card?</string>
+    <string name="delete_confirm_message">Are you sure you want to delete \"%1$s\"? This action cannot be undone.</string>
+
+    <string name="search_cards_hint">Search cards...</string>
+    <string name="search_passes_hint">Search passes...</string>
+    <string name="search_identities_hint">Search identities...</string>
+
+    <string name="filter_all">ALL</string>
+    <string name="pass_cat_loyalty">LOYALTY</string>
+    <string name="pass_cat_gift_card">GIFT CARD</string>
+    <string name="pass_cat_offer">OFFER</string>
+    <string name="pass_cat_event_ticket">EVENT TICKET</string>
+    <string name="pass_cat_boarding_pass">BOARDING PASS</string>
+    <string name="pass_cat_transit">TRANSIT</string>
+    <string name="pass_cat_generic">GENERIC</string>
+
+    <string name="empty_cards">No credit or debit cards yet.\nTap the \'+\' to add one.</string>
+    <string name="empty_cards_search">No cards found.</string>
+    <string name="empty_passes">No passes added yet.\nTap the \'+\' to add one.</string>
+    <string name="empty_passes_search">No passes found.</string>
+    <string name="empty_identities">No identity cards yet.\nTap the \'+\' to add one.</string>
+    <string name="empty_identities_search">No identity cards found.</string>
+
+    <string name="title_settings">Settings</string>
+    <string name="title_add_payment">Add Payment</string>
+    <string name="title_edit_card">Edit Card</string>
+    <string name="title_add_pass">Add Pass</string>
+    <string name="title_edit_pass">Edit Pass</string>
+    <string name="title_add_identity">Add Identity</string>
+    <string name="title_edit_identity">Edit Identity</string>
+    <string name="title_card_details">Card Details</string>
+
+    <string name="setting_buy_coffee" translatable="false">Buy Me a Coffee</string>
+    <string name="section_startup_layout">Startup &amp; Layout</string>
+    <string name="setting_auth_screen">Authentication Screen</string>
+    <string name="setting_auth_subtitle">Require biometrics when app starts</string>
+    <string name="setting_default_screen">Default Screen</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="setting_app_theme">App Theme</string>
+    <string name="dialog_choose_theme">Choose Theme</string>
+    <string name="option_follow_system">Follow System</string>
+    <string name="option_dark">Dark</string>
+    <string name="option_light">Light</string>
+    <string name="setting_language">Language</string>
+    <string name="dialog_choose_language">Choose Language</string>
+    <string name="section_data_management">Data Management</string>
+    <string name="setting_create_backup">Create Backup</string>
+    <string name="setting_create_backup_subtitle">Save an encrypted copy of your data</string>
+    <string name="setting_restore_backup">Restore from Backup</string>
+    <string name="setting_restore_backup_subtitle">Replace current data from a backup file</string>
+    <string name="setting_trademark_notice">Trademark Notice</string>
+    <string name="setting_trademark_subtitle">Card network logos are trademarks of their owners</string>
+    <string name="dialog_trademark_title">Trademark Fair Use Notice</string>
+    <string name="dialog_trademark_body">The Visa, Mastercard, RuPay, American Express, and Discover logos displayed in this application are registered trademarks of their respective owners.\n\nThese logos are used solely for identifying the card network. This usage constitutes nominative fair use.\n\nThis application is not affiliated with, endorsed by, or sponsored by any of these companies.</string>
+    <string name="section_about">About</string>
+    <string name="setting_report_error">Report Error</string>
+    <string name="setting_report_error_subtitle">Found a bug? Let us know on GitHub.</string>
+
+    <string name="dialog_export_title">Export Encrypted Backup</string>
+    <string name="dialog_export_message">Enter a password to encrypt this backup file:</string>
+    <string name="dialog_restore_title">Restore Backup</string>
+    <string name="dialog_restore_message">Enter the password that was used to encrypt this backup:</string>
+    <string name="field_password">Password</string>
+    <string name="progress_processing_backup">Processing encrypted backup...</string>
+    <string name="error_open_output_file">Unable to open output file</string>
+    <string name="error_read_backup_file">Unable to read backup file</string>
+    <string name="error_unknown">Unknown error</string>
+    <string name="toast_backup_exported">Backup exported successfully</string>
+    <string name="toast_export_failed">Export failed: %1$s</string>
+    <string name="toast_restore_failed">Restore failed: %1$s</string>
+    <string name="toast_backup_restored">Backup restored successfully!</string>
+    <string name="toast_incorrect_password">Incorrect password or corrupted file</string>
+
+    <string name="toast_copied">%1$s copied</string>
+    <string name="toast_barcode_copied">Barcode value copied</string>
+    <string name="toast_id_copied">ID number copied</string>
+    <string name="toast_decrypt_pdf_failed">Failed to decrypt PDF document</string>
+    <string name="toast_cannot_open_pdf">Cannot open PDF document</string>
+
+    <string name="section_financial_details">FINANCIAL DETAILS</string>
+    <string name="section_pass_details">PASS DETAILS</string>
+    <string name="section_identity_details">IDENTITY DETAILS</string>
+    <string name="section_attachments">ATTACHMENTS</string>
+    <string name="section_color_theme">COLOR THEME</string>
+    <string name="section_card_network">CARD NETWORK</string>
+    <string name="section_pass_color">PASS COLOR</string>
+    <string name="section_pass_type">PASS TYPE</string>
+    <string name="section_barcode_format">BARCODE FORMAT</string>
+    <string name="section_id_card_type">ID CARD TYPE</string>
+
+    <string name="detail_cardholder">Cardholder</string>
+    <string name="detail_expires">Expires</string>
+    <string name="detail_network">Network</string>
+    <string name="detail_issuer">Issuer</string>
+    <string name="detail_note">Note</string>
+    <string name="detail_organization">Organization</string>
+    <string name="detail_barcode_value">Barcode Value</string>
+    <string name="detail_format">Format</string>
+    <string name="detail_alt_text">Alt Text</string>
+    <string name="detail_pass_type">Pass Type</string>
+    <string name="detail_description">Description</string>
+    <string name="detail_relevant_date">Relevant Date</string>
+    <string name="detail_name">Name</string>
+    <string name="detail_id_type">ID Type</string>
+
+    <string name="label_card_default">Card</string>
+    <string name="label_front">Front</string>
+    <string name="label_back">Back</string>
+    <string name="label_attached_document" translatable="false">Attached Document.pdf</string>
+    <string name="label_tap_to_open_doc">Tap to open document</string>
+    <string name="attachment_front_attached">Front Attached</string>
+    <string name="attachment_front_image">Front Image</string>
+    <string name="attachment_back_attached">Back Attached</string>
+    <string name="attachment_back_image">Back Image</string>
+    <string name="attachment_pdf_attached">PDF Attached</string>
+    <string name="attachment_attach_pdf">Attach PDF Document</string>
+
+    <string name="camera_permission_required">Camera permission required to scan</string>
+
+    <string name="preview_card_name">CARD NAME</string>
+    <string name="preview_organization_name">ORGANIZATION NAME</string>
+    <string name="preview_full_name">FULL NAME</string>
+
+    <string name="field_additional_note">Additional Note (optional)</string>
+    <string name="field_cardholder_name">Card Name</string>
+    <string name="field_card_number">Card Number</string>
+    <string name="label_allow_long_number">Allow &gt;16 digits (up to 19)</string>
+    <string name="field_expiry">Expiry</string>
+    <string name="placeholder_expiry" translatable="false">MM/YY</string>
+    <string name="field_issuer">Issuer</string>
+    <string name="field_pass_name">Pass Name</string>
+    <string name="field_code_value">Code Value</string>
+    <string name="field_full_name">Full Name</string>
+    <string name="field_id_number">ID Number</string>
+
+    <string name="field_origin_code">Origin Code</string>
+    <string name="field_dest_code">Dest Code</string>
+    <string name="field_origin_city">Origin City</string>
+    <string name="field_dest_city">Dest City</string>
+    <string name="field_dep_terminal">Dep Terminal</string>
+    <string name="field_arr_terminal">Arr Terminal</string>
+    <string name="field_carrier">Carrier</string>
+    <string name="field_flight_num">Flight #</string>
+    <string name="field_gate">Gate</string>
+    <string name="field_seat">Seat</string>
+    <string name="field_group">Group</string>
+    <string name="field_boarding">Boarding</string>
+    <string name="field_passenger_name">Passenger Name</string>
+    <string name="field_cabin_class">Cabin Class</string>
+    <string name="field_confirmation_pnr">Confirmation / PNR Code</string>
+
+    <string name="field_venue_name">Venue Name</string>
+    <string name="field_venue_address">Venue Address (optional)</string>
+    <string name="field_section">Section</string>
+    <string name="field_row">Row</string>
+    <string name="field_holder_name">Holder Name</string>
+    <string name="field_ticket_type">Ticket Type</string>
+    <string name="field_ticket_number">Ticket Number</string>
+    <string name="field_confirmation">Confirmation</string>
+
+    <string name="field_balance">Balance</string>
+    <string name="field_currency">Currency</string>
+    <string name="field_pin" translatable="false">PIN</string>
+
+    <string name="field_account_name">Account Name</string>
+    <string name="field_account_id">Account ID</string>
+    <string name="field_points">Points</string>
+    <string name="field_points_label">Points Label</string>
+    <string name="field_second_points">2nd Points</string>
+    <string name="field_second_label">2nd Label</string>
+    <string name="field_membership_tier">Membership Tier</string>
+
+    <string name="field_trip_type">Trip Type</string>
+    <string name="field_origin_station">Origin Station</string>
+    <string name="field_dest_station">Dest Station</string>
+    <string name="field_code">Code</string>
+    <string name="field_zone">Zone</string>
+    <string name="field_fare">Fare</string>
+
+    <string name="field_offer_headline">Offer Headline</string>
+    <string name="field_promo_code">Promo Code</string>
+    <string name="field_channel">Channel</string>
+    <string name="field_valid_from">Valid From (optional)</string>
+    <string name="field_terms">Terms &amp; Conditions (optional)</string>
+
+    <string name="label_additional_info">Additional Information</string>
+    <string name="field_card_title_event">Card Title / Program / Event Name</string>
+    <string name="field_barcode_alt_text">Barcode Alt Text (optional)</string>
+    <string name="field_description_note">Description / Subheader / Note</string>
+    <string name="field_date_validity">Date / Expiry / Validity (optional)</string>
+
+    <string name="transit_rail" translatable="false">RAIL</string>
+    <string name="transit_bus" translatable="false">BUS</string>
+    <string name="transit_subway" translatable="false">SUBWAY</string>
+    <string name="transit_tram" translatable="false">TRAM</string>
+    <string name="transit_ferry" translatable="false">FERRY</string>
+
+    <string name="id_type_passport">Passport</string>
+    <string name="id_type_drivers_license">Driver\'s License</string>
+    <string name="id_type_national_id">National ID</string>
+    <string name="id_type_aadhaar" translatable="false">Aadhaar</string>
+    <string name="id_type_other">Other</string>
+
+    <string name="pass_sub_boarding_pass">Boarding pass</string>
+    <string name="pass_sub_event_ticket">Event ticket</string>
+    <string name="pass_sub_gift_card">Gift card</string>
+    <string name="pass_sub_loyalty_card">Loyalty card</string>
+    <string name="pass_sub_transit_pass">Transit pass</string>
+    <string name="pass_sub_offer">Offer</string>
+    <string name="pass_sub_pass">Pass</string>
+
+    <string name="badge_redeemed">REDEEMED</string>
+    <string name="pass_lbl_flight" translatable="false">FLIGHT</string>
+    <string name="pass_lbl_gate" translatable="false">GATE</string>
+    <string name="pass_lbl_seat" translatable="false">SEAT</string>
+    <string name="pass_lbl_passenger" translatable="false">PASSENGER</string>
+    <string name="pass_lbl_group" translatable="false">GROUP</string>
+    <string name="pass_lbl_boarding" translatable="false">BOARDING</string>
+    <string name="pass_lbl_cabin" translatable="false">CABIN</string>
+    <string name="pass_lbl_venue" translatable="false">VENUE</string>
+    <string name="pass_lbl_date_time" translatable="false">DATE &amp; TIME</string>
+    <string name="pass_lbl_section" translatable="false">SECTION</string>
+    <string name="pass_lbl_row" translatable="false">ROW</string>
+    <string name="pass_lbl_type" translatable="false">TYPE</string>
+    <string name="pass_lbl_balance" translatable="false">BALANCE</string>
+    <string name="pass_lbl_pin" translatable="false">PIN</string>
+    <string name="pass_lbl_card_number" translatable="false">CARD NUMBER</string>
+    <string name="pass_lbl_member" translatable="false">MEMBER</string>
+    <string name="pass_lbl_points" translatable="false">POINTS</string>
+    <string name="pass_lbl_tier" translatable="false">TIER</string>
+    <string name="pass_lbl_account_id" translatable="false">ACCOUNT ID</string>
+    <string name="pass_lbl_pass_type" translatable="false">PASS TYPE</string>
+    <string name="pass_lbl_fare" translatable="false">FARE</string>
+    <string name="pass_lbl_zone" translatable="false">ZONE</string>
+    <string name="pass_lbl_validity" translatable="false">VALIDITY</string>
+    <string name="pass_lbl_promo_code" translatable="false">PROMO CODE</string>
+    <string name="pass_lbl_expires" translatable="false">EXPIRES</string>
+    <string name="pass_lbl_header" translatable="false">HEADER</string>
+    <string name="pass_lbl_subheader" translatable="false">SUBHEADER</string>
+    <string name="pass_lbl_details" translatable="false">DETAILS</string>
+    <string name="pass_lbl_date" translatable="false">DATE</string>
+
+    <string name="pass_val_venue" translatable="false">Venue</string>
+    <string name="pass_val_upcoming" translatable="false">Upcoming</string>
+    <string name="pass_val_member" translatable="false">Member</string>
+    <string name="pass_val_all_zones" translatable="false">All Zones</string>
+    <string name="pass_val_transit_ticket" translatable="false">Transit Ticket</string>
+    <string name="pass_val_active" translatable="false">Active</string>
+    <string name="pass_val_special_offer" translatable="false">Special Offer</string>
+    <string name="pass_val_limited_time" translatable="false">Limited time</string>
+    <string name="pass_val_wallet_pass" translatable="false">Wallet Pass</string>
+</resources>

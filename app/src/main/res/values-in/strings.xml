@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">Buka Wallet</string>
+    <string name="biometric_unlock_subtitle">Konfirmasi biometrik Anda untuk membuka</string>
+
+    <string name="pass_imported">Kartu pas diimpor</string>
+    <string name="unsupported_pass_format">Format pas tidak didukung</string>
+    <string name="invalid_pkpass_file">File .pkpass tidak valid</string>
+
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_export">Ekspor</string>
+    <string name="action_restore">Pulihkan</string>
+    <string name="action_copied">Disalin</string>
+    <string name="action_copy_number">Salin Nomor</string>
+    <string name="action_copy_code">Salin Kode</string>
+    <string name="action_copy_id">Salin Nomor ID</string>
+    <string name="action_mask">Sembunyikan</string>
+    <string name="action_reveal">Tampilkan</string>
+    <string name="action_show_barcode">Tampilkan Kode Batang</string>
+    <string name="action_mark_active">Tandai Aktif</string>
+    <string name="action_mark_redeemed">Tandai Terpakai</string>
+    <string name="action_save_card">Simpan Kartu</string>
+    <string name="action_update_card">Perbarui Kartu</string>
+    <string name="action_save_pass">Simpan Pas</string>
+    <string name="action_update_pass">Perbarui Pas</string>
+    <string name="action_save_identity">Simpan Identitas</string>
+    <string name="action_update_identity">Perbarui Identitas</string>
+
+    <string name="cd_settings">Pengaturan</string>
+    <string name="cd_add">Tambah</string>
+    <string name="cd_timeline">Linimasa</string>
+    <string name="cd_clear">Bersihkan</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_remove">Hapus</string>
+    <string name="cd_scan">Pindai</string>
+    <string name="cd_full_image">Gambar Penuh</string>
+    <string name="cd_side_image">Gambar %1$s</string>
+
+    <string name="tab_payments">Pembayaran</string>
+    <string name="tab_cards">Kartu</string>
+    <string name="tab_passes">Pas</string>
+    <string name="tab_identity">Identitas</string>
+
+    <string name="delete_dialog_title">Hapus?</string>
+    <string name="delete_card_title">Hapus Kartu?</string>
+    <string name="delete_pass_title">Hapus Pas?</string>
+    <string name="delete_identity_title">Hapus Kartu Identitas?</string>
+    <string name="delete_confirm_message">Yakin ingin menghapus \"%1$s\"? Tindakan ini tidak dapat dibatalkan.</string>
+
+    <string name="search_cards_hint">Cari kartu...</string>
+    <string name="search_passes_hint">Cari pas...</string>
+    <string name="search_identities_hint">Cari identitas...</string>
+
+    <string name="filter_all">SEMUA</string>
+    <string name="pass_cat_loyalty">LOYALITAS</string>
+    <string name="pass_cat_gift_card">KARTU HADIAH</string>
+    <string name="pass_cat_offer">PENAWARAN</string>
+    <string name="pass_cat_event_ticket">TIKET ACARA</string>
+    <string name="pass_cat_boarding_pass">BOARDING PASS</string>
+    <string name="pass_cat_transit">TRANSIT</string>
+    <string name="pass_cat_generic">UMUM</string>
+
+    <string name="empty_cards">Belum ada kartu kredit atau debit.\nKetuk \'+\' untuk menambahkan.</string>
+    <string name="empty_cards_search">Kartu tidak ditemukan.</string>
+    <string name="empty_passes">Belum ada pas ditambahkan.\nKetuk \'+\' untuk menambahkan.</string>
+    <string name="empty_passes_search">Pas tidak ditemukan.</string>
+    <string name="empty_identities">Belum ada kartu identitas.\nKetuk \'+\' untuk menambahkan.</string>
+    <string name="empty_identities_search">Kartu identitas tidak ditemukan.</string>
+
+    <string name="title_settings">Pengaturan</string>
+    <string name="title_add_payment">Tambah Kartu</string>
+    <string name="title_edit_card">Ubah Kartu</string>
+    <string name="title_add_pass">Tambah Pas</string>
+    <string name="title_edit_pass">Ubah Pas</string>
+    <string name="title_add_identity">Tambah Identitas</string>
+    <string name="title_edit_identity">Ubah Identitas</string>
+    <string name="title_card_details">Detail Kartu</string>
+
+    <string name="section_startup_layout">Mulai &amp; Tata Letak</string>
+    <string name="setting_auth_screen">Layar Autentikasi</string>
+    <string name="setting_auth_subtitle">Wajibkan biometrik saat aplikasi dibuka</string>
+    <string name="setting_default_screen">Layar Default</string>
+    <string name="section_appearance">Tampilan</string>
+    <string name="setting_app_theme">Tema Aplikasi</string>
+    <string name="dialog_choose_theme">Pilih Tema</string>
+    <string name="option_follow_system">Ikuti Sistem</string>
+    <string name="option_dark">Gelap</string>
+    <string name="option_light">Terang</string>
+    <string name="setting_language">Bahasa</string>
+    <string name="dialog_choose_language">Pilih Bahasa</string>
+    <string name="section_data_management">Manajemen Data</string>
+    <string name="setting_create_backup">Buat Cadangan</string>
+    <string name="setting_create_backup_subtitle">Simpan salinan terenkripsi data Anda</string>
+    <string name="setting_restore_backup">Pulihkan dari Cadangan</string>
+    <string name="setting_restore_backup_subtitle">Ganti data saat ini dari file cadangan</string>
+    <string name="setting_trademark_notice">Pemberitahuan Merek Dagang</string>
+    <string name="setting_trademark_subtitle">Logo jaringan kartu adalah merek pemiliknya</string>
+    <string name="dialog_trademark_title">Pemberitahuan Penggunaan Wajar Merek Dagang</string>
+    <string name="dialog_trademark_body">Logo Visa, Mastercard, RuPay, American Express, dan Discover yang ditampilkan dalam aplikasi ini adalah merek dagang terdaftar dari pemiliknya masing-masing.\n\nLogo ini hanya digunakan untuk mengidentifikasi jaringan kartu.\n\nAplikasi ini tidak berafiliasi dengan, didukung oleh, atau disponsori oleh perusahaan-perusahaan tersebut.</string>
+    <string name="section_about">Tentang</string>
+    <string name="setting_report_error">Laporkan Kesalahan</string>
+    <string name="setting_report_error_subtitle">Menemukan bug? Beri tahu kami di GitHub.</string>
+
+    <string name="dialog_export_title">Ekspor Cadangan Terenkripsi</string>
+    <string name="dialog_export_message">Masukkan kata sandi untuk mengenkripsi file cadangan ini:</string>
+    <string name="dialog_restore_title">Pulihkan Cadangan</string>
+    <string name="dialog_restore_message">Masukkan kata sandi yang digunakan untuk mengenkripsi cadangan ini:</string>
+    <string name="field_password">Kata Sandi</string>
+    <string name="progress_processing_backup">Memproses cadangan terenkripsi...</string>
+    <string name="error_open_output_file">Tidak dapat membuka file keluaran</string>
+    <string name="error_read_backup_file">Tidak dapat membaca file cadangan</string>
+    <string name="error_unknown">Kesalahan tidak diketahui</string>
+    <string name="toast_backup_exported">Cadangan berhasil diekspor</string>
+    <string name="toast_export_failed">Ekspor gagal: %1$s</string>
+    <string name="toast_restore_failed">Pemulihan gagal: %1$s</string>
+    <string name="toast_backup_restored">Cadangan berhasil dipulihkan!</string>
+    <string name="toast_incorrect_password">Kata sandi salah atau file rusak</string>
+
+    <string name="toast_copied">%1$s disalin</string>
+    <string name="toast_barcode_copied">Nilai kode batang disalin</string>
+    <string name="toast_id_copied">Nomor ID disalin</string>
+    <string name="toast_decrypt_pdf_failed">Gagal mendekripsi dokumen PDF</string>
+    <string name="toast_cannot_open_pdf">Tidak dapat membuka dokumen PDF</string>
+
+    <string name="section_financial_details">DETAIL KEUANGAN</string>
+    <string name="section_pass_details">DETAIL PAS</string>
+    <string name="section_identity_details">DETAIL IDENTITAS</string>
+    <string name="section_attachments">LAMPIRAN</string>
+    <string name="section_color_theme">TEMA WARNA</string>
+    <string name="section_card_network">JARINGAN KARTU</string>
+    <string name="section_pass_color">WARNA PAS</string>
+    <string name="section_pass_type">JENIS PAS</string>
+    <string name="section_barcode_format">FORMAT KODE</string>
+    <string name="section_id_card_type">JENIS KARTU ID</string>
+
+    <string name="detail_cardholder">Pemegang Kartu</string>
+    <string name="detail_expires">Kedaluwarsa</string>
+    <string name="detail_network">Jaringan</string>
+    <string name="detail_issuer">Penerbit</string>
+    <string name="detail_note">Catatan</string>
+    <string name="detail_organization">Organisasi</string>
+    <string name="detail_barcode_value">Nilai Kode</string>
+    <string name="detail_format">Format</string>
+    <string name="detail_alt_text">Teks Alt</string>
+    <string name="detail_pass_type">Jenis Pas</string>
+    <string name="detail_description">Deskripsi</string>
+    <string name="detail_relevant_date">Tanggal Terkait</string>
+    <string name="detail_name">Nama</string>
+    <string name="detail_id_type">Jenis ID</string>
+
+    <string name="label_card_default">Kartu</string>
+    <string name="label_front">Depan</string>
+    <string name="label_back">Belakang</string>
+    <string name="label_tap_to_open_doc">Ketuk untuk membuka dokumen</string>
+    <string name="attachment_front_attached">Depan Terlampir</string>
+    <string name="attachment_front_image">Gambar Depan</string>
+    <string name="attachment_back_attached">Belakang Terlampir</string>
+    <string name="attachment_back_image">Gambar Belakang</string>
+    <string name="attachment_pdf_attached">PDF Terlampir</string>
+    <string name="attachment_attach_pdf">Lampirkan Dokumen PDF</string>
+
+    <string name="camera_permission_required">Izin kamera diperlukan untuk memindai</string>
+
+    <string name="preview_card_name">NAMA KARTU</string>
+    <string name="preview_organization_name">NAMA ORGANISASI</string>
+    <string name="preview_full_name">NAMA LENGKAP</string>
+
+    <string name="field_additional_note">Catatan Tambahan (opsional)</string>
+    <string name="field_cardholder_name">Nama Kartu</string>
+    <string name="field_card_number">Nomor Kartu</string>
+    <string name="label_allow_long_number">Izinkan &gt;16 digit (hingga 19)</string>
+    <string name="field_expiry">Kedaluwarsa</string>
+    <string name="field_issuer">Penerbit</string>
+    <string name="field_pass_name">Nama Pas</string>
+    <string name="field_code_value">Nilai Kode</string>
+    <string name="field_full_name">Nama Lengkap</string>
+    <string name="field_id_number">Nomor ID</string>
+
+    <string name="field_origin_code">Kode Asal</string>
+    <string name="field_dest_code">Kode Tujuan</string>
+    <string name="field_origin_city">Kota Asal</string>
+    <string name="field_dest_city">Kota Tujuan</string>
+    <string name="field_dep_terminal">Term. Berangkat</string>
+    <string name="field_arr_terminal">Term. Tiba</string>
+    <string name="field_carrier">Maskapai</string>
+    <string name="field_flight_num">Penerbangan #</string>
+    <string name="field_gate">Gerbang</string>
+    <string name="field_seat">Kursi</string>
+    <string name="field_group">Grup</string>
+    <string name="field_boarding">Boarding</string>
+    <string name="field_passenger_name">Nama Penumpang</string>
+    <string name="field_cabin_class">Kelas Kabin</string>
+    <string name="field_confirmation_pnr">Kode Konfirmasi / PNR</string>
+
+    <string name="field_venue_name">Nama Tempat</string>
+    <string name="field_venue_address">Alamat Tempat (opsional)</string>
+    <string name="field_section">Bagian</string>
+    <string name="field_row">Baris</string>
+    <string name="field_holder_name">Nama Pemegang</string>
+    <string name="field_ticket_type">Jenis Tiket</string>
+    <string name="field_ticket_number">Nomor Tiket</string>
+    <string name="field_confirmation">Konfirmasi</string>
+
+    <string name="field_balance">Saldo</string>
+    <string name="field_currency">Mata Uang</string>
+
+    <string name="field_account_name">Nama Akun</string>
+    <string name="field_account_id">ID Akun</string>
+    <string name="field_points">Poin</string>
+    <string name="field_points_label">Label Poin</string>
+    <string name="field_second_points">Poin Sekunder</string>
+    <string name="field_second_label">Label Sekunder</string>
+    <string name="field_membership_tier">Tingkat Keanggotaan</string>
+
+    <string name="field_trip_type">Jenis Perjalanan</string>
+    <string name="field_origin_station">Stasiun Asal</string>
+    <string name="field_dest_station">Stasiun Tujuan</string>
+    <string name="field_code">Kode</string>
+    <string name="field_zone">Zona</string>
+    <string name="field_fare">Tarif</string>
+
+    <string name="field_offer_headline">Judul Penawaran</string>
+    <string name="field_promo_code">Kode Promo</string>
+    <string name="field_channel">Saluran</string>
+    <string name="field_valid_from">Berlaku Sejak (opsional)</string>
+    <string name="field_terms">Syarat &amp; Ketentuan (opsional)</string>
+
+    <string name="label_additional_info">Informasi Tambahan</string>
+    <string name="field_card_title_event">Judul Kartu / Program / Acara</string>
+    <string name="field_barcode_alt_text">Teks Alt Kode Batang (opsional)</string>
+    <string name="field_description_note">Deskripsi / Subjudul / Catatan</string>
+    <string name="field_date_validity">Tanggal / Masa Berlaku (opsional)</string>
+
+    <string name="id_type_passport">Paspor</string>
+    <string name="id_type_drivers_license">SIM</string>
+    <string name="id_type_national_id">KTP</string>
+    <string name="id_type_other">Lainnya</string>
+
+    <string name="pass_sub_boarding_pass">Boarding pass</string>
+    <string name="pass_sub_event_ticket">Tiket acara</string>
+    <string name="pass_sub_gift_card">Kartu hadiah</string>
+    <string name="pass_sub_loyalty_card">Kartu loyalitas</string>
+    <string name="pass_sub_transit_pass">Pas transit</string>
+    <string name="pass_sub_offer">Penawaran</string>
+    <string name="pass_sub_pass">Pas</string>
+
+    <string name="badge_redeemed">TERPAKAI</string>
+
+</resources>

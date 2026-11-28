@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">Wallet 잠금 해제</string>
+    <string name="biometric_unlock_subtitle">열려면 생체 인증을 확인하세요</string>
+
+    <string name="pass_imported">패스를 가져왔습니다</string>
+    <string name="unsupported_pass_format">지원되지 않는 패스 형식</string>
+    <string name="invalid_pkpass_file">잘못된 .pkpass 파일</string>
+
+    <string name="action_delete">삭제</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_edit">편집</string>
+    <string name="action_close">닫기</string>
+    <string name="action_export">내보내기</string>
+    <string name="action_restore">복원</string>
+    <string name="action_copied">복사됨</string>
+    <string name="action_copy_number">번호 복사</string>
+    <string name="action_copy_code">코드 복사</string>
+    <string name="action_copy_id">ID 번호 복사</string>
+    <string name="action_mask">숨기기</string>
+    <string name="action_reveal">표시</string>
+    <string name="action_show_barcode">바코드 표시</string>
+    <string name="action_mark_active">사용 가능으로 표시</string>
+    <string name="action_mark_redeemed">사용 완료로 표시</string>
+    <string name="action_save_card">카드 저장</string>
+    <string name="action_update_card">카드 업데이트</string>
+    <string name="action_save_pass">패스 저장</string>
+    <string name="action_update_pass">패스 업데이트</string>
+    <string name="action_save_identity">신분증 저장</string>
+    <string name="action_update_identity">신분증 업데이트</string>
+
+    <string name="cd_settings">설정</string>
+    <string name="cd_add">추가</string>
+    <string name="cd_timeline">타임라인</string>
+    <string name="cd_clear">지우기</string>
+    <string name="cd_back">뒤로</string>
+    <string name="cd_remove">제거</string>
+    <string name="cd_scan">스캔</string>
+    <string name="cd_full_image">전체 이미지</string>
+    <string name="cd_side_image">%1$s 이미지</string>
+
+    <string name="tab_payments">결제</string>
+    <string name="tab_cards">카드</string>
+    <string name="tab_passes">패스</string>
+    <string name="tab_identity">신분증</string>
+
+    <string name="delete_dialog_title">삭제할까요?</string>
+    <string name="delete_card_title">카드를 삭제할까요?</string>
+    <string name="delete_pass_title">패스를 삭제할까요?</string>
+    <string name="delete_identity_title">신분증을 삭제할까요?</string>
+    <string name="delete_confirm_message">\"%1$s\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</string>
+
+    <string name="search_cards_hint">카드 검색...</string>
+    <string name="search_passes_hint">패스 검색...</string>
+    <string name="search_identities_hint">신분증 검색...</string>
+
+    <string name="filter_all">전체</string>
+    <string name="pass_cat_loyalty">멤버십</string>
+    <string name="pass_cat_gift_card">기프트 카드</string>
+    <string name="pass_cat_offer">혜택</string>
+    <string name="pass_cat_event_ticket">이벤트 티켓</string>
+    <string name="pass_cat_boarding_pass">탑승권</string>
+    <string name="pass_cat_transit">교통</string>
+    <string name="pass_cat_generic">일반</string>
+
+    <string name="empty_cards">아직 신용카드나 체크카드가 없습니다.\n\'+\'를 눌러 추가하세요.</string>
+    <string name="empty_cards_search">카드를 찾을 수 없습니다.</string>
+    <string name="empty_passes">아직 추가된 패스가 없습니다.\n\'+\'를 눌러 추가하세요.</string>
+    <string name="empty_passes_search">패스를 찾을 수 없습니다.</string>
+    <string name="empty_identities">아직 신분증이 없습니다.\n\'+\'를 눌러 추가하세요.</string>
+    <string name="empty_identities_search">신분증을 찾을 수 없습니다.</string>
+
+    <string name="title_settings">설정</string>
+    <string name="title_add_payment">카드 추가</string>
+    <string name="title_edit_card">카드 편집</string>
+    <string name="title_add_pass">패스 추가</string>
+    <string name="title_edit_pass">패스 편집</string>
+    <string name="title_add_identity">신분증 추가</string>
+    <string name="title_edit_identity">신분증 편집</string>
+    <string name="title_card_details">카드 상세</string>
+
+    <string name="section_startup_layout">시작 및 레이아웃</string>
+    <string name="setting_auth_screen">인증 화면</string>
+    <string name="setting_auth_subtitle">앱 시작 시 생체 인증 요구</string>
+    <string name="setting_default_screen">기본 화면</string>
+    <string name="section_appearance">모양</string>
+    <string name="setting_app_theme">앱 테마</string>
+    <string name="dialog_choose_theme">테마 선택</string>
+    <string name="option_follow_system">시스템 설정 따르기</string>
+    <string name="option_dark">다크</string>
+    <string name="option_light">라이트</string>
+    <string name="setting_language">언어</string>
+    <string name="dialog_choose_language">언어 선택</string>
+    <string name="section_data_management">데이터 관리</string>
+    <string name="setting_create_backup">백업 만들기</string>
+    <string name="setting_create_backup_subtitle">데이터의 암호화된 사본 저장</string>
+    <string name="setting_restore_backup">백업에서 복원</string>
+    <string name="setting_restore_backup_subtitle">백업 파일로 현재 데이터 교체</string>
+    <string name="setting_trademark_notice">상표권 고지</string>
+    <string name="setting_trademark_subtitle">카드사 로고는 각 소유자의 상표입니다</string>
+    <string name="dialog_trademark_title">상표 공정 이용 고지</string>
+    <string name="dialog_trademark_body">이 앱에 표시된 Visa, Mastercard, RuPay, American Express 및 Discover 로고는 각 소유자의 등록 상표입니다.\n\n이 로고는 카드 네트워크를 식별하기 위한 용도로만 사용됩니다.\n\n이 앱은 해당 회사와 제휴하거나 보증 또는 후원을 받지 않습니다.</string>
+    <string name="section_about">정보</string>
+    <string name="setting_report_error">오류 신고</string>
+    <string name="setting_report_error_subtitle">버그를 찾으셨나요? GitHub에서 알려주세요.</string>
+
+    <string name="dialog_export_title">암호화된 백업 내보내기</string>
+    <string name="dialog_export_message">이 백업 파일을 암호화할 비밀번호를 입력하세요:</string>
+    <string name="dialog_restore_title">백업 복원</string>
+    <string name="dialog_restore_message">이 백업을 암호화할 때 사용한 비밀번호를 입력하세요:</string>
+    <string name="field_password">비밀번호</string>
+    <string name="progress_processing_backup">암호화된 백업 처리 중...</string>
+    <string name="error_open_output_file">출력 파일을 열 수 없습니다</string>
+    <string name="error_read_backup_file">백업 파일을 읽을 수 없습니다</string>
+    <string name="error_unknown">알 수 없는 오류</string>
+    <string name="toast_backup_exported">백업을 성공적으로 내보냈습니다</string>
+    <string name="toast_export_failed">내보내기 실패: %1$s</string>
+    <string name="toast_restore_failed">복원 실패: %1$s</string>
+    <string name="toast_backup_restored">백업이 성공적으로 복원되었습니다!</string>
+    <string name="toast_incorrect_password">비밀번호가 틀렸거나 손상된 파일입니다</string>
+
+    <string name="toast_copied">%1$s 복사됨</string>
+    <string name="toast_barcode_copied">바코드 값이 복사되었습니다</string>
+    <string name="toast_id_copied">ID 번호가 복사되었습니다</string>
+    <string name="toast_decrypt_pdf_failed">PDF 문서 복호화 실패</string>
+    <string name="toast_cannot_open_pdf">PDF 문서를 열 수 없습니다</string>
+
+    <string name="section_financial_details">금융 정보</string>
+    <string name="section_pass_details">패스 정보</string>
+    <string name="section_identity_details">신분증 정보</string>
+    <string name="section_attachments">첨부 파일</string>
+    <string name="section_color_theme">색상 테마</string>
+    <string name="section_card_network">카드 네트워크</string>
+    <string name="section_pass_color">패스 색상</string>
+    <string name="section_pass_type">패스 유형</string>
+    <string name="section_barcode_format">바코드 형식</string>
+    <string name="section_id_card_type">신분증 유형</string>
+
+    <string name="detail_cardholder">소유자</string>
+    <string name="detail_expires">만료일</string>
+    <string name="detail_network">네트워크</string>
+    <string name="detail_issuer">발급사</string>
+    <string name="detail_note">메모</string>
+    <string name="detail_organization">기관</string>
+    <string name="detail_barcode_value">바코드 값</string>
+    <string name="detail_format">형식</string>
+    <string name="detail_alt_text">대체 텍스트</string>
+    <string name="detail_pass_type">패스 유형</string>
+    <string name="detail_description">설명</string>
+    <string name="detail_relevant_date">관련 날짜</string>
+    <string name="detail_name">이름</string>
+    <string name="detail_id_type">ID 유형</string>
+
+    <string name="label_card_default">카드</string>
+    <string name="label_front">앞면</string>
+    <string name="label_back">뒷면</string>
+    <string name="label_tap_to_open_doc">탭하여 문서 열기</string>
+    <string name="attachment_front_attached">앞면 첨부됨</string>
+    <string name="attachment_front_image">앞면 이미지</string>
+    <string name="attachment_back_attached">뒷면 첨부됨</string>
+    <string name="attachment_back_image">뒷면 이미지</string>
+    <string name="attachment_pdf_attached">PDF 첨부됨</string>
+    <string name="attachment_attach_pdf">PDF 문서 첨부</string>
+
+    <string name="camera_permission_required">스캔하려면 카메라 권한이 필요합니다</string>
+
+    <string name="preview_card_name">카드 이름</string>
+    <string name="preview_organization_name">기관 이름</string>
+    <string name="preview_full_name">성명</string>
+
+    <string name="field_additional_note">추가 메모 (선택 사항)</string>
+    <string name="field_cardholder_name">카드 이름</string>
+    <string name="field_card_number">카드 번호</string>
+    <string name="label_allow_long_number">16자리 이상 허용 (최대 19자리)</string>
+    <string name="field_expiry">만료일</string>
+    <string name="field_issuer">발급사</string>
+    <string name="field_pass_name">패스 이름</string>
+    <string name="field_code_value">코드 값</string>
+    <string name="field_full_name">성명</string>
+    <string name="field_id_number">ID 번호</string>
+
+    <string name="field_origin_code">출발지 코드</string>
+    <string name="field_dest_code">도착지 코드</string>
+    <string name="field_origin_city">출발 도시</string>
+    <string name="field_dest_city">도착 도시</string>
+    <string name="field_dep_terminal">출발 터미널</string>
+    <string name="field_arr_terminal">도착 터미널</string>
+    <string name="field_carrier">항공사</string>
+    <string name="field_flight_num">항공편 #</string>
+    <string name="field_gate">게이트</string>
+    <string name="field_seat">좌석</string>
+    <string name="field_group">그룹</string>
+    <string name="field_boarding">탑승</string>
+    <string name="field_passenger_name">탑승객 이름</string>
+    <string name="field_cabin_class">좌석 등급</string>
+    <string name="field_confirmation_pnr">예약 / PNR 코드</string>
+
+    <string name="field_venue_name">장소 이름</string>
+    <string name="field_venue_address">장소 주소 (선택 사항)</string>
+    <string name="field_section">구역</string>
+    <string name="field_row">열</string>
+    <string name="field_holder_name">소유자</string>
+    <string name="field_ticket_type">티켓 유형</string>
+    <string name="field_ticket_number">티켓 번호</string>
+    <string name="field_confirmation">확인 번호</string>
+
+    <string name="field_balance">잔액</string>
+    <string name="field_currency">통화</string>
+
+    <string name="field_account_name">계정 이름</string>
+    <string name="field_account_id">계정 ID</string>
+    <string name="field_points">포인트</string>
+    <string name="field_points_label">포인트 레이블</string>
+    <string name="field_second_points">보조 포인트</string>
+    <string name="field_second_label">보조 레이블</string>
+    <string name="field_membership_tier">멤버십 등급</string>
+
+    <string name="field_trip_type">여행 유형</string>
+    <string name="field_origin_station">출발역</string>
+    <string name="field_dest_station">도착역</string>
+    <string name="field_code">코드</string>
+    <string name="field_zone">구역</string>
+    <string name="field_fare">요금</string>
+
+    <string name="field_offer_headline">혜택 제목</string>
+    <string name="field_promo_code">프로모션 코드</string>
+    <string name="field_channel">채널</string>
+    <string name="field_valid_from">시작일 (선택 사항)</string>
+    <string name="field_terms">이용약관 (선택 사항)</string>
+
+    <string name="label_additional_info">추가 정보</string>
+    <string name="field_card_title_event">제목 / 프로그램 / 이벤트명</string>
+    <string name="field_barcode_alt_text">바코드 대체 텍스트 (선택 사항)</string>
+    <string name="field_description_note">설명 / 부제 / 메모</string>
+    <string name="field_date_validity">날짜 / 유효기간 (선택 사항)</string>
+
+    <string name="id_type_passport">여권</string>
+    <string name="id_type_drivers_license">운전면허증</string>
+    <string name="id_type_national_id">주민등록증</string>
+    <string name="id_type_other">기타</string>
+
+    <string name="pass_sub_boarding_pass">탑승권</string>
+    <string name="pass_sub_event_ticket">이벤트 티켓</string>
+    <string name="pass_sub_gift_card">기프트 카드</string>
+    <string name="pass_sub_loyalty_card">멤버십 카드</string>
+    <string name="pass_sub_transit_pass">교통 패스</string>
+    <string name="pass_sub_offer">혜택</string>
+    <string name="pass_sub_pass">패스</string>
+
+    <string name="badge_redeemed">사용 완료</string>
+
+</resources>

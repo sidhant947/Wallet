@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">Mở khóa Wallet</string>
+    <string name="biometric_unlock_subtitle">Xác nhận sinh trắc học để mở</string>
+
+    <string name="pass_imported">Đã nhập thẻ</string>
+    <string name="unsupported_pass_format">Định dạng thẻ không được hỗ trợ</string>
+    <string name="invalid_pkpass_file">Tệp .pkpass không hợp lệ</string>
+
+    <string name="action_delete">Xóa</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_edit">Sửa</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_export">Xuất</string>
+    <string name="action_restore">Khôi phục</string>
+    <string name="action_copied">Đã sao chép</string>
+    <string name="action_copy_number">Sao chép số</string>
+    <string name="action_copy_code">Sao chép mã</string>
+    <string name="action_copy_id">Sao chép số ID</string>
+    <string name="action_mask">Ẩn</string>
+    <string name="action_reveal">Hiện</string>
+    <string name="action_show_barcode">Hiện mã vạch</string>
+    <string name="action_mark_active">Đánh dấu còn hạn</string>
+    <string name="action_mark_redeemed">Đánh dấu đã dùng</string>
+    <string name="action_save_card">Lưu thẻ</string>
+    <string name="action_update_card">Cập nhật thẻ</string>
+    <string name="action_save_pass">Lưu vé</string>
+    <string name="action_update_pass">Cập nhật vé</string>
+    <string name="action_save_identity">Lưu giấy tờ</string>
+    <string name="action_update_identity">Cập nhật giấy tờ</string>
+
+    <string name="cd_settings">Cài đặt</string>
+    <string name="cd_add">Thêm</string>
+    <string name="cd_timeline">Dòng thời gian</string>
+    <string name="cd_clear">Xóa</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_remove">Gỡ bỏ</string>
+    <string name="cd_scan">Quét</string>
+    <string name="cd_full_image">Ảnh đầy đủ</string>
+    <string name="cd_side_image">Ảnh %1$s</string>
+
+    <string name="tab_payments">Thanh toán</string>
+    <string name="tab_cards">Thẻ</string>
+    <string name="tab_passes">Thẻ &amp; Vé</string>
+    <string name="tab_identity">Định danh</string>
+
+    <string name="delete_dialog_title">Xóa?</string>
+    <string name="delete_card_title">Xóa thẻ?</string>
+    <string name="delete_pass_title">Xóa vé?</string>
+    <string name="delete_identity_title">Xóa giấy tờ?</string>
+    <string name="delete_confirm_message">Bạn có chắc chắn muốn xóa \"%1$s\"? Hành động này không thể hoàn tác.</string>
+
+    <string name="search_cards_hint">Tìm kiếm thẻ...</string>
+    <string name="search_passes_hint">Tìm kiếm vé...</string>
+    <string name="search_identities_hint">Tìm kiếm giấy tờ...</string>
+
+    <string name="filter_all">TẤT CẢ</string>
+    <string name="pass_cat_loyalty">THÀNH VIÊN</string>
+    <string name="pass_cat_gift_card">THẺ QUÀ TẶNG</string>
+    <string name="pass_cat_offer">ƯU ĐÃI</string>
+    <string name="pass_cat_event_ticket">VÉ SỰ KIỆN</string>
+    <string name="pass_cat_boarding_pass">THẺ LÊN TÀU</string>
+    <string name="pass_cat_transit">GIAO THÔNG</string>
+    <string name="pass_cat_generic">CHUNG</string>
+
+    <string name="empty_cards">Chưa có thẻ tín dụng hoặc ghi nợ.\nNhấn \'+\' để thêm.</string>
+    <string name="empty_cards_search">Không tìm thấy thẻ nào.</string>
+    <string name="empty_passes">Chưa có thẻ hoặc vé nào.\nNhấn \'+\' để thêm.</string>
+    <string name="empty_passes_search">Không tìm thấy vé nào.</string>
+    <string name="empty_identities">Chưa có giấy tờ tùy thân.\nNhấn \'+\' để thêm.</string>
+    <string name="empty_identities_search">Không tìm thấy giấy tờ nào.</string>
+
+    <string name="title_settings">Cài đặt</string>
+    <string name="title_add_payment">Thêm thẻ</string>
+    <string name="title_edit_card">Sửa thẻ</string>
+    <string name="title_add_pass">Thêm vé</string>
+    <string name="title_edit_pass">Sửa vé</string>
+    <string name="title_add_identity">Thêm định danh</string>
+    <string name="title_edit_identity">Sửa định danh</string>
+    <string name="title_card_details">Chi tiết thẻ</string>
+
+    <string name="section_startup_layout">Khởi động &amp; Bố cục</string>
+    <string name="setting_auth_screen">Màn hình xác thực</string>
+    <string name="setting_auth_subtitle">Yêu cầu sinh trắc học khi mở ứng dụng</string>
+    <string name="setting_default_screen">Màn hình mặc định</string>
+    <string name="section_appearance">Giao diện</string>
+    <string name="setting_app_theme">Chủ đề ứng dụng</string>
+    <string name="dialog_choose_theme">Chọn chủ đề</string>
+    <string name="option_follow_system">Theo hệ thống</string>
+    <string name="option_dark">Tối</string>
+    <string name="option_light">Sáng</string>
+    <string name="setting_language">Ngôn ngữ</string>
+    <string name="dialog_choose_language">Chọn ngôn ngữ</string>
+    <string name="section_data_management">Quản lý dữ liệu</string>
+    <string name="setting_create_backup">Tạo bản sao lưu</string>
+    <string name="setting_create_backup_subtitle">Lưu bản sao được mã hóa của dữ liệu</string>
+    <string name="setting_restore_backup">Khôi phục từ bản sao lưu</string>
+    <string name="setting_restore_backup_subtitle">Thay thế dữ liệu hiện tại từ tệp sao lưu</string>
+    <string name="setting_trademark_notice">Thông báo thương hiệu</string>
+    <string name="setting_trademark_subtitle">Logo mạng thẻ thuộc quyền sở hữu của chủ sở hữu</string>
+    <string name="dialog_trademark_title">Thông báo sử dụng hợp lý thương hiệu</string>
+    <string name="dialog_trademark_body">Các logo Visa, Mastercard, RuPay, American Express và Discover hiển thị trong ứng dụng này là thương hiệu đã đăng ký của các chủ sở hữu tương ứng.\n\nCác logo này chỉ được sử dụng để nhận diện mạng thẻ.\n\nỨng dụng này không liên kết, chứng thực hoặc tài trợ bởi bất kỳ công ty nào trong số này.</string>
+    <string name="section_about">Giới thiệu</string>
+    <string name="setting_report_error">Báo lỗi</string>
+    <string name="setting_report_error_subtitle">Tìm thấy lỗi? Hãy báo cho chúng tôi trên GitHub.</string>
+
+    <string name="dialog_export_title">Xuất bản sao lưu mã hóa</string>
+    <string name="dialog_export_message">Nhập mật khẩu để mã hóa tệp sao lưu này:</string>
+    <string name="dialog_restore_title">Khôi phục bản sao lưu</string>
+    <string name="dialog_restore_message">Nhập mật khẩu đã dùng để mã hóa bản sao lưu này:</string>
+    <string name="field_password">Mật khẩu</string>
+    <string name="progress_processing_backup">Đang xử lý bản sao lưu mã hóa...</string>
+    <string name="error_open_output_file">Không thể mở tệp đầu ra</string>
+    <string name="error_read_backup_file">Không thể đọc tệp sao lưu</string>
+    <string name="error_unknown">Lỗi không xác định</string>
+    <string name="toast_backup_exported">Xuất bản sao lưu thành công</string>
+    <string name="toast_export_failed">Xuất thất bại: %1$s</string>
+    <string name="toast_restore_failed">Khôi phục thất bại: %1$s</string>
+    <string name="toast_backup_restored">Khôi phục bản sao lưu thành công!</string>
+    <string name="toast_incorrect_password">Sai mật khẩu hoặc tệp bị hỏng</string>
+
+    <string name="toast_copied">Đã sao chép %1$s</string>
+    <string name="toast_barcode_copied">Đã sao chép giá trị mã vạch</string>
+    <string name="toast_id_copied">Đã sao chép số ID</string>
+    <string name="toast_decrypt_pdf_failed">Không thể giải mã tài liệu PDF</string>
+    <string name="toast_cannot_open_pdf">Không thể mở tài liệu PDF</string>
+
+    <string name="section_financial_details">CHI TIẾT TÀI CHÍNH</string>
+    <string name="section_pass_details">CHI TIẾT THẺ</string>
+    <string name="section_identity_details">CHI TIẾT ĐỊNH DANH</string>
+    <string name="section_attachments">TỆP ĐÍNH KÈM</string>
+    <string name="section_color_theme">MÀU SẮC</string>
+    <string name="section_card_network">MẠNG THẺ</string>
+    <string name="section_pass_color">MÀU THẺ</string>
+    <string name="section_pass_type">LOẠI THẺ</string>
+    <string name="section_barcode_format">ĐỊNH DẠNG MÃ</string>
+    <string name="section_id_card_type">LOẠI GIẤY TỜ</string>
+
+    <string name="detail_cardholder">Chủ thẻ</string>
+    <string name="detail_expires">Hết hạn</string>
+    <string name="detail_network">Mạng</string>
+    <string name="detail_issuer">Nhà phát hành</string>
+    <string name="detail_note">Ghi chú</string>
+    <string name="detail_organization">Tổ chức</string>
+    <string name="detail_barcode_value">Giá trị mã</string>
+    <string name="detail_format">Định dạng</string>
+    <string name="detail_alt_text">Văn bản thay thế</string>
+    <string name="detail_pass_type">Loại thẻ</string>
+    <string name="detail_description">Mô tả</string>
+    <string name="detail_relevant_date">Ngày liên quan</string>
+    <string name="detail_name">Họ tên</string>
+    <string name="detail_id_type">Loại ID</string>
+
+    <string name="label_card_default">Thẻ</string>
+    <string name="label_front">Mặt trước</string>
+    <string name="label_back">Mặt sau</string>
+    <string name="label_tap_to_open_doc">Nhấn để mở tài liệu</string>
+    <string name="attachment_front_attached">Đã đính kèm mặt trước</string>
+    <string name="attachment_front_image">Ảnh mặt trước</string>
+    <string name="attachment_back_attached">Đã đính kèm mặt sau</string>
+    <string name="attachment_back_image">Ảnh mặt sau</string>
+    <string name="attachment_pdf_attached">Đã đính kèm PDF</string>
+    <string name="attachment_attach_pdf">Đính kèm tài liệu PDF</string>
+
+    <string name="camera_permission_required">Cần quyền camera để quét</string>
+
+    <string name="preview_card_name">TÊN THẺ</string>
+    <string name="preview_organization_name">TÊN TỔ CHỨC</string>
+    <string name="preview_full_name">HỌ VÀ TÊN</string>
+
+    <string name="field_additional_note">Ghi chú thêm (tùy chọn)</string>
+    <string name="field_cardholder_name">Tên thẻ</string>
+    <string name="field_card_number">Số thẻ</string>
+    <string name="label_allow_long_number">Cho phép &gt;16 chữ số (tối đa 19)</string>
+    <string name="field_expiry">Hết hạn</string>
+    <string name="field_issuer">Nhà phát hành</string>
+    <string name="field_pass_name">Tên thẻ</string>
+    <string name="field_code_value">Giá trị mã</string>
+    <string name="field_full_name">Họ và tên</string>
+    <string name="field_id_number">Số ID</string>
+
+    <string name="field_origin_code">Mã đi</string>
+    <string name="field_dest_code">Mã đến</string>
+    <string name="field_origin_city">Thành phố đi</string>
+    <string name="field_dest_city">Thành phố đến</string>
+    <string name="field_dep_terminal">Ga đi</string>
+    <string name="field_arr_terminal">Ga đến</string>
+    <string name="field_carrier">Hãng</string>
+    <string name="field_flight_num">Chuyến bay #</string>
+    <string name="field_gate">Cổng</string>
+    <string name="field_seat">Ghế</string>
+    <string name="field_group">Nhóm</string>
+    <string name="field_boarding">Lên máy bay</string>
+    <string name="field_passenger_name">Tên hành khách</string>
+    <string name="field_cabin_class">Hạng ghế</string>
+    <string name="field_confirmation_pnr">Mã xác nhận / PNR</string>
+
+    <string name="field_venue_name">Tên địa điểm</string>
+    <string name="field_venue_address">Địa chỉ (tùy chọn)</string>
+    <string name="field_section">Khu vực</string>
+    <string name="field_row">Hàng</string>
+    <string name="field_holder_name">Người giữ vé</string>
+    <string name="field_ticket_type">Loại vé</string>
+    <string name="field_ticket_number">Số vé</string>
+    <string name="field_confirmation">Xác nhận</string>
+
+    <string name="field_balance">Số dư</string>
+    <string name="field_currency">Tiền tệ</string>
+
+    <string name="field_account_name">Tên tài khoản</string>
+    <string name="field_account_id">ID tài khoản</string>
+    <string name="field_points">Điểm</string>
+    <string name="field_points_label">Nhãn điểm</string>
+    <string name="field_second_points">Điểm phụ</string>
+    <string name="field_second_label">Nhãn phụ</string>
+    <string name="field_membership_tier">Hạng thành viên</string>
+
+    <string name="field_trip_type">Loại chuyến đi</string>
+    <string name="field_origin_station">Ga đi</string>
+    <string name="field_dest_station">Ga đến</string>
+    <string name="field_code">Mã</string>
+    <string name="field_zone">Vùng</string>
+    <string name="field_fare">Giá vé</string>
+
+    <string name="field_offer_headline">Tiêu đề ưu đãi</string>
+    <string name="field_promo_code">Mã khuyến mãi</string>
+    <string name="field_channel">Kênh</string>
+    <string name="field_valid_from">Có hiệu lực từ (tùy chọn)</string>
+    <string name="field_terms">Điều khoản (tùy chọn)</string>
+
+    <string name="label_additional_info">Thông tin bổ sung</string>
+    <string name="field_card_title_event">Tiêu đề / Chương trình / Sự kiện</string>
+    <string name="field_barcode_alt_text">Văn bản thay thế mã (tùy chọn)</string>
+    <string name="field_description_note">Mô tả / Phụ đề / Ghi chú</string>
+    <string name="field_date_validity">Ngày / Hạn sử dụng (tùy chọn)</string>
+
+    <string name="id_type_passport">Hộ chiếu</string>
+    <string name="id_type_drivers_license">Bằng lái xe</string>
+    <string name="id_type_national_id">CCCD / CMND</string>
+    <string name="id_type_other">Khác</string>
+
+    <string name="pass_sub_boarding_pass">Thẻ lên máy bay</string>
+    <string name="pass_sub_event_ticket">Vé sự kiện</string>
+    <string name="pass_sub_gift_card">Thẻ quà tặng</string>
+    <string name="pass_sub_loyalty_card">Thẻ thành viên</string>
+    <string name="pass_sub_transit_pass">Vé giao thông</string>
+    <string name="pass_sub_offer">Ưu đãi</string>
+    <string name="pass_sub_pass">Thẻ</string>
+
+    <string name="badge_redeemed">ĐÃ DÙNG</string>
+
+</resources>

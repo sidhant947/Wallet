@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">Wallet をロック解除</string>
+    <string name="biometric_unlock_subtitle">開くには生体認証を確認してください</string>
+
+    <string name="pass_imported">パスをインポートしました</string>
+    <string name="unsupported_pass_format">サポートされていないパス形式</string>
+    <string name="invalid_pkpass_file">無効な .pkpass ファイル</string>
+
+    <string name="action_delete">削除</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_edit">編集</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_export">エクスポート</string>
+    <string name="action_restore">復元</string>
+    <string name="action_copied">コピー済み</string>
+    <string name="action_copy_number">番号をコピー</string>
+    <string name="action_copy_code">コードをコピー</string>
+    <string name="action_copy_id">ID番号をコピー</string>
+    <string name="action_mask">隠す</string>
+    <string name="action_reveal">表示</string>
+    <string name="action_show_barcode">バーコードを表示</string>
+    <string name="action_mark_active">有効にする</string>
+    <string name="action_mark_redeemed">使用済みにする</string>
+    <string name="action_save_card">カードを保存</string>
+    <string name="action_update_card">カードを更新</string>
+    <string name="action_save_pass">パスを保存</string>
+    <string name="action_update_pass">パスを更新</string>
+    <string name="action_save_identity">身分証を保存</string>
+    <string name="action_update_identity">身分証を更新</string>
+
+    <string name="cd_settings">設定</string>
+    <string name="cd_add">追加</string>
+    <string name="cd_timeline">タイムライン</string>
+    <string name="cd_clear">クリア</string>
+    <string name="cd_back">戻る</string>
+    <string name="cd_remove">削除</string>
+    <string name="cd_scan">スキャン</string>
+    <string name="cd_full_image">全体画像</string>
+    <string name="cd_side_image">%1$s 画像</string>
+
+    <string name="tab_payments">支払い</string>
+    <string name="tab_cards">カード</string>
+    <string name="tab_passes">パス</string>
+    <string name="tab_identity">身分証</string>
+
+    <string name="delete_dialog_title">削除しますか？</string>
+    <string name="delete_card_title">カードを削除しますか？</string>
+    <string name="delete_pass_title">パスを削除しますか？</string>
+    <string name="delete_identity_title">身分証を削除しますか？</string>
+    <string name="delete_confirm_message">「%1$s」を削除してもよろしいですか？この操作は元に戻せません。</string>
+
+    <string name="search_cards_hint">カードを検索...</string>
+    <string name="search_passes_hint">パスを検索...</string>
+    <string name="search_identities_hint">身分証を検索...</string>
+
+    <string name="filter_all">すべて</string>
+    <string name="pass_cat_loyalty">ポイント</string>
+    <string name="pass_cat_gift_card">ギフトカード</string>
+    <string name="pass_cat_offer">クーポン</string>
+    <string name="pass_cat_event_ticket">イベント</string>
+    <string name="pass_cat_boarding_pass">搭乗券</string>
+    <string name="pass_cat_transit">交通</string>
+    <string name="pass_cat_generic">一般</string>
+
+    <string name="empty_cards">クレジットカードやデビットカードはありません。\n「+」をタップして追加してください。</string>
+    <string name="empty_cards_search">カードが見つかりません。</string>
+    <string name="empty_passes">パスが追加されていません。\n「+」をタップして追加してください。</string>
+    <string name="empty_passes_search">パスが見つかりません。</string>
+    <string name="empty_identities">身分証がありません。\n「+」をタップして追加してください。</string>
+    <string name="empty_identities_search">身分証が見つかりません。</string>
+
+    <string name="title_settings">設定</string>
+    <string name="title_add_payment">カードを追加</string>
+    <string name="title_edit_card">カードを編集</string>
+    <string name="title_add_pass">パスを追加</string>
+    <string name="title_edit_pass">パスを編集</string>
+    <string name="title_add_identity">身分証を追加</string>
+    <string name="title_edit_identity">身分証を編集</string>
+    <string name="title_card_details">カード詳細</string>
+
+    <string name="section_startup_layout">起動とレイアウト</string>
+    <string name="setting_auth_screen">認証画面</string>
+    <string name="setting_auth_subtitle">起動時に生体認証を要求する</string>
+    <string name="setting_default_screen">デフォルト画面</string>
+    <string name="section_appearance">外観</string>
+    <string name="setting_app_theme">アプリテーマ</string>
+    <string name="dialog_choose_theme">テーマを選択</string>
+    <string name="option_follow_system">システムに従う</string>
+    <string name="option_dark">ダーク</string>
+    <string name="option_light">ライト</string>
+    <string name="setting_language">言語</string>
+    <string name="dialog_choose_language">言語を選択</string>
+    <string name="section_data_management">データ管理</string>
+    <string name="setting_create_backup">バックアップを作成</string>
+    <string name="setting_create_backup_subtitle">データの暗号化コピーを保存</string>
+    <string name="setting_restore_backup">バックアップから復元</string>
+    <string name="setting_restore_backup_subtitle">バックアップファイルから現在のデータを置換</string>
+    <string name="setting_trademark_notice">商標に関する通知</string>
+    <string name="setting_trademark_subtitle">カードブランドのロゴは各社の商標です</string>
+    <string name="dialog_trademark_title">商標の公正使用に関する通知</string>
+    <string name="dialog_trademark_body">このアプリに表示される Visa、Mastercard、RuPay、American Express、Discover のロゴは、各所有者の登録商標です。\n\nこれらのロゴはカードネットワークを識別する目的でのみ使用されています。\n\nこのアプリはこれらの企業と提携、承認、または後援されていません。</string>
+    <string name="section_about">情報</string>
+    <string name="setting_report_error">エラーを報告</string>
+    <string name="setting_report_error_subtitle">バグを見つけたら GitHub でお知らせください。</string>
+
+    <string name="dialog_export_title">暗号化バックアップをエクスポート</string>
+    <string name="dialog_export_message">このバックアップファイルを暗号化するパスワードを入力してください：</string>
+    <string name="dialog_restore_title">バックアップを復元</string>
+    <string name="dialog_restore_message">このバックアップの暗号化に使用したパスワードを入力してください：</string>
+    <string name="field_password">パスワード</string>
+    <string name="progress_processing_backup">暗号化バックアップを処理中...</string>
+    <string name="error_open_output_file">出力ファイルを開けません</string>
+    <string name="error_read_backup_file">バックアップファイルを読み取れません</string>
+    <string name="error_unknown">不明なエラー</string>
+    <string name="toast_backup_exported">バックアップをエクスポートしました</string>
+    <string name="toast_export_failed">エクスポート失敗: %1$s</string>
+    <string name="toast_restore_failed">復元失敗: %1$s</string>
+    <string name="toast_backup_restored">バックアップを復元しました！</string>
+    <string name="toast_incorrect_password">パスワードが間違っているかファイルが破損しています</string>
+
+    <string name="toast_copied">%1$sをコピーしました</string>
+    <string name="toast_barcode_copied">バーコード値をコピーしました</string>
+    <string name="toast_id_copied">ID番号をコピーしました</string>
+    <string name="toast_decrypt_pdf_failed">PDF の復号に失敗しました</string>
+    <string name="toast_cannot_open_pdf">PDF を開けません</string>
+
+    <string name="section_financial_details">金融詳細</string>
+    <string name="section_pass_details">パス詳細</string>
+    <string name="section_identity_details">身分証詳細</string>
+    <string name="section_attachments">添付ファイル</string>
+    <string name="section_color_theme">カラーテーマ</string>
+    <string name="section_card_network">カードネットワーク</string>
+    <string name="section_pass_color">パスの色</string>
+    <string name="section_pass_type">パスの種類</string>
+    <string name="section_barcode_format">バーコード形式</string>
+    <string name="section_id_card_type">身分証の種類</string>
+
+    <string name="detail_cardholder">名義人</string>
+    <string name="detail_expires">有効期限</string>
+    <string name="detail_network">ネットワーク</string>
+    <string name="detail_issuer">発行元</string>
+    <string name="detail_note">メモ</string>
+    <string name="detail_organization">組織</string>
+    <string name="detail_barcode_value">バーコード値</string>
+    <string name="detail_format">形式</string>
+    <string name="detail_alt_text">代替テキスト</string>
+    <string name="detail_pass_type">パスの種類</string>
+    <string name="detail_description">説明</string>
+    <string name="detail_relevant_date">関連日</string>
+    <string name="detail_name">氏名</string>
+    <string name="detail_id_type">ID種類</string>
+
+    <string name="label_card_default">カード</string>
+    <string name="label_front">表面</string>
+    <string name="label_back">裏面</string>
+    <string name="label_tap_to_open_doc">タップして開く</string>
+    <string name="attachment_front_attached">表面添付済み</string>
+    <string name="attachment_front_image">表面画像</string>
+    <string name="attachment_back_attached">裏面添付済み</string>
+    <string name="attachment_back_image">裏面画像</string>
+    <string name="attachment_pdf_attached">PDF 添付済み</string>
+    <string name="attachment_attach_pdf">PDF を添付</string>
+
+    <string name="camera_permission_required">スキャンにはカメラ権限が必要です</string>
+
+    <string name="preview_card_name">カード名</string>
+    <string name="preview_organization_name">組織名</string>
+    <string name="preview_full_name">氏名</string>
+
+    <string name="field_additional_note">追加メモ（任意）</string>
+    <string name="field_cardholder_name">カード名</string>
+    <string name="field_card_number">カード番号</string>
+    <string name="label_allow_long_number">16桁以上を許可（最大19桁）</string>
+    <string name="field_expiry">有効期限</string>
+    <string name="field_issuer">発行元</string>
+    <string name="field_pass_name">パス名</string>
+    <string name="field_code_value">コード値</string>
+    <string name="field_full_name">氏名</string>
+    <string name="field_id_number">ID番号</string>
+
+    <string name="field_origin_code">出発地コード</string>
+    <string name="field_dest_code">目的地コード</string>
+    <string name="field_origin_city">出発都市</string>
+    <string name="field_dest_city">目的都市</string>
+    <string name="field_dep_terminal">出発ターミナル</string>
+    <string name="field_arr_terminal">到着ターミナル</string>
+    <string name="field_carrier">航空会社</string>
+    <string name="field_flight_num">便名 #</string>
+    <string name="field_gate">ゲート</string>
+    <string name="field_seat">座席</string>
+    <string name="field_group">グループ</string>
+    <string name="field_boarding">搭乗</string>
+    <string name="field_passenger_name">搭乗者名</string>
+    <string name="field_cabin_class">クラス</string>
+    <string name="field_confirmation_pnr">確認番号 / PNR</string>
+
+    <string name="field_venue_name">会場名</string>
+    <string name="field_venue_address">会場住所（任意）</string>
+    <string name="field_section">セクション</string>
+    <string name="field_row">列</string>
+    <string name="field_holder_name">所有者名</string>
+    <string name="field_ticket_type">チケット種類</string>
+    <string name="field_ticket_number">チケット番号</string>
+    <string name="field_confirmation">確認番号</string>
+
+    <string name="field_balance">残高</string>
+    <string name="field_currency">通貨</string>
+
+    <string name="field_account_name">アカウント名</string>
+    <string name="field_account_id">アカウントID</string>
+    <string name="field_points">ポイント</string>
+    <string name="field_points_label">ポイントラベル</string>
+    <string name="field_second_points">第2ポイント</string>
+    <string name="field_second_label">第2ラベル</string>
+    <string name="field_membership_tier">会員ランク</string>
+
+    <string name="field_trip_type">乗車タイプ</string>
+    <string name="field_origin_station">出発駅</string>
+    <string name="field_dest_station">到着駅</string>
+    <string name="field_code">コード</string>
+    <string name="field_zone">ゾーン</string>
+    <string name="field_fare">運賃</string>
+
+    <string name="field_offer_headline">特典タイトル</string>
+    <string name="field_promo_code">プロモコード</string>
+    <string name="field_channel">チャネル</string>
+    <string name="field_valid_from">有効開始（任意）</string>
+    <string name="field_terms">利用規約（任意）</string>
+
+    <string name="label_additional_info">追加情報</string>
+    <string name="field_card_title_event">タイトル / プログラム / イベント名</string>
+    <string name="field_barcode_alt_text">代替テキスト（任意）</string>
+    <string name="field_description_note">説明 / サブタイトル / メモ</string>
+    <string name="field_date_validity">日付 / 有効期限（任意）</string>
+
+    <string name="id_type_passport">パスポート</string>
+    <string name="id_type_drivers_license">運転免許証</string>
+    <string name="id_type_national_id">マイナンバーカード</string>
+    <string name="id_type_other">その他</string>
+
+    <string name="pass_sub_boarding_pass">搭乗券</string>
+    <string name="pass_sub_event_ticket">イベントチケット</string>
+    <string name="pass_sub_gift_card">ギフトカード</string>
+    <string name="pass_sub_loyalty_card">ポイントカード</string>
+    <string name="pass_sub_transit_pass">交通パス</string>
+    <string name="pass_sub_offer">クーポン</string>
+    <string name="pass_sub_pass">パス</string>
+
+    <string name="badge_redeemed">使用済み</string>
+
+</resources>

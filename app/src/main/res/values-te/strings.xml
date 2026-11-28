@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">వాలెట్ అన్‌లాక్ చేయండి</string>
+    <string name="biometric_unlock_subtitle">తెరవడానికి మీ బయోమెట్రిక్‌ను నిర్ధారించండి</string>
+
+    <string name="pass_imported">పాస్ దిగుమతి చేయబడింది</string>
+    <string name="unsupported_pass_format">మద్దతు లేని పాస్ ఫార్మాట్</string>
+    <string name="invalid_pkpass_file">చెల్లని .pkpass ఫైల్</string>
+
+    <string name="action_delete">తొలగించు</string>
+    <string name="action_cancel">రద్దు</string>
+    <string name="action_edit">సవరించు</string>
+    <string name="action_close">మూసివేయి</string>
+    <string name="action_export">ఎగుమతి</string>
+    <string name="action_restore">పునరుద్ధరించు</string>
+    <string name="action_copied">కాపీ చేయబడింది</string>
+    <string name="action_copy_number">నంబర్ కాపీ చేయి</string>
+    <string name="action_copy_code">కోడ్ కాపీ చేయి</string>
+    <string name="action_copy_id">ID నంబర్ కాపీ చేయి</string>
+    <string name="action_mask">దాచు</string>
+    <string name="action_reveal">చూపించు</string>
+    <string name="action_show_barcode">బార్‌కోడ్ చూపించు</string>
+    <string name="action_mark_active">యాక్టివ్‌గా గుర్తించు</string>
+    <string name="action_mark_redeemed">ఉపయోగించినట్లు గుర్తించు</string>
+    <string name="action_save_card">కార్డ్ సేవ్ చేయి</string>
+    <string name="action_update_card">కార్డ్ అప్‌డేట్ చేయి</string>
+    <string name="action_save_pass">పాస్ సేవ్ చేయి</string>
+    <string name="action_update_pass">పాస్ అప్‌డేట్ చేయి</string>
+    <string name="action_save_identity">గుర్తింపు కార్డ్ సేవ్ చేయి</string>
+    <string name="action_update_identity">గుర్తింపు కార్డ్ అప్‌డేట్ చేయి</string>
+
+    <string name="cd_settings">సెట్టింగ్‌లు</string>
+    <string name="cd_add">జోడించు</string>
+    <string name="cd_timeline">కాలక్రమం</string>
+    <string name="cd_clear">క్లియర్ చేయి</string>
+    <string name="cd_back">వెనుకకు</string>
+    <string name="cd_remove">తీసివేయి</string>
+    <string name="cd_scan">స్కాన్</string>
+    <string name="cd_full_image">పూర్తి చిత్రం</string>
+    <string name="cd_side_image">%1$s చిత్రం</string>
+
+    <string name="tab_payments">చెల్లింపులు</string>
+    <string name="tab_cards">కార్డులు</string>
+    <string name="tab_passes">పాస్‌లు</string>
+    <string name="tab_identity">గుర్తింపు</string>
+
+    <string name="delete_dialog_title">తొలగించాలా?</string>
+    <string name="delete_card_title">కార్డ్ తొలగించాలా?</string>
+    <string name="delete_pass_title">పాస్ తొలగించాలా?</string>
+    <string name="delete_identity_title">గుర్తింపు కార్డ్ తొలగించాలా?</string>
+    <string name="delete_confirm_message">మీరు ఖచ్చితంగా \"%1$s\" ను తొలగించాలనుకుంటున్నారా? దీన్ని రద్దు చేయలేరు.</string>
+
+    <string name="search_cards_hint">కార్డులు వెతకండి...</string>
+    <string name="search_passes_hint">పాస్‌లు వెతకండి...</string>
+    <string name="search_identities_hint">గుర్తింపులు వెతకండి...</string>
+
+    <string name="filter_all">అన్నీ</string>
+    <string name="pass_cat_loyalty">లాయల్టీ</string>
+    <string name="pass_cat_gift_card">గిఫ్ట్ కార్డ్</string>
+    <string name="pass_cat_offer">ఆఫర్</string>
+    <string name="pass_cat_event_ticket">ఈవెంట్ టికెట్</string>
+    <string name="pass_cat_boarding_pass">బోర్డింగ్ పాస్</string>
+    <string name="pass_cat_transit">ట్రాన్సిట్</string>
+    <string name="pass_cat_generic">సాధారణం</string>
+
+    <string name="empty_cards">ఇంకా క్రెడిట్ లేదా డెబిట్ కార్డులు లేవు.\nజోడించడానికి \'+\' నొక్కండి.</string>
+    <string name="empty_cards_search">కార్డులు కనుగొనబడలేదు.</string>
+    <string name="empty_passes">ఇంకా పాస్‌లు జోడించలేదు.\nజోడించడానికి \'+\' నొక్కండి.</string>
+    <string name="empty_passes_search">పాస్‌లు కనుగొనబడలేదు.</string>
+    <string name="empty_identities">ఇంకా గుర్తింపు కార్డులు లేవు.\nజోడించడానికి \'+\' నొక్కండి.</string>
+    <string name="empty_identities_search">గుర్తింపు కార్డులు కనుగొనబడలేదు.</string>
+
+    <string name="title_settings">సెట్టింగ్‌లు</string>
+    <string name="title_add_payment">కార్డ్ జోడించు</string>
+    <string name="title_edit_card">కార్డ్ సవరించు</string>
+    <string name="title_add_pass">పాస్ జోడించు</string>
+    <string name="title_edit_pass">పాస్ సవరించు</string>
+    <string name="title_add_identity">గుర్తింపు జోడించు</string>
+    <string name="title_edit_identity">గుర్తింపు సవరించు</string>
+    <string name="title_card_details">కార్డ్ వివరాలు</string>
+
+    <string name="section_startup_layout">ప్రారంభం &amp; లేఅవుట్</string>
+    <string name="setting_auth_screen">ధృవీకరణ స్క్రీన్</string>
+    <string name="setting_auth_subtitle">యాప్ ప్రారంభమైనప్పుడు బయోమెట్రిక్ అవసరం</string>
+    <string name="setting_default_screen">డిఫాల్ట్ స్క్రీన్</string>
+    <string name="section_appearance">రూపం</string>
+    <string name="setting_app_theme">యాప్ థీమ్</string>
+    <string name="dialog_choose_theme">థీమ్ ఎంచుకోండి</string>
+    <string name="option_follow_system">సిస్టమ్ అనుసరించు</string>
+    <string name="option_dark">డార్క్</string>
+    <string name="option_light">లైట్</string>
+    <string name="setting_language">భాష</string>
+    <string name="dialog_choose_language">భాష ఎంచుకోండి</string>
+    <string name="section_data_management">డేటా నిర్వహణ</string>
+    <string name="setting_create_backup">బ్యాకప్ సృష్టించు</string>
+    <string name="setting_create_backup_subtitle">మీ డేటా ఎన్‌క్రిప్టెడ్ కాపీని సేవ్ చేయండి</string>
+    <string name="setting_restore_backup">బ్యాకప్ నుండి పునరుద్ధరించు</string>
+    <string name="setting_restore_backup_subtitle">బ్యాకప్ ఫైల్ నుండి ప్రస్తుత డేటాను మార్చండి</string>
+    <string name="setting_trademark_notice">ట్రేడ్‌మార్క్ నోటీసు</string>
+    <string name="setting_trademark_subtitle">కార్డ్ నెట్‌వర్క్ లోగోలు వాటి యజమానుల ట్రేడ్‌మార్క్‌లు</string>
+    <string name="dialog_trademark_title">ట్రేడ్‌మార్క్ న్యాయమైన వినియోగ నోటీసు</string>
+    <string name="dialog_trademark_body">ఈ యాప్‌లో చూపబడిన Visa, Mastercard, RuPay, American Express మరియు Discover లోగోలు వాటి సంబంధిత యజమానుల నమోదిత ట్రేడ్‌మార్క్‌లు.\n\nఈ లోగోలు కార్డ్ నెట్‌వర్క్‌ను గుర్తించడానికి మాత్రమే ఉపయోగించబడతాయి.\n\nఈ యాప్ ఈ కంపెనీలతో అనుబంధించబడలేదు లేదా స్పాన్సర్ చేయబడలేదు.</string>
+    <string name="section_about">గురించి</string>
+    <string name="setting_report_error">లోపాన్ని నివేదించు</string>
+    <string name="setting_report_error_subtitle">బగ్ కనుగొన్నారా? GitHub లో మాకు తెలియజేయండి.</string>
+
+    <string name="dialog_export_title">ఎన్‌క్రిప్టెడ్ బ్యాకప్ ఎగుమతి</string>
+    <string name="dialog_export_message">ఈ బ్యాకప్ ఫైల్‌ను ఎన్‌క్రిప్ట్ చేయడానికి పాస్‌వర్డ్ నమోదు చేయండి:</string>
+    <string name="dialog_restore_title">బ్యాకప్ పునరుద్ధరించు</string>
+    <string name="dialog_restore_message">ఈ బ్యాకప్‌ను ఎన్‌క్రిప్ట్ చేయడానికి ఉపయోగించిన పాస్‌వర్డ్ నమోదు చేయండి:</string>
+    <string name="field_password">పాస్‌వర్డ్</string>
+    <string name="progress_processing_backup">ఎన్‌క్రిప్టెడ్ బ్యాకప్ ప్రాసెస్ అవుతోంది...</string>
+    <string name="error_open_output_file">అవుట్‌పుట్ ఫైల్ తెరవలేకపోయాము</string>
+    <string name="error_read_backup_file">బ్యాకప్ ఫైల్ చదవలేకపోయాము</string>
+    <string name="error_unknown">తెలియని లోపం</string>
+    <string name="toast_backup_exported">బ్యాకప్ విజయవంతంగా ఎగుమతి చేయబడింది</string>
+    <string name="toast_export_failed">ఎగుమతి విఫలమైంది: %1$s</string>
+    <string name="toast_restore_failed">పునరుద్ధరణ విఫలమైంది: %1$s</string>
+    <string name="toast_backup_restored">బ్యాకప్ విజయవంతంగా పునరుద్ధరించబడింది!</string>
+    <string name="toast_incorrect_password">తప్పు పాస్‌వర్డ్ లేదా పాడైన ఫైల్</string>
+
+    <string name="toast_copied">%1$s కాపీ చేయబడింది</string>
+    <string name="toast_barcode_copied">బార్‌కోడ్ విలువ కాపీ చేయబడింది</string>
+    <string name="toast_id_copied">ID నంబర్ కాపీ చేయబడింది</string>
+    <string name="toast_decrypt_pdf_failed">PDF పత్రాన్ని డీక్రిప్ట్ చేయడం విఫలమైంది</string>
+    <string name="toast_cannot_open_pdf">PDF పత్రాన్ని తెరవలేకపోయాము</string>
+
+    <string name="section_financial_details">ఆర్థిక వివరాలు</string>
+    <string name="section_pass_details">పాస్ వివరాలు</string>
+    <string name="section_identity_details">గుర్తింపు వివరాలు</string>
+    <string name="section_attachments">జోడింపులు</string>
+    <string name="section_color_theme">రంగు థీమ్</string>
+    <string name="section_card_network">కార్డ్ నెట్‌వర్క్</string>
+    <string name="section_pass_color">పాస్ రంగు</string>
+    <string name="section_pass_type">పాస్ రకం</string>
+    <string name="section_barcode_format">బార్‌కోడ్ ఫార్మాట్</string>
+    <string name="section_id_card_type">గుర్తింపు కార్డ్ రకం</string>
+
+    <string name="detail_cardholder">కార్డ్ హోల్డర్</string>
+    <string name="detail_expires">గడువు</string>
+    <string name="detail_network">నెట్‌వర్క్</string>
+    <string name="detail_issuer">జారీదారు</string>
+    <string name="detail_note">గమనిక</string>
+    <string name="detail_organization">సంస్థ</string>
+    <string name="detail_barcode_value">బార్‌కోడ్ విలువ</string>
+    <string name="detail_format">ఫార్మాట్</string>
+    <string name="detail_alt_text">ప్రత్యామ్నాయ టెక్స్ట్</string>
+    <string name="detail_pass_type">పాస్ రకం</string>
+    <string name="detail_description">వివరణ</string>
+    <string name="detail_relevant_date">సంబంధిత తేదీ</string>
+    <string name="detail_name">పేరు</string>
+    <string name="detail_id_type">ID రకం</string>
+
+    <string name="label_card_default">కార్డ్</string>
+    <string name="label_front">ముందు</string>
+    <string name="label_back">వెనుక</string>
+    <string name="label_tap_to_open_doc">పత్రాన్ని తెరవడానికి నొక్కండి</string>
+    <string name="attachment_front_attached">ముందు జతచేయబడింది</string>
+    <string name="attachment_front_image">ముందు చిత్రం</string>
+    <string name="attachment_back_attached">వెనుక జతచేయబడింది</string>
+    <string name="attachment_back_image">వెనుక చిత్రం</string>
+    <string name="attachment_pdf_attached">PDF జతచేయబడింది</string>
+    <string name="attachment_attach_pdf">PDF పత్రాన్ని జతచేయి</string>
+
+    <string name="camera_permission_required">స్కాన్ చేయడానికి కెమెరా అనుమతి అవసరం</string>
+
+    <string name="preview_card_name">కార్డ్ పేరు</string>
+    <string name="preview_organization_name">సంస్థ పేరు</string>
+    <string name="preview_full_name">పూర్తి పేరు</string>
+
+    <string name="field_additional_note">అదనపు గమనిక (ఐచ్ఛికం)</string>
+    <string name="field_cardholder_name">కార్డ్ పేరు</string>
+    <string name="field_card_number">కార్డ్ నంబర్</string>
+    <string name="label_allow_long_number">16 అంకెలకు మించి అనుమతించు (19 వరకు)</string>
+    <string name="field_expiry">గడువు</string>
+    <string name="field_issuer">జారీదారు</string>
+    <string name="field_pass_name">పాస్ పేరు</string>
+    <string name="field_code_value">కోడ్ విలువ</string>
+    <string name="field_full_name">పూర్తి పేరు</string>
+    <string name="field_id_number">ID నంబర్</string>
+
+    <string name="field_origin_code">ప్రారంభ కోడ్</string>
+    <string name="field_dest_code">గమ్య కోడ్</string>
+    <string name="field_origin_city">ప్రారంభ నగరం</string>
+    <string name="field_dest_city">గమ్య నగరం</string>
+    <string name="field_dep_terminal">నిష్క్రమణ టెర్మినల్</string>
+    <string name="field_arr_terminal">రాక టెర్మినల్</string>
+    <string name="field_carrier">క్యారియర్</string>
+    <string name="field_flight_num">విమానం #</string>
+    <string name="field_gate">గేట్</string>
+    <string name="field_seat">సీటు</string>
+    <string name="field_group">గ్రూప్</string>
+    <string name="field_boarding">బోర్డింగ్</string>
+    <string name="field_passenger_name">ప్రయాణికుడి పేరు</string>
+    <string name="field_cabin_class">క్యాబిన్ క్లాస్</string>
+    <string name="field_confirmation_pnr">నిర్ధారణ / PNR కోడ్</string>
+
+    <string name="field_venue_name">వేదిక పేరు</string>
+    <string name="field_venue_address">వేదిక చిరునామా (ఐచ్ఛికం)</string>
+    <string name="field_section">విభాగం</string>
+    <string name="field_row">వరుస</string>
+    <string name="field_holder_name">హోల్డర్ పేరు</string>
+    <string name="field_ticket_type">టికెట్ రకం</string>
+    <string name="field_ticket_number">టికెట్ నంబర్</string>
+    <string name="field_confirmation">నిర్ధారణ</string>
+
+    <string name="field_balance">బ్యాలెన్స్</string>
+    <string name="field_currency">కరెన్సీ</string>
+
+    <string name="field_account_name">ఖాతా పేరు</string>
+    <string name="field_account_id">ఖాతా ID</string>
+    <string name="field_points">పాయింట్లు</string>
+    <string name="field_points_label">పాయింట్ల లేబుల్</string>
+    <string name="field_second_points">అదనపు పాయింట్లు</string>
+    <string name="field_second_label">అదనపు లేబుల్</string>
+    <string name="field_membership_tier">సభ్యత్వ స్థాయి</string>
+
+    <string name="field_trip_type">ప్రయాణ రకం</string>
+    <string name="field_origin_station">ప్రారంభ స్టేషన్</string>
+    <string name="field_dest_station">గమ్య స్టేషన్</string>
+    <string name="field_code">కోడ్</string>
+    <string name="field_zone">జోన్</string>
+    <string name="field_fare">చార్జీ</string>
+
+    <string name="field_offer_headline">ఆఫర్ శీర్షిక</string>
+    <string name="field_promo_code">ప్రోమో కోడ్</string>
+    <string name="field_channel">ఛానెల్</string>
+    <string name="field_valid_from">చెల్లుబాటు ప్రారంభం (ఐచ్ఛికం)</string>
+    <string name="field_terms">నిబంధనలు (ఐచ్ఛికం)</string>
+
+    <string name="label_additional_info">అదనపు సమాచారం</string>
+    <string name="field_card_title_event">శీర్షిక / ప్రోగ్రామ్ / ఈవెంట్</string>
+    <string name="field_barcode_alt_text">బార్‌కోడ్ ప్రత్యామ్నాయ టెక్స్ట్ (ఐచ్ఛికం)</string>
+    <string name="field_description_note">వివరణ / ఉపశీర్షిక / గమనిక</string>
+    <string name="field_date_validity">తేదీ / గడువు / చెల్లుబాటు (ఐచ్ఛికం)</string>
+
+    <string name="id_type_passport">పాస్‌పోర్ట్</string>
+    <string name="id_type_drivers_license">డ్రైవింగ్ లైసెన్స్</string>
+    <string name="id_type_national_id">జాతీయ గుర్తింపు కార్డ్</string>
+    <string name="id_type_other">ఇతర</string>
+
+    <string name="pass_sub_boarding_pass">బోర్డింగ్ పాస్</string>
+    <string name="pass_sub_event_ticket">ఈవెంట్ టికెట్</string>
+    <string name="pass_sub_gift_card">గిఫ్ట్ కార్డ్</string>
+    <string name="pass_sub_loyalty_card">లాయల్టీ కార్డ్</string>
+    <string name="pass_sub_transit_pass">ట్రాన్సిట్ పాస్</string>
+    <string name="pass_sub_offer">ఆఫర్</string>
+    <string name="pass_sub_pass">పాస్</string>
+
+    <string name="badge_redeemed">ఉపయోగించబడింది</string>
+
+</resources>

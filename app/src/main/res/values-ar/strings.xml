@@ -1,0 +1,252 @@
+<resources>
+
+    <string name="biometric_unlock_title">فتح المحفظة</string>
+    <string name="biometric_unlock_subtitle">أكد بياناتك البيومترية للفتح</string>
+
+    <string name="pass_imported">تم استيراد التذكرة</string>
+    <string name="unsupported_pass_format">تنسيق تذكرة غير مدعوم</string>
+    <string name="invalid_pkpass_file">ملف .pkpass غير صالح</string>
+
+    <string name="action_delete">حذف</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_export">تصدير</string>
+    <string name="action_restore">استعادة</string>
+    <string name="action_copied">تم النسخ</string>
+    <string name="action_copy_number">نسخ الرقم</string>
+    <string name="action_copy_code">نسخ الرمز</string>
+    <string name="action_copy_id">نسخ رقم الهوية</string>
+    <string name="action_mask">إخفاء</string>
+    <string name="action_reveal">إظهار</string>
+    <string name="action_show_barcode">عرض الباركود</string>
+    <string name="action_mark_active">تحديد كنشط</string>
+    <string name="action_mark_redeemed">تحديد كمستخدم</string>
+    <string name="action_save_card">حفظ البطاقة</string>
+    <string name="action_update_card">تحديث البطاقة</string>
+    <string name="action_save_pass">حفظ التذكرة</string>
+    <string name="action_update_pass">تحديث التذكرة</string>
+    <string name="action_save_identity">حفظ الهوية</string>
+    <string name="action_update_identity">تحديث الهوية</string>
+
+    <string name="cd_settings">الإعدادات</string>
+    <string name="cd_add">إضافة</string>
+    <string name="cd_timeline">الجدول الزمني</string>
+    <string name="cd_clear">مسح</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_remove">إزالة</string>
+    <string name="cd_scan">مسح ضوئي</string>
+    <string name="cd_full_image">الصورة الكاملة</string>
+    <string name="cd_side_image">صورة %1$s</string>
+
+    <string name="tab_payments">المدفوعات</string>
+    <string name="tab_cards">البطاقات</string>
+    <string name="tab_passes">التذاكر</string>
+    <string name="tab_identity">الهوية</string>
+
+    <string name="delete_dialog_title">حذف؟</string>
+    <string name="delete_card_title">حذف البطاقة؟</string>
+    <string name="delete_pass_title">حذف التذكرة؟</string>
+    <string name="delete_identity_title">حذف بطاقة الهوية؟</string>
+    <string name="delete_confirm_message">هل أنت متأكد من حذف \"%1$s\"؟ لا يمكن التراجع عن هذا الإجراء.</string>
+
+    <string name="search_cards_hint">البحث في البطاقات...</string>
+    <string name="search_passes_hint">البحث في التذاكر...</string>
+    <string name="search_identities_hint">البحث في الهويات...</string>
+
+    <string name="filter_all">الكل</string>
+    <string name="pass_cat_loyalty">الولاء</string>
+    <string name="pass_cat_gift_card">بطاقة هدية</string>
+    <string name="pass_cat_offer">عرض</string>
+    <string name="pass_cat_event_ticket">تذكرة حدث</string>
+    <string name="pass_cat_boarding_pass">بطاقة صعود</string>
+    <string name="pass_cat_transit">نقل</string>
+    <string name="pass_cat_generic">عام</string>
+
+    <string name="empty_cards">لا توجد بطاقات ائتمان أو خصم بعد.\nانقر على \'+\' لإضافة واحدة.</string>
+    <string name="empty_cards_search">لم يتم العثور على بطاقات.</string>
+    <string name="empty_passes">لم تتم إضافة تذاكر بعد.\nانقر على \'+\' لإضافة واحدة.</string>
+    <string name="empty_passes_search">لم يتم العثور على تذاكر.</string>
+    <string name="empty_identities">لا توجد بطاقات هوية بعد.\nانقر على \'+\' لإضافة واحدة.</string>
+    <string name="empty_identities_search">لم يتم العثور على بطاقات هوية.</string>
+
+    <string name="title_settings">الإعدادات</string>
+    <string name="title_add_payment">إضافة بطاقة دفع</string>
+    <string name="title_edit_card">تعديل البطاقة</string>
+    <string name="title_add_pass">إضافة تذكرة</string>
+    <string name="title_edit_pass">تعديل التذكرة</string>
+    <string name="title_add_identity">إضافة هوية</string>
+    <string name="title_edit_identity">تعديل الهوية</string>
+    <string name="title_card_details">تفاصيل البطاقة</string>
+
+    <string name="section_startup_layout">البدء والتخطيط</string>
+    <string name="setting_auth_screen">شاشة المصادقة</string>
+    <string name="setting_auth_subtitle">طلب القياسات الحيوية عند بدء التطبيق</string>
+    <string name="setting_default_screen">الشاشة الافتراضية</string>
+    <string name="section_appearance">المظهر</string>
+    <string name="setting_app_theme">سمة التطبيق</string>
+    <string name="dialog_choose_theme">اختر السمة</string>
+    <string name="option_follow_system">اتباع النظام</string>
+    <string name="option_dark">داكن</string>
+    <string name="option_light">فاتح</string>
+    <string name="setting_language">اللغة</string>
+    <string name="dialog_choose_language">اختر اللغة</string>
+    <string name="section_data_management">إدارة البيانات</string>
+    <string name="setting_create_backup">إنشاء نسخة احتياطية</string>
+    <string name="setting_create_backup_subtitle">حفظ نسخة مشفرة من بياناتك</string>
+    <string name="setting_restore_backup">الاستعادة من نسخة احتياطية</string>
+    <string name="setting_restore_backup_subtitle">استبدال البيانات الحالية من ملف نسخ احتياطي</string>
+    <string name="setting_trademark_notice">إشعار العلامات التجارية</string>
+    <string name="setting_trademark_subtitle">شعارات شبكات البطاقات هي علامات تجارية لمالكيها</string>
+    <string name="dialog_trademark_title">إشعار الاستخدام العادل للعلامات التجارية</string>
+    <string name="dialog_trademark_body">شعارات Visa وMastercard وRuPay وAmerican Express وDiscover المعروضة في هذا التطبيق هي علامات تجارية مسجلة لأصحابها.\n\nتُستخدم هذه الشعارات فقط لتحديد شبكة البطاقة، ويعد هذا استخداماً عادلاً.\n\nهذا التطبيق غير تابع أو معتمد أو مدعوم من أي من هذه الشركات.</string>
+    <string name="section_about">حول</string>
+    <string name="setting_report_error">الإبلاغ عن خطأ</string>
+    <string name="setting_report_error_subtitle">هل وجدت خطأ؟ أخبرنا على GitHub.</string>
+
+    <string name="dialog_export_title">تصدير نسخة احتياطية مشفرة</string>
+    <string name="dialog_export_message">أدخل كلمة مرور لتشفير ملف النسخة الاحتياطية:</string>
+    <string name="dialog_restore_title">استعادة النسخة الاحتياطية</string>
+    <string name="dialog_restore_message">أدخل كلمة المرور المستخدمة لتشفير هذه النسخة:</string>
+    <string name="field_password">كلمة المرور</string>
+    <string name="progress_processing_backup">جارٍ معالجة النسخة الاحتياطية المشفرة...</string>
+    <string name="error_open_output_file">تعذر فتح ملف الإخراج</string>
+    <string name="error_read_backup_file">تعذر قراءة ملف النسخة الاحتياطية</string>
+    <string name="error_unknown">خطأ غير معروف</string>
+    <string name="toast_backup_exported">تم تصدير النسخة الاحتياطية بنجاح</string>
+    <string name="toast_export_failed">فشل التصدير: %1$s</string>
+    <string name="toast_restore_failed">فشلت الاستعادة: %1$s</string>
+    <string name="toast_backup_restored">تمت استعادة النسخة الاحتياطية بنجاح!</string>
+    <string name="toast_incorrect_password">كلمة مرور غير صحيحة أو ملف تالف</string>
+
+    <string name="toast_copied">تم نسخ %1$s</string>
+    <string name="toast_barcode_copied">تم نسخ قيمة الباركود</string>
+    <string name="toast_id_copied">تم نسخ رقم الهوية</string>
+    <string name="toast_decrypt_pdf_failed">فشل فك تشفير مستند PDF</string>
+    <string name="toast_cannot_open_pdf">لا يمكن فتح مستند PDF</string>
+
+    <string name="section_financial_details">التفاصيل المالية</string>
+    <string name="section_pass_details">تفاصيل التذكرة</string>
+    <string name="section_identity_details">تفاصيل الهوية</string>
+    <string name="section_attachments">المرفقات</string>
+    <string name="section_color_theme">سمة اللون</string>
+    <string name="section_card_network">شبكة البطاقة</string>
+    <string name="section_pass_color">لون التذكرة</string>
+    <string name="section_pass_type">نوع التذكرة</string>
+    <string name="section_barcode_format">تنسيق الباركود</string>
+    <string name="section_id_card_type">نوع بطاقة الهوية</string>
+
+    <string name="detail_cardholder">حامل البطاقة</string>
+    <string name="detail_expires">تنتهي في</string>
+    <string name="detail_network">الشبكة</string>
+    <string name="detail_issuer">الجهة المصدرة</string>
+    <string name="detail_note">ملاحظة</string>
+    <string name="detail_organization">المؤسسة</string>
+    <string name="detail_barcode_value">قيمة الباركود</string>
+    <string name="detail_format">التنسيق</string>
+    <string name="detail_alt_text">نص بديل</string>
+    <string name="detail_pass_type">نوع التذكرة</string>
+    <string name="detail_description">الوصف</string>
+    <string name="detail_relevant_date">التاريخ ذو الصلة</string>
+    <string name="detail_name">الاسم</string>
+    <string name="detail_id_type">نوع الهوية</string>
+
+    <string name="label_card_default">بطاقة</string>
+    <string name="label_front">الأمام</string>
+    <string name="label_back">الخلف</string>
+    <string name="label_tap_to_open_doc">انقر لفتح المستند</string>
+    <string name="attachment_front_attached">الأمام مرفق</string>
+    <string name="attachment_front_image">صورة أمامية</string>
+    <string name="attachment_back_attached">الخلف مرفق</string>
+    <string name="attachment_back_image">صورة خلفية</string>
+    <string name="attachment_pdf_attached">PDF مرفق</string>
+    <string name="attachment_attach_pdf">إرفاق مستند PDF</string>
+
+    <string name="camera_permission_required">إذن الكاميرا مطلوب للمسح الضوئي</string>
+
+    <string name="preview_card_name">اسم البطاقة</string>
+    <string name="preview_organization_name">اسم المؤسسة</string>
+    <string name="preview_full_name">الاسم الكامل</string>
+
+    <string name="field_additional_note">ملاحظة إضافية (اختياري)</string>
+    <string name="field_cardholder_name">اسم البطاقة</string>
+    <string name="field_card_number">رقم البطاقة</string>
+    <string name="label_allow_long_number">السماح بأكثر من 16 رقماً (حتى 19)</string>
+    <string name="field_expiry">الانتهاء</string>
+    <string name="field_issuer">المصدر</string>
+    <string name="field_pass_name">اسم التذكرة</string>
+    <string name="field_code_value">قيمة الرمز</string>
+    <string name="field_full_name">الاسم الكامل</string>
+    <string name="field_id_number">رقم الهوية</string>
+
+    <string name="field_origin_code">رمز المغادرة</string>
+    <string name="field_dest_code">رمز الوصول</string>
+    <string name="field_origin_city">مدينة المغادرة</string>
+    <string name="field_dest_city">مدينة الوصول</string>
+    <string name="field_dep_terminal">صالة المغادرة</string>
+    <string name="field_arr_terminal">صالة الوصول</string>
+    <string name="field_carrier">الناقل</string>
+    <string name="field_flight_num">رقم الرحلة</string>
+    <string name="field_gate">البوابة</string>
+    <string name="field_seat">المقعد</string>
+    <string name="field_group">المجموعة</string>
+    <string name="field_boarding">الصعود</string>
+    <string name="field_passenger_name">اسم المسافر</string>
+    <string name="field_cabin_class">درجة المقصورة</string>
+    <string name="field_confirmation_pnr">رمز التأكيد / PNR</string>
+
+    <string name="field_venue_name">اسم المكان</string>
+    <string name="field_venue_address">عنوان المكان (اختياري)</string>
+    <string name="field_section">القسم</string>
+    <string name="field_row">الصف</string>
+    <string name="field_holder_name">اسم الحامل</string>
+    <string name="field_ticket_type">نوع التذكرة</string>
+    <string name="field_ticket_number">رقم التذكرة</string>
+    <string name="field_confirmation">التأكيد</string>
+
+    <string name="field_balance">الرصيد</string>
+    <string name="field_currency">العملة</string>
+
+    <string name="field_account_name">اسم الحساب</string>
+    <string name="field_account_id">معرف الحساب</string>
+    <string name="field_points">النقاط</string>
+    <string name="field_points_label">تسمية النقاط</string>
+    <string name="field_second_points">النقاط الثانية</string>
+    <string name="field_second_label">التسمية الثانية</string>
+    <string name="field_membership_tier">مستوى العضوية</string>
+
+    <string name="field_trip_type">نوع الرحلة</string>
+    <string name="field_origin_station">محطة المغادرة</string>
+    <string name="field_dest_station">محطة الوصول</string>
+    <string name="field_code">الرمز</string>
+    <string name="field_zone">المنطقة</string>
+    <string name="field_fare">الأجرة</string>
+
+    <string name="field_offer_headline">عنوان العرض</string>
+    <string name="field_promo_code">الرمز الترويجي</string>
+    <string name="field_channel">القناة</string>
+    <string name="field_valid_from">صالح من (اختياري)</string>
+    <string name="field_terms">الشروط والأحكام (اختياري)</string>
+
+    <string name="label_additional_info">معلومات إضافية</string>
+    <string name="field_card_title_event">عنوان البطاقة / البرنامج / الحدث</string>
+    <string name="field_barcode_alt_text">النص البديل للباركود (اختياري)</string>
+    <string name="field_description_note">الوصف / العنوان الفرعي / ملاحظة</string>
+    <string name="field_date_validity">التاريخ / الانتهاء / الصلاحية (اختياري)</string>
+
+    <string name="id_type_passport">جواز سفر</string>
+    <string name="id_type_drivers_license">رخصة قيادة</string>
+    <string name="id_type_national_id">هوية وطنية</string>
+    <string name="id_type_other">أخرى</string>
+
+    <string name="pass_sub_boarding_pass">بطاقة صعود</string>
+    <string name="pass_sub_event_ticket">تذكرة حدث</string>
+    <string name="pass_sub_gift_card">بطاقة هدية</string>
+    <string name="pass_sub_loyalty_card">بطاقة ولاء</string>
+    <string name="pass_sub_transit_pass">بطاقة نقل</string>
+    <string name="pass_sub_offer">عرض</string>
+    <string name="pass_sub_pass">تذكرة</string>
+
+    <string name="badge_redeemed">مستخدم</string>
+
+</resources>
