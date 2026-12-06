@@ -182,6 +182,7 @@ class MainActivity : FragmentActivity() {
             var languageCode by remember { mutableStateOf(prefs.getString("app_language", LocaleHelper.SYSTEM_DEFAULT) ?: LocaleHelper.SYSTEM_DEFAULT) }
             var biometricEnabled by remember { mutableStateOf(requireBiometric) }
             var defaultHomeTab by remember { mutableIntStateOf(initialDefaultTab) }
+            var useSystemFont by remember { mutableStateOf(prefs.getBoolean("use_system_font", false)) }
 
             val lifecycleOwner = LocalLifecycleOwner.current
             DisposableEffect(lifecycleOwner) {
@@ -227,7 +228,7 @@ class MainActivity : FragmentActivity() {
                 onDispose {}
             }
 
-            WalletTheme(darkTheme = darkTheme) {
+            WalletTheme(darkTheme = darkTheme, useSystemFont = useSystemFont) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -263,6 +264,7 @@ class MainActivity : FragmentActivity() {
                                     backupManager = readyDeps.third,
                                     requireBiometric = biometricEnabled,
                                     themeMode = themeMode,
+                                    useSystemFont = useSystemFont,
                                     languageCode = languageCode,
                                     defaultHomeTab = defaultHomeTab,
                                     initialOpenSettings = reopenSettings,
@@ -290,6 +292,10 @@ class MainActivity : FragmentActivity() {
                                     onDefaultTabChange = { tab ->
                                         defaultHomeTab = tab
                                         prefs.edit().putInt("default_home_tab", tab).apply()
+                                    },
+                                    onSystemFontToggle = { enabled ->
+                                        useSystemFont = enabled
+                                        prefs.edit().putBoolean("use_system_font", enabled).apply()
                                     }
                                 )
                             }
@@ -364,6 +370,7 @@ fun MainAppContent(
     backupManager: BackupManager,
     requireBiometric: Boolean,
     themeMode: String,
+    useSystemFont: Boolean,
     languageCode: String,
     defaultHomeTab: Int,
     initialOpenSettings: Boolean,
@@ -371,6 +378,7 @@ fun MainAppContent(
     onClearPendingImport: () -> Unit,
     onBiometricToggle: (Boolean) -> Unit,
     onThemeChange: (String) -> Unit,
+    onSystemFontToggle: (Boolean) -> Unit,
     onLanguageChange: (String) -> Unit,
     onDefaultTabChange: (Int) -> Unit
 ) {
@@ -542,7 +550,8 @@ fun MainAppContent(
                         refreshIdentities()
                     }
                 },
-                onOpenSettings = { navigateTo(Screen.Settings) }
+                onOpenSettings = { navigateTo(Screen.Settings) },
+                crypto = crypto
             )
         }
         is Screen.AddPayment -> {
@@ -723,15 +732,18 @@ fun MainAppContent(
             SettingsScreen(
                 requireBiometric = requireBiometric,
                 themeMode = themeMode,
+                useSystemFont = useSystemFont,
                 languageCode = languageCode,
                 defaultHomeTab = defaultHomeTab,
                 backupManager = backupManager,
                 onBack = { navigateBack() },
                 onBiometricToggle = onBiometricToggle,
                 onThemeChange = onThemeChange,
+                onSystemFontToggle = onSystemFontToggle,
                 onLanguageChange = onLanguageChange,
                 onDefaultTabChange = onDefaultTabChange,
-                onDataRestored = { refreshData() }
+                onDataRestored = { refreshData() },
+                onRetryMigration = { dbHelper.retryFlutterMigration() }
             )
         }
                     }

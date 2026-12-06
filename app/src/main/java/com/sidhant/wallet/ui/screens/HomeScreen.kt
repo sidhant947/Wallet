@@ -95,6 +95,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sidhant.wallet.R
+import com.sidhant.wallet.crypto.CryptoManager
 import com.sidhant.wallet.data.IdentityCard
 import com.sidhant.wallet.data.PassCard
 import com.sidhant.wallet.data.WalletCard
@@ -134,7 +135,8 @@ fun HomeScreen(
     onReorderWallets: (List<Long>) -> Unit,
     onReorderPasses: (List<Long>) -> Unit,
     onReorderIdentities: (List<Long>) -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    crypto: CryptoManager? = null
 ) {
     val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
@@ -536,6 +538,7 @@ fun HomeScreen(
                             PassCardWidget(
                                 pass = pass,
                                 modifier = Modifier.sharedCardElement(pass.id?.let { "pass-$it" }),
+                                crypto = crypto,
                                 onClick = { onPassClick(pass) }
                             )
                         }

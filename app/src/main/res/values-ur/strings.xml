@@ -91,6 +91,8 @@
     <string name="option_light">روشن</string>
     <string name="setting_language">زبان</string>
     <string name="dialog_choose_language">زبان منتخب کریں</string>
+    <string name="setting_system_font">سسٹم ڈیفالٹ فونٹ</string>
+    <string name="setting_system_font_subtitle">کسٹم فونٹ کے بجائے ڈیوائس کا فونٹ استعمال کریں</string>
     <string name="section_data_management">ڈیٹا کا انتظام</string>
     <string name="setting_create_backup">بیک اپ بنائیں</string>
     <string name="setting_create_backup_subtitle">اپنے ڈیٹا کی انکرپٹڈ کاپی محفوظ کریں</string>
@@ -103,6 +105,11 @@
     <string name="section_about">متعلق</string>
     <string name="setting_report_error">خرابی کی اطلاع دیں</string>
     <string name="setting_report_error_subtitle">کوئی بگ ملا؟ ہمیں GitHub پر بتائیں۔</string>
+    <string name="setting_retry_migration">مائیگریشن دوبارہ کوشش کریں</string>
+    <string name="setting_retry_migration_subtitle">Flutter سے Kotlin ڈیٹا مائیگریشن دوبارہ چلائیں</string>
+    <string name="toast_migration_success">Flutter سے %1$d آئٹم(ز) مائیگریٹ ہو گئے</string>
+    <string name="toast_migration_up_to_date">تمام Flutter ڈیٹا پہلے ہی مائیگریٹ ہو چکا ہے</string>
+    <string name="toast_migration_no_data">مائیگریٹ کرنے کے لیے کوئی Flutter ڈیٹا نہیں ملا</string>
 
     <string name="dialog_export_title">انکرپٹڈ بیک اپ برآمد کریں</string>
     <string name="dialog_export_message">اس بیک اپ فائل کو انکرپٹ کرنے کے لیے پاس ورڈ درج کریں:</string>

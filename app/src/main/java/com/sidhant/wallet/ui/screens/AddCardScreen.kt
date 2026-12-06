@@ -503,6 +503,7 @@ private fun AddWalletForm(
     var expiry by remember { mutableStateOf(editWallet?.expiry ?: "") }
     var issuer by remember { mutableStateOf(editWallet?.issuer ?: "") }
     var network by remember { mutableStateOf(editWallet?.network ?: "visa") }
+    var cardType by remember { mutableStateOf(editWallet?.cardtype) }
     var selectedColor by remember { mutableStateOf(editWallet?.color ?: "#0F0F0F") }
     var note by remember { mutableStateOf(editWallet?.note ?: "") }
     var frontImagePath by remember { mutableStateOf(editWallet?.frontImagePath) }
@@ -663,6 +664,38 @@ private fun AddWalletForm(
             }
         }
 
+        val cardTypes = listOf(
+            "Credit Card" to stringResource(R.string.card_type_credit),
+            "Debit Card" to stringResource(R.string.card_type_debit),
+            "Prepaid Card" to stringResource(R.string.card_type_prepaid)
+        )
+        Text(stringResource(R.string.section_card_type_optional), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            for ((value, label) in cardTypes) {
+                val isSelected = cardType == value
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
+                        .clickable { cardType = if (isSelected) null else value }
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = label,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+
         NoteTextField(value = note, onValueChange = { note = it })
 
         AttachmentPickerSection(
@@ -694,6 +727,7 @@ private fun AddWalletForm(
                             expiry = expiry,
                             issuer = issuer.ifEmpty { null },
                             network = network,
+                            cardtype = cardType,
                             color = selectedColor,
                             maxlimit = editWallet?.maxlimit,
                             billdate = editWallet?.billdate,
@@ -939,6 +973,8 @@ private fun AddPassForm(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         PassCardWidget(
             pass = previewPass,
+            showBarcode = false,
+            crypto = crypto,
             onClick = {}
         )
 

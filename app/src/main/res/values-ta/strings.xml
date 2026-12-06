@@ -91,6 +91,8 @@
     <string name="option_light">ஒளி</string>
     <string name="setting_language">மொழி</string>
     <string name="dialog_choose_language">மொழியைத் தேர்ந்தெடு</string>
+    <string name="setting_system_font">கணினி இயல்புநிலை எழுத்துரு</string>
+    <string name="setting_system_font_subtitle">தனிப்பயன் எழுத்துருவுக்குப் பதிலாக சாதன எழுத்துருவைப் பயன்படுத்தவும்</string>
     <string name="section_data_management">தரவு மேலாண்மை</string>
     <string name="setting_create_backup">காப்புப்பிரதி உருவாக்கு</string>
     <string name="setting_create_backup_subtitle">உங்கள் தரவின் மறைகுறியாக்கப்பட்ட நகலைச் சேமி</string>
@@ -103,6 +105,11 @@
     <string name="section_about">பற்றி</string>
     <string name="setting_report_error">பிழையைப் புகாரளி</string>
     <string name="setting_report_error_subtitle">பிழை கண்டறிந்தீர்களா? GitHub-ல் எங்களுக்குத் தெரியப்படுத்துங்கள்.</string>
+    <string name="setting_retry_migration">இடம்பெயர்வை மீண்டும் முயற்சிக்கவும்</string>
+    <string name="setting_retry_migration_subtitle">Flutter-இலிருந்து Kotlin தரவு இடம்பெயர்வை மீண்டும் இயக்கவும்</string>
+    <string name="toast_migration_success">Flutter-இலிருந்து %1$d உருப்படி(கள்) இடம்பெயர்க்கப்பட்டன</string>
+    <string name="toast_migration_up_to_date">அனைத்து Flutter தரவும் ஏற்கனவே இடம்பெயர்க்கப்பட்டது</string>
+    <string name="toast_migration_no_data">இடம்பெயர்க்க Flutter தரவு எதுவும் கிடைக்கவில்லை</string>
 
     <string name="dialog_export_title">மறைகுறியாக்கப்பட்ட காப்புப்பிரதி ஏற்றுமதி</string>
     <string name="dialog_export_message">இந்த காப்புப்பிரதியை மறைகுறியாக்க கடவுச்சொல்லை உள்ளிடவும்:</string>

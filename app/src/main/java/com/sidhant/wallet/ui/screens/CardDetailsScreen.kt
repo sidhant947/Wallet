@@ -66,6 +66,8 @@ import androidx.compose.ui.unit.sp
 import com.sidhant.wallet.crypto.CryptoManager
 import com.sidhant.wallet.data.WalletCard
 import com.sidhant.wallet.ui.components.AttachmentSection
+import com.sidhant.wallet.ui.components.DetailField
+import com.sidhant.wallet.ui.components.DetailSectionCard
 import com.sidhant.wallet.ui.components.GlassCard
 import com.sidhant.wallet.ui.components.formatExpiryDate
 import com.sidhant.wallet.ui.theme.DarkBackground
@@ -257,51 +259,32 @@ fun CardDetailsScreen(
                 }
             }
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(if (isDark) DarkCardSurface else LightSurface)
-                    .border(0.5.dp, if (isDark) DarkBorder else LightBorder, RoundedCornerShape(20.dp))
-                    .padding(16.dp)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(
-                        text = stringResource(R.string.section_financial_details),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.2.sp,
-                        color = if (isDark) Color.White.copy(alpha = 0.38f) else Color.Black.copy(alpha = 0.38f)
-                    )
-
-                    DetailRow(label = stringResource(R.string.detail_cardholder), value = card.name)
-                    HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                    DetailRow(label = stringResource(R.string.field_card_number), value = card.number, isMonospace = true)
-                    HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                    DetailRow(label = stringResource(R.string.detail_expires), value = formatExpiryDate(card.expiry), isMonospace = true)
-
-                    card.network?.let {
-                        HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                        DetailRow(label = stringResource(R.string.detail_network), value = it.uppercase())
-                    }
-                    card.issuer?.let {
-                        HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                        DetailRow(label = stringResource(R.string.detail_issuer), value = it)
-                    }
-
-                    if (card.customFields != null) {
-                        for ((k, v) in card.customFields) {
-                            HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                            DetailRow(label = k, value = v)
-                        }
-                    }
-
-                    card.note?.takeIf { it.isNotBlank() }?.let {
-                        HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                        DetailRow(label = stringResource(R.string.detail_note), value = it)
-                    }
+            val financialFields = buildList {
+                add(DetailField(stringResource(R.string.field_cardholder_name), card.name))
+                add(DetailField(stringResource(R.string.field_card_number), card.number, isMonospace = true))
+                add(DetailField(stringResource(R.string.detail_expires), formatExpiryDate(card.expiry), isMonospace = true))
+                card.network?.let {
+                    add(DetailField(stringResource(R.string.detail_network), it.uppercase()))
+                }
+                card.cardtype?.takeIf { it.isNotBlank() }?.let {
+                    add(DetailField(stringResource(R.string.detail_card_type), it))
+                }
+                card.issuer?.let {
+                    add(DetailField(stringResource(R.string.detail_issuer), it))
+                }
+                card.customFields?.forEach { (k, v) ->
+                    add(DetailField(k, v))
+                }
+                card.note?.takeIf { it.isNotBlank() }?.let {
+                    add(DetailField(stringResource(R.string.detail_note), it))
                 }
             }
+
+            DetailSectionCard(
+                title = stringResource(R.string.section_financial_details),
+                fields = financialFields,
+                isDark = isDark
+            )
 
             AttachmentSection(
                 frontImagePath = card.frontImagePath,
@@ -313,27 +296,5 @@ fun CardDetailsScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
         }
-    }
-}
-
-@Composable
-fun DetailRow(label: String, value: String, isMonospace: Boolean = false) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = label,
-            fontSize = 13.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = value,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = if (isMonospace) FontFamily.Monospace else FontFamily.Default,
-            color = MaterialTheme.colorScheme.onSurface
-        )
     }
 }

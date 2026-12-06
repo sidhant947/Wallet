@@ -91,6 +91,8 @@
     <string name="option_light">Terang</string>
     <string name="setting_language">Bahasa</string>
     <string name="dialog_choose_language">Pilih Bahasa</string>
+    <string name="setting_system_font">Font Default Sistem</string>
+    <string name="setting_system_font_subtitle">Gunakan font perangkat alih-alih font kustom</string>
     <string name="section_data_management">Manajemen Data</string>
     <string name="setting_create_backup">Buat Cadangan</string>
     <string name="setting_create_backup_subtitle">Simpan salinan terenkripsi data Anda</string>
@@ -103,6 +105,11 @@
     <string name="section_about">Tentang</string>
     <string name="setting_report_error">Laporkan Kesalahan</string>
     <string name="setting_report_error_subtitle">Menemukan bug? Beri tahu kami di GitHub.</string>
+    <string name="setting_retry_migration">Coba Ulang Migrasi</string>
+    <string name="setting_retry_migration_subtitle">Jalankan ulang migrasi data Flutter ke Kotlin</string>
+    <string name="toast_migration_success">%1$d item dimigrasikan dari Flutter</string>
+    <string name="toast_migration_up_to_date">Semua data Flutter sudah dimigrasikan</string>
+    <string name="toast_migration_no_data">Tidak ada data Flutter yang ditemukan untuk dimigrasikan</string>
 
     <string name="dialog_export_title">Ekspor Cadangan Terenkripsi</string>
     <string name="dialog_export_message">Masukkan kata sandi untuk mengenkripsi file cadangan ini:</string>

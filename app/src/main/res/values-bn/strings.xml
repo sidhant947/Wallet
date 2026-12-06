@@ -91,6 +91,8 @@
     <string name="option_light">লাইট</string>
     <string name="setting_language">ভাষা</string>
     <string name="dialog_choose_language">ভাষা বেছে নিন</string>
+    <string name="setting_system_font">সিস্টেমের ডিফল্ট ফন্ট</string>
+    <string name="setting_system_font_subtitle">কাস্টম ফন্টের পরিবর্তে ডিভাইসের ফন্ট ব্যবহার করুন</string>
     <string name="section_data_management">ডেটা ব্যবস্থাপনা</string>
     <string name="setting_create_backup">ব্যাকআপ তৈরি করুন</string>
     <string name="setting_create_backup_subtitle">আপনার ডেটার এনক্রিপ্টেড কপি সংরক্ষণ করুন</string>
@@ -103,6 +105,11 @@
     <string name="section_about">সম্পর্কে</string>
     <string name="setting_report_error">ত্রুটি রিপোর্ট করুন</string>
     <string name="setting_report_error_subtitle">কোনো বাগ পেয়েছেন? GitHub-এ জানান।</string>
+    <string name="setting_retry_migration">মাইগ্রেশন পুনরায় চেষ্টা করুন</string>
+    <string name="setting_retry_migration_subtitle">Flutter থেকে Kotlin ডেটা মাইগ্রেশন আবার চালান</string>
+    <string name="toast_migration_success">Flutter থেকে %1$dটি আইটেম মাইগ্রেট করা হয়েছে</string>
+    <string name="toast_migration_up_to_date">সমস্ত Flutter ডেটা ইতিমধ্যেই মাইগ্রেট করা হয়েছে</string>
+    <string name="toast_migration_no_data">মাইগ্রেট করার জন্য কোনো Flutter ডেটা পাওয়া যায়নি</string>
 
     <string name="dialog_export_title">এনক্রিপ্টেড ব্যাকআপ রপ্তানি</string>
     <string name="dialog_export_message">এই ব্যাকআপ ফাইলটি এনক্রিপ্ট করতে একটি পাসওয়ার্ড দিন:</string>

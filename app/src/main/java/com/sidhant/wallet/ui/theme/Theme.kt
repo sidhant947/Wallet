@@ -46,13 +46,14 @@ private val LightColorScheme = lightColorScheme(
 @Composable
 fun WalletTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    useSystemFont: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = appTypography(useSystemFont),
         content = content
     )
 }

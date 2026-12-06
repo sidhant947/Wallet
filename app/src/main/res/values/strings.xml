@@ -97,6 +97,8 @@
     <string name="option_light">Light</string>
     <string name="setting_language">Language</string>
     <string name="dialog_choose_language">Choose Language</string>
+    <string name="setting_system_font">System Default Font</string>
+    <string name="setting_system_font_subtitle">Use device font instead of custom font</string>
     <string name="section_data_management">Data Management</string>
     <string name="setting_create_backup">Create Backup</string>
     <string name="setting_create_backup_subtitle">Save an encrypted copy of your data</string>
@@ -109,6 +111,11 @@
     <string name="section_about">About</string>
     <string name="setting_report_error">Report Error</string>
     <string name="setting_report_error_subtitle">Found a bug? Let us know on GitHub.</string>
+    <string name="setting_retry_migration">Retry Migration</string>
+    <string name="setting_retry_migration_subtitle">Re-run Flutter to Kotlin data migration</string>
+    <string name="toast_migration_success">Migrated %1$d item(s) from Flutter</string>
+    <string name="toast_migration_up_to_date">All Flutter data is already migrated</string>
+    <string name="toast_migration_no_data">No Flutter data found to migrate</string>
 
     <string name="dialog_export_title">Export Encrypted Backup</string>
     <string name="dialog_export_message">Enter a password to encrypt this backup file:</string>
@@ -137,6 +144,10 @@
     <string name="section_attachments">ATTACHMENTS</string>
     <string name="section_color_theme">COLOR THEME</string>
     <string name="section_card_network">CARD NETWORK</string>
+    <string name="section_card_type_optional">CARD TYPE (OPTIONAL)</string>
+    <string name="card_type_credit">Credit Card</string>
+    <string name="card_type_debit">Debit Card</string>
+    <string name="card_type_prepaid">Prepaid Card</string>
     <string name="section_pass_color">PASS COLOR</string>
     <string name="section_pass_type">PASS TYPE</string>
     <string name="section_barcode_format">BARCODE FORMAT</string>
@@ -145,6 +156,7 @@
     <string name="detail_cardholder">Cardholder</string>
     <string name="detail_expires">Expires</string>
     <string name="detail_network">Network</string>
+    <string name="detail_card_type">Card Type</string>
     <string name="detail_issuer">Issuer</string>
     <string name="detail_note">Note</string>
     <string name="detail_organization">Organization</string>

@@ -101,19 +101,35 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
         }
     }
 
+    fun retryFlutterMigration(): Int = runFlutterMigration(force = true)
+
     private fun migrateFromFlutterIfNeeded() {
+        runFlutterMigration(force = false)
+    }
+
+    private fun runFlutterMigration(force: Boolean): Int {
         val prefs = context.getSharedPreferences("wallet_migration", Context.MODE_PRIVATE)
-        if (prefs.getBoolean("flutter_migrated_v1", false)) return
+        if (!force && prefs.getBoolean("flutter_migrated_v1", false)) return 0
 
         val flutterDir = File(context.filesDir.parentFile, "app_flutter")
         if (!flutterDir.exists()) {
             prefs.edit().putBoolean("flutter_migrated_v1", true).apply()
-            return
+            return -1
         }
 
         val flutterWalletDb = File(flutterDir, "walletbox.db")
+        val flutterPassesDb = File(flutterDir, "passes.db")
+        val flutterIdentityDb = File(flutterDir, "identities.db")
+        if (!flutterWalletDb.exists() && !flutterPassesDb.exists() && !flutterIdentityDb.exists()) {
+            prefs.edit().putBoolean("flutter_migrated_v1", true).apply()
+            return -1
+        }
+
+        var migratedCount = 0
+
         if (flutterWalletDb.exists()) {
             try {
+                val existingWallets = getAllWallets().map { Triple(it.name, it.number, it.expiry) }.toHashSet()
                 val oldDb = SQLiteDatabase.openDatabase(flutterWalletDb.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
                 val cursor = oldDb.rawQuery("SELECT * FROM wallets", null)
                 while (cursor.moveToNext()) {
@@ -138,16 +154,19 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
                         pdfName = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("pdfName"))),
                         orderIndex = cursor.getInt(cursor.getColumnIndexOrThrow("orderIndex"))
                     )
-                    insertWallet(card)
+                    if (existingWallets.add(Triple(card.name, card.number, card.expiry))) {
+                        insertWallet(card)
+                        migratedCount++
+                    }
                 }
                 cursor.close()
                 oldDb.close()
             } catch (_: Exception) {}
         }
 
-        val flutterPassesDb = File(flutterDir, "passes.db")
         if (flutterPassesDb.exists()) {
             try {
+                val existingPasses = getAllPasses().map { it.organizationName to it.barcodeValue }.toHashSet()
                 val oldDb = SQLiteDatabase.openDatabase(flutterPassesDb.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
                 val cursor = oldDb.rawQuery("SELECT * FROM passes", null)
                 while (cursor.moveToNext()) {
@@ -171,16 +190,19 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
                         fields = parseFields(crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("fields")))),
                         orderIndex = cursor.getInt(cursor.getColumnIndexOrThrow("orderIndex"))
                     )
-                    insertPass(pass)
+                    if (existingPasses.add(pass.organizationName to pass.barcodeValue)) {
+                        insertPass(pass)
+                        migratedCount++
+                    }
                 }
                 cursor.close()
                 oldDb.close()
             } catch (_: Exception) {}
         }
 
-        val flutterIdentityDb = File(flutterDir, "identities.db")
         if (flutterIdentityDb.exists()) {
             try {
+                val existingIdentities = getAllIdentities().map { Triple(it.name, it.value, it.cardType) }.toHashSet()
                 val oldDb = SQLiteDatabase.openDatabase(flutterIdentityDb.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
                 val cursor = oldDb.rawQuery("SELECT * FROM identities", null)
                 while (cursor.moveToNext()) {
@@ -195,7 +217,10 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
                         color = cursor.getString(cursor.getColumnIndexOrThrow("color")),
                         orderIndex = cursor.getInt(cursor.getColumnIndexOrThrow("orderIndex"))
                     )
-                    insertIdentity(identity)
+                    if (existingIdentities.add(Triple(identity.name, identity.value, identity.cardType))) {
+                        insertIdentity(identity)
+                        migratedCount++
+                    }
                 }
                 cursor.close()
                 oldDb.close()
@@ -203,6 +228,7 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
         }
 
         prefs.edit().putBoolean("flutter_migrated_v1", true).apply()
+        return migratedCount
     }
 
     private fun parseCustomFields(jsonStr: String?): Map<String, String>? {

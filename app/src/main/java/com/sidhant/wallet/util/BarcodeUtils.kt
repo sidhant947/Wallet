@@ -42,6 +42,13 @@ object BarcodeUtils {
         }
     }
 
+    fun isSquareFormat(formatName: String?): Boolean {
+        return when (parseFormat(formatName)) {
+            BarcodeFormat.QR_CODE, BarcodeFormat.AZTEC, BarcodeFormat.DATA_MATRIX -> true
+            else -> false
+        }
+    }
+
     private fun parseFormat(name: String?): BarcodeFormat {
         if (name == null) return BarcodeFormat.QR_CODE
         val normalized = name.uppercase().replace(" ", "_").replace("-", "_")

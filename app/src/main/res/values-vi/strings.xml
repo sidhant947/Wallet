@@ -91,6 +91,8 @@
     <string name="option_light">Sáng</string>
     <string name="setting_language">Ngôn ngữ</string>
     <string name="dialog_choose_language">Chọn ngôn ngữ</string>
+    <string name="setting_system_font">Phông chữ mặc định hệ thống</string>
+    <string name="setting_system_font_subtitle">Dùng phông chữ thiết bị thay cho phông chữ tùy chỉnh</string>
     <string name="section_data_management">Quản lý dữ liệu</string>
     <string name="setting_create_backup">Tạo bản sao lưu</string>
     <string name="setting_create_backup_subtitle">Lưu bản sao được mã hóa của dữ liệu</string>
@@ -103,6 +105,11 @@
     <string name="section_about">Giới thiệu</string>
     <string name="setting_report_error">Báo lỗi</string>
     <string name="setting_report_error_subtitle">Tìm thấy lỗi? Hãy báo cho chúng tôi trên GitHub.</string>
+    <string name="setting_retry_migration">Thử lại di chuyển dữ liệu</string>
+    <string name="setting_retry_migration_subtitle">Chạy lại quá trình di chuyển từ Flutter sang Kotlin</string>
+    <string name="toast_migration_success">Đã di chuyển %1$d mục từ Flutter</string>
+    <string name="toast_migration_up_to_date">Toàn bộ dữ liệu Flutter đã được di chuyển</string>
+    <string name="toast_migration_no_data">Không tìm thấy dữ liệu Flutter để di chuyển</string>
 
     <string name="dialog_export_title">Xuất bản sao lưu mã hóa</string>
     <string name="dialog_export_message">Nhập mật khẩu để mã hóa tệp sao lưu này:</string>

@@ -91,6 +91,8 @@
     <string name="option_light">ライト</string>
     <string name="setting_language">言語</string>
     <string name="dialog_choose_language">言語を選択</string>
+    <string name="setting_system_font">システムのデフォルトフォント</string>
+    <string name="setting_system_font_subtitle">カスタムフォントの代わりに端末のフォントを使用</string>
     <string name="section_data_management">データ管理</string>
     <string name="setting_create_backup">バックアップを作成</string>
     <string name="setting_create_backup_subtitle">データの暗号化コピーを保存</string>
@@ -103,6 +105,11 @@
     <string name="section_about">情報</string>
     <string name="setting_report_error">エラーを報告</string>
     <string name="setting_report_error_subtitle">バグを見つけたら GitHub でお知らせください。</string>
+    <string name="setting_retry_migration">移行を再試行</string>
+    <string name="setting_retry_migration_subtitle">FlutterからKotlinへのデータ移行を再実行</string>
+    <string name="toast_migration_success">Flutterから%1$d件を移行しました</string>
+    <string name="toast_migration_up_to_date">すべてのFlutterデータはすでに移行済みです</string>
+    <string name="toast_migration_no_data">移行するFlutterデータが見つかりません</string>
 
     <string name="dialog_export_title">暗号化バックアップをエクスポート</string>
     <string name="dialog_export_message">このバックアップファイルを暗号化するパスワードを入力してください：</string>

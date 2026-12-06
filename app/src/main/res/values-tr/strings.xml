@@ -91,6 +91,8 @@
     <string name="option_light">Açık</string>
     <string name="setting_language">Dil</string>
     <string name="dialog_choose_language">Dil Seç</string>
+    <string name="setting_system_font">Sistem Varsayılan Yazı Tipi</string>
+    <string name="setting_system_font_subtitle">Özel yazı tipi yerine cihaz yazı tipini kullan</string>
     <string name="section_data_management">Veri Yönetimi</string>
     <string name="setting_create_backup">Yedek Oluştur</string>
     <string name="setting_create_backup_subtitle">Verilerinizin şifreli bir kopyasını kaydedin</string>
@@ -103,6 +105,11 @@
     <string name="section_about">Hakkında</string>
     <string name="setting_report_error">Hata Bildir</string>
     <string name="setting_report_error_subtitle">Bir hata mı buldunuz? GitHub\'da bize bildirin.</string>
+    <string name="setting_retry_migration">Geçişi Yeniden Dene</string>
+    <string name="setting_retry_migration_subtitle">Flutter’dan Kotlin’e veri geçişini yeniden çalıştır</string>
+    <string name="toast_migration_success">Flutter’dan %1$d öğe geçirildi</string>
+    <string name="toast_migration_up_to_date">Tüm Flutter verileri zaten geçirildi</string>
+    <string name="toast_migration_no_data">Geçirilecek Flutter verisi bulunamadı</string>
 
     <string name="dialog_export_title">Şifreli Yedeği Dışa Aktar</string>
     <string name="dialog_export_message">Bu yedek dosyasını şifrelemek için bir parola girin:</string>

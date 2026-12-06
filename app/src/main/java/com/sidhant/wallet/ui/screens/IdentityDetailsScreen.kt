@@ -61,6 +61,8 @@ import androidx.compose.ui.unit.sp
 import com.sidhant.wallet.crypto.CryptoManager
 import com.sidhant.wallet.data.IdentityCard
 import com.sidhant.wallet.ui.components.AttachmentSection
+import com.sidhant.wallet.ui.components.DetailField
+import com.sidhant.wallet.ui.components.DetailSectionCard
 import com.sidhant.wallet.ui.components.IdentityCardWidget
 import com.sidhant.wallet.ui.theme.DarkBackground
 import com.sidhant.wallet.ui.theme.DarkBorder
@@ -230,35 +232,20 @@ fun IdentityDetailsScreen(
                 )
             }
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(if (isDark) DarkCardSurface else LightSurface)
-                    .border(0.5.dp, if (isDark) DarkBorder else LightBorder, RoundedCornerShape(20.dp))
-                    .padding(16.dp)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(
-                        text = stringResource(R.string.section_identity_details),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.2.sp,
-                        color = if (isDark) Color.White.copy(alpha = 0.38f) else Color.Black.copy(alpha = 0.38f)
-                    )
-
-                    DetailRow(label = stringResource(R.string.detail_name), value = identity.name)
-                    HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                    DetailRow(label = stringResource(R.string.detail_id_type), value = identity.cardType)
-                    HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                    DetailRow(label = stringResource(R.string.field_id_number), value = identity.value, isMonospace = true)
-
-                    identity.note?.takeIf { it.isNotBlank() }?.let {
-                        HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                        DetailRow(label = stringResource(R.string.detail_note), value = it)
-                    }
+            val identityFields = buildList {
+                add(DetailField(stringResource(R.string.detail_name), identity.name))
+                add(DetailField(stringResource(R.string.detail_id_type), identity.cardType))
+                add(DetailField(stringResource(R.string.field_id_number), identity.value, isMonospace = true))
+                identity.note?.takeIf { it.isNotBlank() }?.let {
+                    add(DetailField(stringResource(R.string.detail_note), it))
                 }
             }
+
+            DetailSectionCard(
+                title = stringResource(R.string.section_identity_details),
+                fields = identityFields,
+                isDark = isDark
+            )
 
             AttachmentSection(
                 frontImagePath = identity.frontImagePath,

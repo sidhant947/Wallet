@@ -1,16 +1,12 @@
 package com.sidhant.wallet.ui.screens
 
-import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.widget.Toast
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,7 +24,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircleOutline
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Edit
@@ -49,7 +44,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,25 +54,23 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import com.sidhant.wallet.R
+import com.sidhant.wallet.ui.components.FullscreenBarcodeDialog
 import com.sidhant.wallet.ui.components.sharedCardElement
 import kotlinx.coroutines.delay
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.sidhant.wallet.crypto.CryptoManager
 import com.sidhant.wallet.data.PassCard
 import com.sidhant.wallet.ui.components.AttachmentSection
+import com.sidhant.wallet.ui.components.DetailField
+import com.sidhant.wallet.ui.components.DetailSectionCard
 import com.sidhant.wallet.ui.components.PassCardWidget
 import com.sidhant.wallet.ui.theme.DarkBackground
 import com.sidhant.wallet.ui.theme.DarkBorder
@@ -130,9 +122,9 @@ fun PassDetailsScreen(
         Toast.makeText(context, context.getString(R.string.toast_barcode_copied), Toast.LENGTH_SHORT).show()
     }
 
-    val isSquareBarcode = pass.barcodeFormat?.contains("qr", ignoreCase = true) == true ||
-        pass.barcodeFormat == "PKBarcodeFormatQR" ||
-        pass.barcodeFormat?.contains("aztec", ignoreCase = true) == true
+    val isSquareBarcode = remember(pass.barcodeFormat) {
+        BarcodeUtils.isSquareFormat(pass.barcodeFormat)
+    }
 
     var barcodeBitmap by remember(pass.barcodeValue, pass.barcodeFormat) { mutableStateOf<Bitmap?>(null) }
     LaunchedEffect(pass.barcodeValue, pass.barcodeFormat) {
@@ -150,76 +142,13 @@ fun PassDetailsScreen(
 
     val activeBarcode = barcodeBitmap
     if (showFullscreenBarcode && activeBarcode != null) {
-        DisposableEffect(Unit) {
-            val window = (context as? Activity)?.window
-            val previousBrightness = window?.attributes?.screenBrightness ?: -1f
-            if (window != null) {
-                window.attributes = window.attributes.apply { screenBrightness = 1.0f }
-            }
-            onDispose {
-                if (window != null) {
-                    window.attributes = window.attributes.apply { screenBrightness = previousBrightness }
-                }
-            }
-        }
-
-        Dialog(
-            onDismissRequest = { showFullscreenBarcode = false },
-            properties = DialogProperties(
-                usePlatformDefaultWidth = false,
-                decorFitsSystemWindows = false
-            )
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.White)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) { showFullscreenBarcode = false }
-                    .padding(24.dp)
-            ) {
-                IconButton(
-                    onClick = { showFullscreenBarcode = false },
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(top = 24.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = stringResource(R.string.action_close),
-                        tint = Color.Black
-                    )
-                }
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(20.dp)
-                ) {
-                    Image(
-                        bitmap = activeBarcode.asImageBitmap(),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(if (isSquareBarcode) 280.dp else 180.dp),
-                        contentScale = ContentScale.Fit
-                    )
-
-                    Text(
-                        text = pass.barcodeAltText?.takeIf { it.isNotBlank() } ?: pass.barcodeValue,
-                        color = Color.Black,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium,
-                        fontFamily = FontFamily.Monospace,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-        }
+        FullscreenBarcodeDialog(
+            bitmap = activeBarcode,
+            altText = pass.barcodeAltText,
+            barcodeValue = pass.barcodeValue,
+            isSquare = isSquareBarcode,
+            onDismiss = { showFullscreenBarcode = false }
+        )
     }
 
     if (showDeleteConfirm) {
@@ -323,6 +252,7 @@ fun PassDetailsScreen(
             PassCardWidget(
                 pass = pass,
                 modifier = Modifier.sharedCardElement(pass.id?.let { "pass-$it" }),
+                crypto = crypto,
                 onClick = { copyToClipboard(pass.barcodeValue) }
             )
 
@@ -338,24 +268,24 @@ fun PassDetailsScreen(
             }
 
             val isRedeemed = pass.fields?.get("isRedeemed") == true
-            Row(
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 FilledTonalButton(
                     onClick = { copyToClipboard(pass.barcodeValue) },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp)
                 ) {
                     Icon(
                         imageVector = if (copied) Icons.Default.Check else Icons.Default.ContentCopy,
                         contentDescription = null,
-                        modifier = Modifier.size(16.dp)
+                        modifier = Modifier.size(18.dp)
                     )
                     Text(
                         text = if (copied) stringResource(R.string.action_copied) else stringResource(R.string.action_copy_code),
-                        modifier = Modifier.padding(start = 6.dp),
-                        fontSize = 12.sp
+                        modifier = Modifier.padding(start = 8.dp),
+                        fontSize = 13.sp
                     )
                 }
 
@@ -367,80 +297,55 @@ fun PassDetailsScreen(
                         }
                         onToggleRedeemed(pass.copy(fields = updatedFields))
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp)
                 ) {
                     Icon(
                         imageVector = if (isRedeemed) Icons.Default.Replay else Icons.Default.CheckCircleOutline,
                         contentDescription = null,
-                        modifier = Modifier.size(16.dp)
+                        modifier = Modifier.size(18.dp)
                     )
                     Text(
                         text = if (isRedeemed) stringResource(R.string.action_mark_active) else stringResource(R.string.action_mark_redeemed),
-                        modifier = Modifier.padding(start = 6.dp),
-                        fontSize = 12.sp
+                        modifier = Modifier.padding(start = 8.dp),
+                        fontSize = 13.sp
                     )
                 }
             }
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(if (isDark) DarkCardSurface else LightSurface)
-                    .border(0.5.dp, if (isDark) DarkBorder else LightBorder, RoundedCornerShape(20.dp))
-                    .padding(16.dp)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(
-                        text = stringResource(R.string.section_pass_details),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.2.sp,
-                        color = if (isDark) Color.White.copy(alpha = 0.38f) else Color.Black.copy(alpha = 0.38f)
-                    )
-
-                    DetailRow(label = stringResource(R.string.detail_organization), value = pass.organizationName)
-                    HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                    DetailRow(label = stringResource(R.string.detail_barcode_value), value = pass.barcodeValue, isMonospace = true)
-
-                    pass.barcodeFormat?.let {
-                        HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                        DetailRow(label = stringResource(R.string.detail_format), value = it)
-                    }
-                    pass.barcodeAltText?.let {
-                        HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                        DetailRow(label = stringResource(R.string.detail_alt_text), value = it)
-                    }
-                    HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                    DetailRow(label = stringResource(R.string.detail_pass_type), value = pass.type)
-
-                    pass.description?.let {
-                        HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                        DetailRow(label = stringResource(R.string.detail_description), value = it)
-                    }
-                    pass.relevantDate?.let {
-                        HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                        DetailRow(label = stringResource(R.string.detail_relevant_date), value = it)
-                    }
-
-                    if (pass.fields != null) {
-                        for ((k, v) in pass.fields) {
-                            if (v != null && k != "pdfPath" && k != "isRedeemed") {
-                                val label = k.replace(Regex("([a-z])([A-Z])"), "$1 $2")
-                                    .replaceFirstChar { it.uppercase() }
-                                HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                                DetailRow(label = label, value = v.toString())
-                            }
-                        }
-                    }
-
-                    pass.note?.takeIf { it.isNotBlank() }?.let {
-                        HorizontalDivider(thickness = 0.5.dp, color = if (isDark) DarkBorder else LightBorder)
-                        DetailRow(label = stringResource(R.string.detail_note), value = it)
+            val passFields = buildList {
+                add(DetailField(stringResource(R.string.detail_organization), pass.organizationName))
+                add(DetailField(stringResource(R.string.detail_barcode_value), pass.barcodeValue, isMonospace = true))
+                pass.barcodeFormat?.let {
+                    add(DetailField(stringResource(R.string.detail_format), it))
+                }
+                pass.barcodeAltText?.let {
+                    add(DetailField(stringResource(R.string.detail_alt_text), it))
+                }
+                add(DetailField(stringResource(R.string.detail_pass_type), pass.type))
+                pass.description?.let {
+                    add(DetailField(stringResource(R.string.detail_description), it))
+                }
+                pass.relevantDate?.let {
+                    add(DetailField(stringResource(R.string.detail_relevant_date), it))
+                }
+                pass.fields?.forEach { (k, v) ->
+                    if (v != null && k !in setOf("pdfPath", "isRedeemed", "logoImagePath")) {
+                        val label = k.replace(Regex("([a-z])([A-Z])"), "$1 $2")
+                            .replaceFirstChar { it.uppercase() }
+                        add(DetailField(label, v.toString()))
                     }
                 }
+                pass.note?.takeIf { it.isNotBlank() }?.let {
+                    add(DetailField(stringResource(R.string.detail_note), it))
+                }
             }
+
+            DetailSectionCard(
+                title = stringResource(R.string.section_pass_details),
+                fields = passFields,
+                isDark = isDark
+            )
 
             AttachmentSection(
                 frontImagePath = pass.frontImagePath,

@@ -91,6 +91,8 @@
     <string name="option_light">Chiaro</string>
     <string name="setting_language">Lingua</string>
     <string name="dialog_choose_language">Scegli lingua</string>
+    <string name="setting_system_font">Carattere di sistema</string>
+    <string name="setting_system_font_subtitle">Usa il carattere del dispositivo anziché quello personalizzato</string>
     <string name="section_data_management">Gestione dati</string>
     <string name="setting_create_backup">Crea backup</string>
     <string name="setting_create_backup_subtitle">Salva una copia crittografata dei tuoi dati</string>
@@ -103,6 +105,11 @@
     <string name="section_about">Informazioni</string>
     <string name="setting_report_error">Segnala errore</string>
     <string name="setting_report_error_subtitle">Trovato un bug? Segnalalo su GitHub.</string>
+    <string name="setting_retry_migration">Riprova migrazione</string>
+    <string name="setting_retry_migration_subtitle">Esegui nuovamente la migrazione da Flutter a Kotlin</string>
+    <string name="toast_migration_success">%1$d elemento/i migrato/i da Flutter</string>
+    <string name="toast_migration_up_to_date">Tutti i dati Flutter sono già stati migrati</string>
+    <string name="toast_migration_no_data">Nessun dato Flutter trovato da migrare</string>
 
     <string name="dialog_export_title">Esporta backup crittografato</string>
     <string name="dialog_export_message">Inserisci una password per crittografare questo backup:</string>

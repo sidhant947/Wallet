@@ -91,6 +91,8 @@
     <string name="option_light">प्रकाश</string>
     <string name="setting_language">भाषा</string>
     <string name="dialog_choose_language">भाषा निवडा</string>
+    <string name="setting_system_font">सिस्टम डीफॉल्ट फॉन्ट</string>
+    <string name="setting_system_font_subtitle">कस्टम फॉन्टऐवजी डिव्हाइसचा फॉन्ट वापरा</string>
     <string name="section_data_management">डेटा व्यवस्थापन</string>
     <string name="setting_create_backup">बॅकअप तयार करा</string>
     <string name="setting_create_backup_subtitle">तुमच्या डेटाची एनक्रिप्टेड प्रत जतन करा</string>
@@ -103,6 +105,11 @@
     <string name="section_about">माहिती</string>
     <string name="setting_report_error">त्रुटी नोंदवा</string>
     <string name="setting_report_error_subtitle">बग सापडला? GitHub वर आम्हाला कळवा.</string>
+    <string name="setting_retry_migration">मायग्रेशन पुन्हा प्रयत्न करा</string>
+    <string name="setting_retry_migration_subtitle">Flutter मधून Kotlin डेटा मायग्रेशन पुन्हा चालवा</string>
+    <string name="toast_migration_success">Flutter मधून %1$d आयटम मायग्रेट केले</string>
+    <string name="toast_migration_up_to_date">सर्व Flutter डेटा आधीच मायग्रेट झाला आहे</string>
+    <string name="toast_migration_no_data">मायग्रेट करण्यासाठी Flutter डेटा सापडला नाही</string>
 
     <string name="dialog_export_title">एनक्रिप्टेड बॅकअप निर्यात करा</string>
     <string name="dialog_export_message">ही बॅकअप फाइल एनक्रिप्ट करण्यासाठी पासवर्ड टाका:</string>

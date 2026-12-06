@@ -91,6 +91,8 @@
     <string name="option_light">Hell</string>
     <string name="setting_language">Sprache</string>
     <string name="dialog_choose_language">Sprache wählen</string>
+    <string name="setting_system_font">Systemschriftart</string>
+    <string name="setting_system_font_subtitle">Geräteschriftart statt benutzerdefinierter Schriftart verwenden</string>
     <string name="section_data_management">Datenverwaltung</string>
     <string name="setting_create_backup">Backup erstellen</string>
     <string name="setting_create_backup_subtitle">Verschlüsselte Kopie deiner Daten speichern</string>
@@ -103,6 +105,11 @@
     <string name="section_about">Über</string>
     <string name="setting_report_error">Fehler melden</string>
     <string name="setting_report_error_subtitle">Einen Fehler gefunden? Melde ihn auf GitHub.</string>
+    <string name="setting_retry_migration">Migration wiederholen</string>
+    <string name="setting_retry_migration_subtitle">Datenmigration von Flutter zu Kotlin erneut ausführen</string>
+    <string name="toast_migration_success">%1$d Element(e) aus Flutter migriert</string>
+    <string name="toast_migration_up_to_date">Alle Flutter-Daten sind bereits migriert</string>
+    <string name="toast_migration_no_data">Keine Flutter-Daten zur Migration gefunden</string>
 
     <string name="dialog_export_title">Verschlüsseltes Backup exportieren</string>
     <string name="dialog_export_message">Passwort zum Verschlüsseln des Backups eingeben:</string>

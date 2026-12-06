@@ -91,6 +91,8 @@
     <string name="option_light">浅色</string>
     <string name="setting_language">语言</string>
     <string name="dialog_choose_language">选择语言</string>
+    <string name="setting_system_font">系统默认字体</string>
+    <string name="setting_system_font_subtitle">使用设备默认字体替代自定义字体</string>
     <string name="section_data_management">数据管理</string>
     <string name="setting_create_backup">创建备份</string>
     <string name="setting_create_backup_subtitle">保存数据的加密副本</string>
@@ -103,6 +105,11 @@
     <string name="section_about">关于</string>
     <string name="setting_report_error">报告错误</string>
     <string name="setting_report_error_subtitle">发现问题？请在 GitHub 上告诉我们。</string>
+    <string name="setting_retry_migration">重试迁移</string>
+    <string name="setting_retry_migration_subtitle">重新运行从 Flutter 到 Kotlin 的数据迁移</string>
+    <string name="toast_migration_success">已从 Flutter 迁移 %1$d 项</string>
+    <string name="toast_migration_up_to_date">所有 Flutter 数据均已迁移</string>
+    <string name="toast_migration_no_data">未找到可迁移的 Flutter 数据</string>
 
     <string name="dialog_export_title">导出加密备份</string>
     <string name="dialog_export_message">输入用于加密此备份文件的密码：</string>

@@ -17,9 +17,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,6 +42,8 @@ import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Storage
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -90,15 +95,18 @@ import kotlinx.coroutines.withContext
 fun SettingsScreen(
     requireBiometric: Boolean,
     themeMode: String,
+    useSystemFont: Boolean,
     languageCode: String,
     defaultHomeTab: Int,
     backupManager: BackupManager,
     onBack: () -> Unit,
     onBiometricToggle: (Boolean) -> Unit,
     onThemeChange: (String) -> Unit,
+    onSystemFontToggle: (Boolean) -> Unit,
     onLanguageChange: (String) -> Unit,
     onDefaultTabChange: (Int) -> Unit,
-    onDataRestored: () -> Unit
+    onDataRestored: () -> Unit,
+    onRetryMigration: () -> Int
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -384,8 +392,12 @@ fun SettingsScreen(
             containerColor = if (isDark) DarkCardSurface else LightSurface,
             title = { Text(stringResource(R.string.dialog_choose_language), fontWeight = FontWeight.Bold) },
             text = {
-                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    languageOptions.forEach { (code, label) ->
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 360.dp)
+                ) {
+                    items(languageOptions) { (code, label) ->
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -396,17 +408,14 @@ fun SettingsScreen(
                                         onLanguageChange(code)
                                     }
                                 )
-                                .padding(vertical = 8.dp),
+                                .padding(vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             RadioButton(
                                 selected = languageCode == code,
-                                onClick = {
-                                    showLanguageDialog = false
-                                    onLanguageChange(code)
-                                }
+                                onClick = null
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(12.dp))
                             Text(text = label, fontSize = 15.sp)
                         }
                     }
@@ -584,6 +593,22 @@ fun SettingsScreen(
                     onTap = { showLanguageDialog = true },
                     isDark = isDark
                 )
+                HorizontalDivider(
+                    thickness = 0.5.dp,
+                    color = if (isDark) DarkBorder else LightBorder
+                )
+                LiquidGlassTile(
+                    icon = Icons.Default.TextFields,
+                    title = stringResource(R.string.setting_system_font),
+                    subtitle = stringResource(R.string.setting_system_font_subtitle),
+                    trailing = {
+                        Switch(
+                            checked = useSystemFont,
+                            onCheckedChange = onSystemFontToggle
+                        )
+                    },
+                    isDark = isDark
+                )
             }
 
             LiquidGlassSection(
@@ -640,6 +665,32 @@ fun SettingsScreen(
                     onTap = {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/sidhant947/Wallet/issues"))
                         context.startActivity(intent)
+                    },
+                    isDark = isDark
+                )
+                HorizontalDivider(
+                    thickness = 0.5.dp,
+                    color = if (isDark) DarkBorder else LightBorder
+                )
+                LiquidGlassTile(
+                    icon = Icons.Default.Sync,
+                    title = stringResource(R.string.setting_retry_migration),
+                    subtitle = stringResource(R.string.setting_retry_migration_subtitle),
+                    onTap = {
+                        coroutineScope.launch(Dispatchers.IO) {
+                            val migratedCount = onRetryMigration()
+                            withContext(Dispatchers.Main) {
+                                if (migratedCount > 0) {
+                                    onDataRestored()
+                                }
+                                val message = when {
+                                    migratedCount > 0 -> context.getString(R.string.toast_migration_success, migratedCount)
+                                    migratedCount == 0 -> context.getString(R.string.toast_migration_up_to_date)
+                                    else -> context.getString(R.string.toast_migration_no_data)
+                                }
+                                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                            }
+                        }
                     },
                     isDark = isDark
                 )

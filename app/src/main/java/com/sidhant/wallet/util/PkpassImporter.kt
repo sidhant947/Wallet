@@ -24,6 +24,8 @@ object PkpassImporter {
             var passJsonBytes: ByteArray? = null
             var stripBytes: ByteArray? = null
             var thumbnailBytes: ByteArray? = null
+            var logoBytes: ByteArray? = null
+            var iconBytes: ByteArray? = null
 
             context.contentResolver.openInputStream(uri)?.use { inputStream ->
                 ZipInputStream(inputStream).use { zip ->
@@ -42,6 +44,15 @@ object PkpassImporter {
                                 name.equals("thumbnail@2x.png", ignoreCase = true) ||
                                     (thumbnailBytes == null && name.equals("thumbnail.png", ignoreCase = true)) -> {
                                     thumbnailBytes = readEntryBytes(zip)
+                                }
+                                name.equals("logo@3x.png", ignoreCase = true) ||
+                                    name.equals("logo@2x.png", ignoreCase = true) ||
+                                    (logoBytes == null && name.equals("logo.png", ignoreCase = true)) -> {
+                                    logoBytes = readEntryBytes(zip)
+                                }
+                                name.equals("icon@2x.png", ignoreCase = true) ||
+                                    (iconBytes == null && name.equals("icon.png", ignoreCase = true)) -> {
+                                    iconBytes = readEntryBytes(zip)
                                 }
                             }
                         }
@@ -99,6 +110,10 @@ object PkpassImporter {
 
             val stripPath = stripBytes?.let { AttachmentUtils.saveBytes(context, it, crypto) }
             val thumbnailPath = thumbnailBytes?.let { AttachmentUtils.saveBytes(context, it, crypto) }
+            val logoPath = (logoBytes ?: iconBytes)?.let { AttachmentUtils.saveBytes(context, it, crypto) }
+            if (logoPath != null) {
+                fields["logoImagePath"] = logoPath
+            }
 
             PassCard(
                 type = detectedType,

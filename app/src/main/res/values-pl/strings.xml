@@ -91,6 +91,8 @@
     <string name="option_light">Jasny</string>
     <string name="setting_language">Język</string>
     <string name="dialog_choose_language">Wybierz język</string>
+    <string name="setting_system_font">Domyślna czcionka systemu</string>
+    <string name="setting_system_font_subtitle">Użyj czcionki urządzenia zamiast niestandardowej</string>
     <string name="section_data_management">Zarządzanie danymi</string>
     <string name="setting_create_backup">Utwórz kopię zapasową</string>
     <string name="setting_create_backup_subtitle">Zapisz zaszyfrowaną kopię swoich danych</string>
@@ -103,6 +105,11 @@
     <string name="section_about">O aplikacji</string>
     <string name="setting_report_error">Zgłoś błąd</string>
     <string name="setting_report_error_subtitle">Znalazłeś błąd? Daj nam znać na GitHubie.</string>
+    <string name="setting_retry_migration">Ponów migrację</string>
+    <string name="setting_retry_migration_subtitle">Uruchom ponownie migrację danych z Fluttera do Kotlina</string>
+    <string name="toast_migration_success">Zmigrowano %1$d element(ów) z Fluttera</string>
+    <string name="toast_migration_up_to_date">Wszystkie dane z Fluttera są już zmigrowane</string>
+    <string name="toast_migration_no_data">Nie znaleziono danych Fluttera do migracji</string>
 
     <string name="dialog_export_title">Eksportuj zaszyfrowaną kopię</string>
     <string name="dialog_export_message">Wprowadź hasło do zaszyfrowania tej kopii:</string>

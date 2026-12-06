@@ -91,6 +91,8 @@
     <string name="option_light">فاتح</string>
     <string name="setting_language">اللغة</string>
     <string name="dialog_choose_language">اختر اللغة</string>
+    <string name="setting_system_font">خط النظام الافتراضي</string>
+    <string name="setting_system_font_subtitle">استخدام خط الجهاز بدلاً من الخط المخصص</string>
     <string name="section_data_management">إدارة البيانات</string>
     <string name="setting_create_backup">إنشاء نسخة احتياطية</string>
     <string name="setting_create_backup_subtitle">حفظ نسخة مشفرة من بياناتك</string>
@@ -103,6 +105,11 @@
     <string name="section_about">حول</string>
     <string name="setting_report_error">الإبلاغ عن خطأ</string>
     <string name="setting_report_error_subtitle">هل وجدت خطأ؟ أخبرنا على GitHub.</string>
+    <string name="setting_retry_migration">إعادة محاولة الترحيل</string>
+    <string name="setting_retry_migration_subtitle">إعادة تشغيل ترحيل البيانات من Flutter إلى Kotlin</string>
+    <string name="toast_migration_success">تم ترحيل %1$d عنصر(عناصر) من Flutter</string>
+    <string name="toast_migration_up_to_date">تم ترحيل جميع بيانات Flutter بالفعل</string>
+    <string name="toast_migration_no_data">لم يتم العثور على بيانات Flutter للترحيل</string>
 
     <string name="dialog_export_title">تصدير نسخة احتياطية مشفرة</string>
     <string name="dialog_export_message">أدخل كلمة مرور لتشفير ملف النسخة الاحتياطية:</string>

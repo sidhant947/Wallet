@@ -91,6 +91,8 @@
     <string name="option_light">Светлая</string>
     <string name="setting_language">Язык</string>
     <string name="dialog_choose_language">Выберите язык</string>
+    <string name="setting_system_font">Системный шрифт</string>
+    <string name="setting_system_font_subtitle">Использовать шрифт устройства вместо пользовательского</string>
     <string name="section_data_management">Управление данными</string>
     <string name="setting_create_backup">Создать резервную копию</string>
     <string name="setting_create_backup_subtitle">Сохранить зашифрованную копию данных</string>
@@ -103,6 +105,11 @@
     <string name="section_about">О приложении</string>
     <string name="setting_report_error">Сообщить об ошибке</string>
     <string name="setting_report_error_subtitle">Нашли ошибку? Сообщите нам на GitHub.</string>
+    <string name="setting_retry_migration">Повторить миграцию</string>
+    <string name="setting_retry_migration_subtitle">Повторно запустить перенос данных из Flutter в Kotlin</string>
+    <string name="toast_migration_success">Перенесено элементов из Flutter: %1$d</string>
+    <string name="toast_migration_up_to_date">Все данные Flutter уже перенесены</string>
+    <string name="toast_migration_no_data">Данные Flutter для переноса не найдены</string>
 
     <string name="dialog_export_title">Экспорт зашифрованной копии</string>
     <string name="dialog_export_message">Введите пароль для шифрования резервной копии:</string>

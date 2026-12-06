@@ -91,6 +91,8 @@
     <string name="option_light">라이트</string>
     <string name="setting_language">언어</string>
     <string name="dialog_choose_language">언어 선택</string>
+    <string name="setting_system_font">시스템 기본 글꼴</string>
+    <string name="setting_system_font_subtitle">사용자 지정 글꼴 대신 기기 글꼴 사용</string>
     <string name="section_data_management">데이터 관리</string>
     <string name="setting_create_backup">백업 만들기</string>
     <string name="setting_create_backup_subtitle">데이터의 암호화된 사본 저장</string>
@@ -103,6 +105,11 @@
     <string name="section_about">정보</string>
     <string name="setting_report_error">오류 신고</string>
     <string name="setting_report_error_subtitle">버그를 찾으셨나요? GitHub에서 알려주세요.</string>
+    <string name="setting_retry_migration">마이그레이션 재시도</string>
+    <string name="setting_retry_migration_subtitle">Flutter에서 Kotlin으로 데이터 마이그레이션 다시 실행</string>
+    <string name="toast_migration_success">Flutter에서 %1$d개 항목을 마이그레이션했습니다</string>
+    <string name="toast_migration_up_to_date">모든 Flutter 데이터가 이미 마이그레이션되었습니다</string>
+    <string name="toast_migration_no_data">마이그레이션할 Flutter 데이터를 찾을 수 없습니다</string>
 
     <string name="dialog_export_title">암호화된 백업 내보내기</string>
     <string name="dialog_export_message">이 백업 파일을 암호화할 비밀번호를 입력하세요:</string>
