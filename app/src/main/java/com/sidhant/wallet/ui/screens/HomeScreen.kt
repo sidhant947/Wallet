@@ -319,7 +319,7 @@ fun HomeScreen(
                 Column(modifier = Modifier.fillMaxSize()) {
                     when (tab) {
                 0 -> {
-                    val networks = listOf("all", "visa", "mastercard", "rupay", "amex", "discover")
+                    val networks = listOf("all", "visa", "mastercard", "rupay", "amex", "discover", "unionpay")
                     val filteredWallets = remember(wallets, searchQuery, selectedNetworkFilter) {
                         wallets.filter { w ->
                             val matchesQuery = searchQuery.isEmpty() ||

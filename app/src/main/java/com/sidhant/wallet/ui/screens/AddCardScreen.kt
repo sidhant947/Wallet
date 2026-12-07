@@ -95,6 +95,24 @@ val PaletteColors = listOf(
     "#DB2777", "#DC2626", "#D97706", "#059669"
 )
 
+/** Detects the card network from the leading digits (BIN prefix) of a card number. */
+internal fun detectCardNetwork(num: String): String? {
+    val clean = num.replace(" ", "")
+    return when {
+        clean.startsWith("4") -> "visa"
+        clean.length >= 2 && clean.substring(0, 2) in setOf("51", "52", "53", "54", "55") -> "mastercard"
+        clean.startsWith("2") -> "mastercard"
+        clean.startsWith("34") || clean.startsWith("37") -> "amex"
+        clean.startsWith("62") -> "unionpay"
+        clean.startsWith("6011") || clean.startsWith("644") || clean.startsWith("645") ||
+            clean.startsWith("646") || clean.startsWith("647") || clean.startsWith("648") ||
+            clean.startsWith("649") -> "discover"
+        clean.startsWith("60") || clean.startsWith("65") || clean.startsWith("81") ||
+            clean.startsWith("82") || clean.startsWith("508") -> "rupay"
+        else -> null
+    }
+}
+
 class CardNumberVisualTransformation : VisualTransformation {
     override fun filter(text: AnnotatedString): TransformedText {
         val trimmed = if (text.text.length >= 19) text.text.substring(0, 19) else text.text
@@ -524,21 +542,7 @@ private fun AddWalletForm(
         pdfName = name ?: "Card Document.pdf"
     }
 
-    val networks = listOf("visa", "mastercard", "rupay", "amex", "discover")
-
-    fun detectNetwork(num: String): String? {
-        val clean = num.replace(" ", "")
-        return when {
-            clean.startsWith("4") -> "visa"
-            clean.startsWith("51") || clean.startsWith("52") || clean.startsWith("53") ||
-            clean.startsWith("54") || clean.startsWith("55") || clean.startsWith("2") -> "mastercard"
-            clean.startsWith("34") || clean.startsWith("37") -> "amex"
-            clean.startsWith("60") || clean.startsWith("65") || clean.startsWith("81") ||
-            clean.startsWith("82") || clean.startsWith("508") -> "rupay"
-            clean.startsWith("6011") || clean.startsWith("644") -> "discover"
-            else -> null
-        }
-    }
+    val networks = listOf("visa", "mastercard", "rupay", "amex", "discover", "unionpay")
 
     val previewCard = WalletCard(
         id = editWallet?.id,
@@ -577,7 +581,7 @@ private fun AddWalletForm(
             onValueChange = { input ->
                 val digits = input.filter { it.isDigit() }.take(maxCardDigits)
                 number = digits
-                val detected = detectNetwork(digits)
+                val detected = detectCardNetwork(digits)
                 if (detected != null) network = detected
             },
             label = { Text(stringResource(R.string.field_card_number)) },

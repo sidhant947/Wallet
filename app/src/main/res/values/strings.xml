@@ -107,7 +107,7 @@
     <string name="setting_trademark_notice">Trademark Notice</string>
     <string name="setting_trademark_subtitle">Card network logos are trademarks of their owners</string>
     <string name="dialog_trademark_title">Trademark Fair Use Notice</string>
-    <string name="dialog_trademark_body">The Visa, Mastercard, RuPay, American Express, and Discover logos displayed in this application are registered trademarks of their respective owners.\n\nThese logos are used solely for identifying the card network. This usage constitutes nominative fair use.\n\nThis application is not affiliated with, endorsed by, or sponsored by any of these companies.</string>
+    <string name="dialog_trademark_body">The Visa, Mastercard, RuPay, American Express, Discover, and UnionPay logos displayed in this application are registered trademarks of their respective owners.\n\nThese logos are used solely for identifying the card network. This usage constitutes nominative fair use.\n\nThis application is not affiliated with, endorsed by, or sponsored by any of these companies.</string>
     <string name="section_about">About</string>
     <string name="setting_report_error">Report Error</string>
     <string name="setting_report_error_subtitle">Found a bug? Let us know on GitHub.</string>

@@ -254,6 +254,7 @@ fun NetworkLogo(network: String?, size: Int = 28, tint: Color = Color.White.copy
         "rupay" -> R.drawable.rupay
         "amex", "american express" -> R.drawable.amex
         "discover" -> R.drawable.discover
+        "unionpay", "china unionpay" -> R.drawable.unionpay
         else -> null
     }
 

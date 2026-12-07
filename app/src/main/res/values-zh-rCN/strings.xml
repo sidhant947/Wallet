@@ -101,7 +101,7 @@
     <string name="setting_trademark_notice">商标声明</string>
     <string name="setting_trademark_subtitle">卡组织徽标为其各自所有者的商标</string>
     <string name="dialog_trademark_title">商标合理使用声明</string>
-    <string name="dialog_trademark_body">本应用中显示的 Visa、Mastercard、RuPay、American Express 和 Discover 徽标均是其各自所有者的注册商标。\n\n这些徽标仅用于识别银行卡网络，属于指示性合理使用。\n\n本应用与上述任何公司均无关联，亦未获得其认可或赞助。</string>
+    <string name="dialog_trademark_body">本应用中显示的 Visa、Mastercard、RuPay、American Express、Discover 和银联（UnionPay）徽标均是其各自所有者的注册商标。\n\n这些徽标仅用于识别银行卡网络，属于指示性合理使用。\n\n本应用与上述任何公司均无关联，亦未获得其认可或赞助。</string>
     <string name="section_about">关于</string>
     <string name="setting_report_error">报告错误</string>
     <string name="setting_report_error_subtitle">发现问题？请在 GitHub 上告诉我们。</string>
