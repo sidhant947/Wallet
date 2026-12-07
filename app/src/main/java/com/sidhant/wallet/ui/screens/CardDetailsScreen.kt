@@ -1,9 +1,7 @@
 package com.sidhant.wallet.ui.screens
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.widget.Toast
+import com.sidhant.wallet.util.SecureClipboard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -102,18 +100,9 @@ fun CardDetailsScreen(
         }
     }
 
-    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-
     fun copyToClipboard(label: String, text: String) {
         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-        val clip = ClipData.newPlainText(label, text).apply {
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-                description.extras = android.os.PersistableBundle().apply {
-                    putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true)
-                }
-            }
-        }
-        clipboard.setPrimaryClip(clip)
+        SecureClipboard.copySensitive(context, label, text)
         copied = true
         Toast.makeText(context, context.getString(R.string.toast_copied, label), Toast.LENGTH_SHORT).show()
     }
@@ -260,8 +249,23 @@ fun CardDetailsScreen(
             }
 
             val financialFields = buildList {
+                val cleanDigits = card.number.filter { it.isDigit() }
+                val displayNumber = if (unmaskNumber) {
+                    card.number
+                } else if (cleanDigits.length >= 4) {
+                    "•••• •••• •••• ${cleanDigits.takeLast(4)}"
+                } else {
+                    "••••"
+                }
                 add(DetailField(stringResource(R.string.field_cardholder_name), card.name))
-                add(DetailField(stringResource(R.string.field_card_number), card.number, isMonospace = true))
+                add(
+                    DetailField(
+                        label = stringResource(R.string.field_card_number),
+                        value = displayNumber,
+                        isMonospace = true,
+                        copyValue = card.number.replace(" ", "")
+                    )
+                )
                 add(DetailField(stringResource(R.string.detail_expires), formatExpiryDate(card.expiry), isMonospace = true))
                 card.network?.let {
                     add(DetailField(stringResource(R.string.detail_network), it.uppercase()))

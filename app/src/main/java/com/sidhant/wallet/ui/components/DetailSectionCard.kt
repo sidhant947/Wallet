@@ -1,8 +1,5 @@
 package com.sidhant.wallet.ui.components
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sidhant.wallet.R
+import com.sidhant.wallet.util.SecureClipboard
 import com.sidhant.wallet.ui.theme.DarkBorder
 import com.sidhant.wallet.ui.theme.DarkCardSurface
 import com.sidhant.wallet.ui.theme.LightBorder
@@ -42,7 +40,8 @@ import com.sidhant.wallet.ui.theme.LightSurface
 data class DetailField(
     val label: String,
     val value: String,
-    val isMonospace: Boolean = false
+    val isMonospace: Boolean = false,
+    val copyValue: String = value
 )
 
 @Composable
@@ -81,8 +80,7 @@ fun DetailSectionCard(
                         .fillMaxWidth()
                         .clickable {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            clipboard.setPrimaryClip(ClipData.newPlainText(field.label, field.value))
+                            SecureClipboard.copySensitive(context, field.label, field.copyValue)
                             Toast.makeText(
                                 context,
                                 context.getString(R.string.action_copied),

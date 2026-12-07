@@ -315,4 +315,18 @@
     <string name="pass_val_special_offer" translatable="false">Special Offer</string>
     <string name="pass_val_limited_time" translatable="false">Limited time</string>
     <string name="pass_val_wallet_pass" translatable="false">Wallet Pass</string>
+
+    <string name="pdf_page_indicator">Page %1$d of %2$d</string>
+    <string name="biometric_unavailable">Set up a device screen lock or biometric credential in system settings first.</string>
+    <string name="dialog_import_pass_title">Import Pass?</string>
+    <string name="dialog_import_pass_message">Organization: %1$s\nType: %2$s\nCode: %3$s</string>
+    <string name="dialog_import_pass_warning">This pass comes from an external source and its cryptographic issuer signature is not verified. Only import passes you trust.</string>
+    <string name="action_import">Import</string>
+    <string name="field_confirm_password">Confirm Password</string>
+    <string name="error_password_min_length">Password must be at least 8 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="dialog_restore_overwrite_warning">Warning: Restoring will permanently replace all existing cards, passes, and identities in this app.</string>
+    <string name="dialog_legacy_backup_title">Legacy Unauthenticated Backup</string>
+    <string name="dialog_legacy_backup_message">This backup uses a legacy encryption format without tamper authentication. Continue restoring anyway?</string>
+    <string name="toast_backup_too_large">Backup file is corrupted or exceeds size limits</string>
 </resources>

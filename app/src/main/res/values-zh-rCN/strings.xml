@@ -256,4 +256,17 @@
 
     <string name="badge_redeemed">已使用</string>
 
+    <string name="pdf_page_indicator">第 %1$d / %2$d 页</string>
+    <string name="biometric_unavailable">请先在系统设置中设置锁屏密码或生物识别凭据。</string>
+    <string name="dialog_import_pass_title">确认导入票券？</string>
+    <string name="dialog_import_pass_message">机构：%1$s\n类型：%2$s\n条码：%3$s</string>
+    <string name="dialog_import_pass_warning">该票券来自外部来源，其发行方加密签名未经验证。请仅导入您信任的票券。</string>
+    <string name="action_import">导入</string>
+    <string name="field_confirm_password">确认密码</string>
+    <string name="error_password_min_length">密码长度至少为 8 个字符</string>
+    <string name="error_password_mismatch">两次输入的密码不一致</string>
+    <string name="dialog_restore_overwrite_warning">警告：恢复备份将永久替换应用中现有的所有银行卡、票券和证件。</string>
+    <string name="dialog_legacy_backup_title">旧版未认证备份</string>
+    <string name="dialog_legacy_backup_message">此备份使用不含篡改认证的旧版加密格式。是否仍继续恢复？</string>
+    <string name="toast_backup_too_large">备份文件已损坏或超出大小限制</string>
 </resources>

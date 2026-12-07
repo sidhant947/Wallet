@@ -49,6 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -87,6 +88,7 @@ import com.sidhant.wallet.util.PkpassImporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 val PaletteColors = listOf(
     "#0F0F0F", "#0F172A", "#1E293B", "#1E1B4B",
@@ -284,13 +286,19 @@ fun AddPaymentScreen(
     editWallet: WalletCard? = null,
     crypto: CryptoManager,
     onBack: () -> Unit,
-    onSave: (WalletCard) -> Unit
+    onSave: (WalletCard) -> Unit,
+    onBeforeExternalPicker: () -> Unit = {}
 ) {
     IndividualAddScaffold(
         title = stringResource(if (editWallet != null) R.string.title_edit_card else R.string.title_add_payment),
         onBack = onBack
     ) {
-        AddWalletForm(editWallet = editWallet, crypto = crypto, onSave = onSave)
+        AddWalletForm(
+            editWallet = editWallet,
+            crypto = crypto,
+            onSave = onSave,
+            onBeforeExternalPicker = onBeforeExternalPicker
+        )
     }
 }
 
@@ -299,7 +307,8 @@ fun AddPassScreen(
     editPass: PassCard? = null,
     crypto: CryptoManager,
     onBack: () -> Unit,
-    onSave: (PassCard) -> Unit
+    onSave: (PassCard) -> Unit,
+    onBeforeExternalPicker: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -334,7 +343,10 @@ fun AddPassScreen(
                         .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
                     contentAlignment = Alignment.Center
                 ) {
-                    IconButton(onClick = { pkpassLauncher.launch(arrayOf("*/*")) }) {
+                    IconButton(onClick = {
+                        onBeforeExternalPicker()
+                        pkpassLauncher.launch(arrayOf("*/*"))
+                    }) {
                         Icon(
                             imageVector = Icons.Default.FileOpen,
                             contentDescription = stringResource(R.string.cd_import_pkpass),
@@ -346,7 +358,12 @@ fun AddPassScreen(
             }
         }
     ) {
-        AddPassForm(editPass = editPass, crypto = crypto, onSave = onSave)
+        AddPassForm(
+            editPass = editPass,
+            crypto = crypto,
+            onSave = onSave,
+            onBeforeExternalPicker = onBeforeExternalPicker
+        )
     }
 }
 
@@ -355,13 +372,19 @@ fun AddIdentityScreen(
     editIdentity: IdentityCard? = null,
     crypto: CryptoManager,
     onBack: () -> Unit,
-    onSave: (IdentityCard) -> Unit
+    onSave: (IdentityCard) -> Unit,
+    onBeforeExternalPicker: () -> Unit = {}
 ) {
     IndividualAddScaffold(
         title = stringResource(if (editIdentity != null) R.string.title_edit_identity else R.string.title_add_identity),
         onBack = onBack
     ) {
-        AddIdentityForm(editIdentity = editIdentity, crypto = crypto, onSave = onSave)
+        AddIdentityForm(
+            editIdentity = editIdentity,
+            crypto = crypto,
+            onSave = onSave,
+            onBeforeExternalPicker = onBeforeExternalPicker
+        )
     }
 }
 
@@ -511,8 +534,19 @@ private fun rememberAttachmentLauncher(
 private fun AddWalletForm(
     editWallet: WalletCard? = null,
     crypto: CryptoManager,
-    onSave: (WalletCard) -> Unit
+    onSave: (WalletCard) -> Unit,
+    onBeforeExternalPicker: () -> Unit = {}
 ) {
+    val sessionCreatedFiles = remember { mutableListOf<String>() }
+    var didSave by remember { mutableStateOf(false) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            if (!didSave) {
+                sessionCreatedFiles.forEach { path -> runCatching { File(path).delete() } }
+            }
+        }
+    }
     var name by remember { mutableStateOf(editWallet?.name ?: "") }
     var number by remember { mutableStateOf(editWallet?.number ?: "") }
     var allowLongNumber by remember {
@@ -530,14 +564,17 @@ private fun AddWalletForm(
     var pdfName by remember { mutableStateOf(editWallet?.pdfName) }
 
     val frontLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+        sessionCreatedFiles.add(path)
         frontImagePath = path
     }
 
     val backLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+        sessionCreatedFiles.add(path)
         backImagePath = path
     }
 
     val pdfLauncher = rememberAttachmentLauncher(crypto, resolveFileName = true) { path, name ->
+        sessionCreatedFiles.add(path)
         pdfPath = path
         pdfName = name ?: "Card Document.pdf"
     }
@@ -589,7 +626,7 @@ private fun AddWalletForm(
             shape = RoundedCornerShape(16.dp),
             singleLine = true,
             visualTransformation = CardNumberVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, autoCorrectEnabled = false)
         )
 
         Row(
@@ -628,7 +665,7 @@ private fun AddWalletForm(
                 shape = RoundedCornerShape(16.dp),
                 singleLine = true,
                 visualTransformation = ExpiryDateVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, autoCorrectEnabled = false)
             )
 
             OutlinedTextField(
@@ -707,9 +744,18 @@ private fun AddWalletForm(
             backImagePath = backImagePath,
             pdfPath = pdfPath,
             pdfName = pdfName,
-            onPickFront = { frontLauncher.launch("image/*") },
-            onPickBack = { backLauncher.launch("image/*") },
-            onPickPdf = { pdfLauncher.launch("application/pdf") },
+            onPickFront = {
+                onBeforeExternalPicker()
+                frontLauncher.launch("image/*")
+            },
+            onPickBack = {
+                onBeforeExternalPicker()
+                backLauncher.launch("image/*")
+            },
+            onPickPdf = {
+                onBeforeExternalPicker()
+                pdfLauncher.launch("application/pdf")
+            },
             onClearFront = { frontImagePath = null },
             onClearBack = { backImagePath = null },
             onClearPdf = {
@@ -723,6 +769,9 @@ private fun AddWalletForm(
         Button(
             onClick = {
                 if (name.isNotEmpty() && number.isNotEmpty() && expiry.isNotEmpty()) {
+                    didSave = true
+                    val kept = setOfNotNull(frontImagePath, backImagePath, pdfPath)
+                    sessionCreatedFiles.filter { it !in kept }.forEach { runCatching { File(it).delete() } }
                     onSave(
                         WalletCard(
                             id = editWallet?.id,
@@ -764,8 +813,19 @@ private fun AddWalletForm(
 private fun AddPassForm(
     editPass: PassCard? = null,
     crypto: CryptoManager,
-    onSave: (PassCard) -> Unit
+    onSave: (PassCard) -> Unit,
+    onBeforeExternalPicker: () -> Unit = {}
 ) {
+    val sessionCreatedFiles = remember { mutableListOf<String>() }
+    var didSave by remember { mutableStateOf(false) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            if (!didSave) {
+                sessionCreatedFiles.forEach { path -> runCatching { File(path).delete() } }
+            }
+        }
+    }
     val context = LocalContext.current
     var orgName by remember { mutableStateOf(editPass?.organizationName ?: "") }
     var logoText by remember { mutableStateOf(editPass?.logoText ?: "") }
@@ -843,7 +903,7 @@ private fun AddPassForm(
 
     var frontImagePath by remember { mutableStateOf(editPass?.frontImagePath) }
     var backImagePath by remember { mutableStateOf(editPass?.backImagePath) }
-    var pdfPath by remember { mutableStateOf(editPass?.fields?.get("pdfPath") as? String) }
+    var pdfPath by remember { mutableStateOf(editPass?.pdfPath) }
     var showScanner by remember { mutableStateOf(false) }
     var showAdditionalInfo by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf(editPass?.note ?: "") }
@@ -854,7 +914,6 @@ private fun AddPassForm(
 
     fun buildPassFields(): Map<String, Any?>? {
         val map = (editPass?.fields?.toMutableMap() ?: mutableMapOf()).apply {
-            if (pdfPath != null) put("pdfPath", pdfPath) else remove("pdfPath")
             when (passType) {
                 "boardingPass" -> {
                     putOrRemove("origin", origin)
@@ -935,14 +994,17 @@ private fun AddPassForm(
     }
 
     val frontLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+        sessionCreatedFiles.add(path)
         frontImagePath = path
     }
 
     val backLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+        sessionCreatedFiles.add(path)
         backImagePath = path
     }
 
     val pdfLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+        sessionCreatedFiles.add(path)
         pdfPath = path
     }
 
@@ -971,6 +1033,11 @@ private fun AddPassForm(
         barcodeFormat = barcodeFormat,
         frontImagePath = frontImagePath,
         backImagePath = backImagePath,
+        stripImagePath = editPass?.stripImagePath,
+        thumbnailImagePath = editPass?.thumbnailImagePath,
+        pdfPath = pdfPath,
+        logoImagePath = editPass?.logoImagePath,
+        isRedeemed = editPass?.isRedeemed ?: false,
         fields = buildPassFields()
     )
 
@@ -1033,7 +1100,8 @@ private fun AddPassForm(
                 label = { Text(stringResource(R.string.field_code_value)) },
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(16.dp),
-                singleLine = true
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
             )
 
             IconButton(onClick = { showScanner = true }) {
@@ -1132,7 +1200,18 @@ private fun AddPassForm(
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(value = cardNumber, onValueChange = { cardNumber = it }, label = { FieldLabel(stringResource(R.string.field_card_number)) }, modifier = Modifier.weight(1.2f), shape = RoundedCornerShape(16.dp), singleLine = true)
-                    OutlinedTextField(value = pin, onValueChange = { pin = it }, label = { FieldLabel(stringResource(R.string.field_pin)) }, modifier = Modifier.weight(0.8f), shape = RoundedCornerShape(16.dp), singleLine = true)
+                    OutlinedTextField(
+                        value = pin,
+                        onValueChange = { pin = it },
+                        label = { FieldLabel(stringResource(R.string.field_pin)) },
+                        modifier = Modifier.weight(0.8f),
+                        shape = RoundedCornerShape(16.dp),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.NumberPassword,
+                            autoCorrectEnabled = false
+                        )
+                    )
                 }
             }
             "storeCard", "loyaltyCard" -> {
@@ -1303,9 +1382,18 @@ private fun AddPassForm(
             backImagePath = backImagePath,
             pdfPath = pdfPath,
             pdfName = "Pass Document.pdf",
-            onPickFront = { frontLauncher.launch("image/*") },
-            onPickBack = { backLauncher.launch("image/*") },
-            onPickPdf = { pdfLauncher.launch("application/pdf") },
+            onPickFront = {
+                onBeforeExternalPicker()
+                frontLauncher.launch("image/*")
+            },
+            onPickBack = {
+                onBeforeExternalPicker()
+                backLauncher.launch("image/*")
+            },
+            onPickPdf = {
+                onBeforeExternalPicker()
+                pdfLauncher.launch("application/pdf")
+            },
             onClearFront = { frontImagePath = null },
             onClearBack = { backImagePath = null },
             onClearPdf = { pdfPath = null }
@@ -1316,6 +1404,9 @@ private fun AddPassForm(
         Button(
             onClick = {
                 if (orgName.isNotEmpty() && barcodeValue.isNotEmpty()) {
+                    didSave = true
+                    val kept = setOfNotNull(frontImagePath, backImagePath, pdfPath)
+                    sessionCreatedFiles.filter { it !in kept }.forEach { runCatching { File(it).delete() } }
                     onSave(
                         PassCard(
                             id = editPass?.id,
@@ -1331,6 +1422,11 @@ private fun AddPassForm(
                             barcodeFormat = barcodeFormat,
                             frontImagePath = frontImagePath,
                             backImagePath = backImagePath,
+                            stripImagePath = editPass?.stripImagePath,
+                            thumbnailImagePath = editPass?.thumbnailImagePath,
+                            pdfPath = pdfPath,
+                            logoImagePath = editPass?.logoImagePath,
+                            isRedeemed = editPass?.isRedeemed ?: false,
                             fields = buildPassFields(),
                             note = note.ifBlank { null },
                             orderIndex = editPass?.orderIndex ?: 0
@@ -1357,8 +1453,19 @@ private fun AddPassForm(
 private fun AddIdentityForm(
     editIdentity: IdentityCard? = null,
     crypto: CryptoManager,
-    onSave: (IdentityCard) -> Unit
+    onSave: (IdentityCard) -> Unit,
+    onBeforeExternalPicker: () -> Unit = {}
 ) {
+    val sessionCreatedFiles = remember { mutableListOf<String>() }
+    var didSave by remember { mutableStateOf(false) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            if (!didSave) {
+                sessionCreatedFiles.forEach { path -> runCatching { File(path).delete() } }
+            }
+        }
+    }
     val context = LocalContext.current
     var name by remember { mutableStateOf(editIdentity?.name ?: "") }
     var value by remember { mutableStateOf(editIdentity?.value ?: "") }
@@ -1371,14 +1478,17 @@ private fun AddIdentityForm(
     var pdfName by remember { mutableStateOf(editIdentity?.pdfName) }
 
     val frontLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+        sessionCreatedFiles.add(path)
         frontImagePath = path
     }
 
     val backLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+        sessionCreatedFiles.add(path)
         backImagePath = path
     }
 
     val pdfLauncher = rememberAttachmentLauncher(crypto, resolveFileName = true) { path, name ->
+        sessionCreatedFiles.add(path)
         pdfPath = path
         pdfName = name ?: "Identity Document.pdf"
     }
@@ -1420,7 +1530,8 @@ private fun AddIdentityForm(
             label = { Text(stringResource(R.string.field_id_number)) },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            singleLine = true
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
         )
 
         Text(stringResource(R.string.section_id_card_type), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1463,9 +1574,18 @@ private fun AddIdentityForm(
             backImagePath = backImagePath,
             pdfPath = pdfPath,
             pdfName = pdfName,
-            onPickFront = { frontLauncher.launch("image/*") },
-            onPickBack = { backLauncher.launch("image/*") },
-            onPickPdf = { pdfLauncher.launch("application/pdf") },
+            onPickFront = {
+                onBeforeExternalPicker()
+                frontLauncher.launch("image/*")
+            },
+            onPickBack = {
+                onBeforeExternalPicker()
+                backLauncher.launch("image/*")
+            },
+            onPickPdf = {
+                onBeforeExternalPicker()
+                pdfLauncher.launch("application/pdf")
+            },
             onClearFront = { frontImagePath = null },
             onClearBack = { backImagePath = null },
             onClearPdf = {
@@ -1479,6 +1599,9 @@ private fun AddIdentityForm(
         Button(
             onClick = {
                 if (name.isNotEmpty() && value.isNotEmpty()) {
+                    didSave = true
+                    val kept = setOfNotNull(frontImagePath, backImagePath, pdfPath)
+                    sessionCreatedFiles.filter { it !in kept }.forEach { runCatching { File(it).delete() } }
                     onSave(
                         IdentityCard(
                             id = editIdentity?.id,

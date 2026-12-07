@@ -1,8 +1,5 @@
 package com.sidhant.wallet.ui.screens
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -60,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sidhant.wallet.crypto.CryptoManager
 import com.sidhant.wallet.data.IdentityCard
+import com.sidhant.wallet.util.SecureClipboard
 import com.sidhant.wallet.ui.components.AttachmentSection
 import com.sidhant.wallet.ui.components.DetailField
 import com.sidhant.wallet.ui.components.DetailSectionCard
@@ -95,18 +93,9 @@ fun IdentityDetailsScreen(
         }
     }
 
-    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-
     fun copyToClipboard(text: String) {
         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-        val clip = ClipData.newPlainText("ID Number", text).apply {
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-                description.extras = android.os.PersistableBundle().apply {
-                    putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true)
-                }
-            }
-        }
-        clipboard.setPrimaryClip(clip)
+        SecureClipboard.copySensitive(context, "ID Number", text)
         copied = true
         Toast.makeText(context, context.getString(R.string.toast_id_copied), Toast.LENGTH_SHORT).show()
     }

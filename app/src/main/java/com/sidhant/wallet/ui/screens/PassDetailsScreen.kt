@@ -1,8 +1,5 @@
 package com.sidhant.wallet.ui.screens
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.graphics.Bitmap
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -81,6 +78,7 @@ import com.sidhant.wallet.ui.theme.LightBorder
 import com.sidhant.wallet.ui.theme.LightElevatedSurface
 import com.sidhant.wallet.ui.theme.LightSurface
 import com.sidhant.wallet.util.BarcodeUtils
+import com.sidhant.wallet.util.SecureClipboard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,18 +104,9 @@ fun PassDetailsScreen(
         }
     }
 
-    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-
     fun copyToClipboard(text: String) {
         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-        val clip = ClipData.newPlainText("Barcode", text).apply {
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-                description.extras = android.os.PersistableBundle().apply {
-                    putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true)
-                }
-            }
-        }
-        clipboard.setPrimaryClip(clip)
+        SecureClipboard.copySensitive(context, "Barcode", text)
         copied = true
         Toast.makeText(context, context.getString(R.string.toast_barcode_copied), Toast.LENGTH_SHORT).show()
     }
@@ -267,7 +256,7 @@ fun PassDetailsScreen(
                 }
             }
 
-            val isRedeemed = pass.fields?.get("isRedeemed") == true
+            val isRedeemed = pass.isRedeemed
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -292,10 +281,7 @@ fun PassDetailsScreen(
                 FilledTonalButton(
                     onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        val updatedFields = (pass.fields?.toMutableMap() ?: mutableMapOf()).apply {
-                            put("isRedeemed", !isRedeemed)
-                        }
-                        onToggleRedeemed(pass.copy(fields = updatedFields))
+                        onToggleRedeemed(pass.copy(isRedeemed = !isRedeemed))
                     },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp)
@@ -350,7 +336,7 @@ fun PassDetailsScreen(
             AttachmentSection(
                 frontImagePath = pass.frontImagePath,
                 backImagePath = pass.backImagePath,
-                pdfPath = pass.fields?.get("pdfPath") as? String,
+                pdfPath = pass.pdfPath,
                 pdfName = "Pass Document.pdf",
                 crypto = crypto
             )

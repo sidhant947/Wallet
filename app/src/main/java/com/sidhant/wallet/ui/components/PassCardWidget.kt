@@ -157,7 +157,7 @@ fun PassCardWidget(
         )
     }
 
-    val isRedeemed = pass.fields?.get("isRedeemed") == true
+    val isRedeemed = pass.isRedeemed
     val typeKey = pass.type.lowercase()
     val shape = RoundedCornerShape(22.dp)
     val isSquareBarcode = remember(pass.barcodeFormat) {
@@ -166,7 +166,7 @@ fun PassCardWidget(
     var barcodeBitmap by remember(pass.barcodeValue, pass.barcodeFormat) { mutableStateOf<Bitmap?>(null) }
     var showFullscreenBarcode by remember { mutableStateOf(false) }
 
-    val logoPath = pass.fields?.get("logoImagePath")?.toString()?.takeIf { it.isNotBlank() }
+    val logoPath = pass.logoImagePath?.takeIf { it.isNotBlank() }
     var logoBitmap by remember(logoPath, crypto) { mutableStateOf<Bitmap?>(null) }
 
     LaunchedEffect(logoPath, crypto) {
@@ -174,7 +174,7 @@ fun PassCardWidget(
             withContext(Dispatchers.IO) {
                 try {
                     crypto.decryptFileToBytes(logoPath)?.let { bytes ->
-                        BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        decodeBoundedLogoBitmap(bytes, 512)
                     }
                 } catch (_: Exception) {
                     null
@@ -285,7 +285,7 @@ fun PassCardWidget(
                     )
                 }
 
-                if (pass.fields?.get("pdfPath") != null) {
+                if (pass.pdfPath != null) {
                     Icon(
                         imageVector = Icons.Default.PictureAsPdf,
                         contentDescription = stringResource(R.string.cd_pdf_attached),
@@ -543,7 +543,9 @@ private fun collectPassMetadata(pass: PassCard, typeKey: String): List<Pair<Stri
         }
         "giftcard" -> {
             addIfPresent(stringResource(R.string.pass_lbl_card_number), pass.field("cardNumber"))
-            addIfPresent(stringResource(R.string.pass_lbl_pin), pass.field("pin"))
+            if (!pass.field("pin").isNullOrEmpty()) {
+                addIfPresent(stringResource(R.string.pass_lbl_pin), "••••")
+            }
         }
         "storecard", "loyaltycard" -> {
             addIfPresent(stringResource(R.string.pass_lbl_member), pass.field("memberName", "accountName"))
@@ -719,6 +721,21 @@ private fun parseColor(hex: String?, fallback: Color): Color {
     } catch (_: Exception) {
         fallback
     }
+}
+
+private fun decodeBoundedLogoBitmap(bytes: ByteArray, maxDim: Int): Bitmap? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    if (bounds.outWidth <= 0 || bounds.outHeight <= 0 || bounds.outWidth > 8192 || bounds.outHeight > 8192) {
+        return null
+    }
+    var sampleSize = 1
+    val largest = maxOf(bounds.outWidth, bounds.outHeight)
+    while (largest / sampleSize > maxDim) {
+        sampleSize *= 2
+    }
+    val opts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+    return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
 }
 
 private data class PassStyleCache(

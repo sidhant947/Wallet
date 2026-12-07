@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
@@ -73,6 +74,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -86,9 +88,11 @@ import com.sidhant.wallet.ui.theme.LightElevatedSurface
 import com.sidhant.wallet.ui.theme.LightSurface
 import com.sidhant.wallet.util.BackupManager
 import com.sidhant.wallet.util.LocaleHelper
+import com.sidhant.wallet.util.ZipSafety
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Arrays
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,7 +110,9 @@ fun SettingsScreen(
     onLanguageChange: (String) -> Unit,
     onDefaultTabChange: (Int) -> Unit,
     onDataRestored: () -> Unit,
-    onRetryMigration: () -> Int
+    onRetryMigration: () -> Int,
+    onBeforeExternalPicker: () -> Unit = {},
+    onAuthenticateAction: ((() -> Unit) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -123,7 +129,58 @@ fun SettingsScreen(
     var selectedImportUri by remember { mutableStateOf<Uri?>(null) }
     var pendingExportPassword by remember { mutableStateOf("") }
     var exportPasswordInput by remember { mutableStateOf("") }
+    var exportConfirmInput by remember { mutableStateOf("") }
+    var exportPasswordError by remember { mutableStateOf<String?>(null) }
     var importPasswordInput by remember { mutableStateOf("") }
+    var pendingLegacyRestore by remember { mutableStateOf<Pair<ByteArray, CharArray>?>(null) }
+
+    fun executeRestore(uri: Uri, passwordChars: CharArray, allowLegacy: Boolean) {
+        isBackupBusy = true
+        coroutineScope.launch(Dispatchers.IO) {
+            var errorMessage: String? = null
+            var backupBytes: ByteArray? = null
+            val result: BackupManager.RestoreResult? = try {
+                val bytes = context.contentResolver.openInputStream(uri)?.use {
+                    ZipSafety.readStreamBounded(it, ZipSafety.MAX_BACKUP_FILE_BYTES)
+                } ?: throw IllegalStateException(context.getString(R.string.error_read_backup_file))
+                backupBytes = bytes
+                backupManager.restoreBackup(bytes, passwordChars, allowLegacy)
+            } catch (e: Exception) {
+                errorMessage = e.message ?: context.getString(R.string.error_unknown)
+                null
+            }
+            withContext(Dispatchers.Main) {
+                isBackupBusy = false
+                when {
+                    errorMessage != null -> {
+                        Arrays.fill(passwordChars, '\u0000')
+                        Toast.makeText(context, context.getString(R.string.toast_restore_failed, errorMessage), Toast.LENGTH_LONG).show()
+                    }
+                    result is BackupManager.RestoreResult.Success -> {
+                        Arrays.fill(passwordChars, '\u0000')
+                        Toast.makeText(context, context.getString(R.string.toast_backup_restored), Toast.LENGTH_SHORT).show()
+                        onDataRestored()
+                    }
+                    result is BackupManager.RestoreResult.LegacyUnauthenticatedNeedsConfirmation -> {
+                        val retained = backupBytes
+                        if (retained != null) {
+                            pendingLegacyRestore = retained to passwordChars
+                        } else {
+                            Arrays.fill(passwordChars, '\u0000')
+                        }
+                    }
+                    result is BackupManager.RestoreResult.TooLargeOrMalformed -> {
+                        Arrays.fill(passwordChars, '\u0000')
+                        Toast.makeText(context, context.getString(R.string.toast_backup_too_large), Toast.LENGTH_LONG).show()
+                    }
+                    else -> {
+                        Arrays.fill(passwordChars, '\u0000')
+                        Toast.makeText(context, context.getString(R.string.toast_incorrect_password), Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
+    }
 
     val createDocumentLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -131,16 +188,20 @@ fun SettingsScreen(
         if (result.resultCode == Activity.RESULT_OK) {
             val uri = result.data?.data
             if (uri != null) {
+                val passwordChars = pendingExportPassword.toCharArray()
+                pendingExportPassword = ""
                 isBackupBusy = true
                 coroutineScope.launch(Dispatchers.IO) {
                     val errorMessage = try {
-                        val bytes = backupManager.createBackup(pendingExportPassword)
+                        val bytes = backupManager.createBackup(passwordChars)
                         context.contentResolver.openOutputStream(uri)?.use { os ->
                             os.write(bytes)
                         } ?: throw IllegalStateException(context.getString(R.string.error_open_output_file))
                         null
                     } catch (e: Exception) {
                         e.message ?: context.getString(R.string.error_unknown)
+                    } finally {
+                        Arrays.fill(passwordChars, '\u0000')
                     }
                     withContext(Dispatchers.Main) {
                         isBackupBusy = false
@@ -151,7 +212,11 @@ fun SettingsScreen(
                         }
                     }
                 }
+            } else {
+                pendingExportPassword = ""
             }
+        } else {
+            pendingExportPassword = ""
         }
     }
 
@@ -169,36 +234,76 @@ fun SettingsScreen(
 
     if (showExportPasswordDialog) {
         AlertDialog(
-            onDismissRequest = { showExportPasswordDialog = false },
+            onDismissRequest = {
+                showExportPasswordDialog = false
+                exportPasswordInput = ""
+                exportConfirmInput = ""
+                exportPasswordError = null
+            },
             containerColor = if (isDark) DarkCardSurface else LightSurface,
             title = { Text(stringResource(R.string.dialog_export_title), fontWeight = FontWeight.Bold) },
             text = {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(stringResource(R.string.dialog_export_message), fontSize = 13.sp)
-                    Spacer(modifier = Modifier.height(12.dp))
                     OutlinedTextField(
                         value = exportPasswordInput,
-                        onValueChange = { exportPasswordInput = it },
+                        onValueChange = {
+                            exportPasswordInput = it
+                            exportPasswordError = null
+                        },
                         label = { Text(stringResource(R.string.field_password)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Password,
+                            autoCorrectEnabled = false
+                        ),
                         modifier = Modifier.fillMaxWidth()
                     )
+                    OutlinedTextField(
+                        value = exportConfirmInput,
+                        onValueChange = {
+                            exportConfirmInput = it
+                            exportPasswordError = null
+                        },
+                        label = { Text(stringResource(R.string.field_confirm_password)) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Password,
+                            autoCorrectEnabled = false
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    exportPasswordError?.let { err ->
+                        Text(err, color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+                    }
                 }
             },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        if (exportPasswordInput.isNotEmpty()) {
-                            pendingExportPassword = exportPasswordInput
-                            showExportPasswordDialog = false
-                            exportPasswordInput = ""
-                            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                                addCategory(Intent.CATEGORY_OPENABLE)
-                                type = "application/octet-stream"
-                                putExtra(Intent.EXTRA_TITLE, "wallet_backup_${System.currentTimeMillis()}.wbk")
+                        when {
+                            exportPasswordInput.length < 8 -> {
+                                exportPasswordError = context.getString(R.string.error_password_min_length)
                             }
-                            createDocumentLauncher.launch(intent)
+                            exportPasswordInput != exportConfirmInput -> {
+                                exportPasswordError = context.getString(R.string.error_password_mismatch)
+                            }
+                            else -> {
+                                pendingExportPassword = exportPasswordInput
+                                showExportPasswordDialog = false
+                                exportPasswordInput = ""
+                                exportConfirmInput = ""
+                                exportPasswordError = null
+                                val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                                    addCategory(Intent.CATEGORY_OPENABLE)
+                                    type = "application/octet-stream"
+                                    putExtra(Intent.EXTRA_TITLE, "wallet_backup_${System.currentTimeMillis()}.wbk")
+                                }
+                                onBeforeExternalPicker()
+                                createDocumentLauncher.launch(intent)
+                            }
                         }
                     }
                 ) {
@@ -206,7 +311,14 @@ fun SettingsScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showExportPasswordDialog = false }) {
+                TextButton(
+                    onClick = {
+                        showExportPasswordDialog = false
+                        exportPasswordInput = ""
+                        exportConfirmInput = ""
+                        exportPasswordError = null
+                    }
+                ) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
@@ -215,19 +327,30 @@ fun SettingsScreen(
 
     if (showImportPasswordDialog) {
         AlertDialog(
-            onDismissRequest = { showImportPasswordDialog = false },
+            onDismissRequest = {
+                showImportPasswordDialog = false
+                importPasswordInput = ""
+            },
             containerColor = if (isDark) DarkCardSurface else LightSurface,
             title = { Text(stringResource(R.string.dialog_restore_title), fontWeight = FontWeight.Bold) },
             text = {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(stringResource(R.string.dialog_restore_message), fontSize = 13.sp)
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = stringResource(R.string.dialog_restore_overwrite_warning),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.error
+                    )
                     OutlinedTextField(
                         value = importPasswordInput,
                         onValueChange = { importPasswordInput = it },
                         label = { Text(stringResource(R.string.field_password)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Password,
+                            autoCorrectEnabled = false
+                        ),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -236,31 +359,70 @@ fun SettingsScreen(
                 TextButton(
                     onClick = {
                         val uri = selectedImportUri
-                        val password = importPasswordInput
-                        if (uri != null && password.isNotEmpty()) {
+                        val passwordChars = importPasswordInput.toCharArray()
+                        if (uri != null && passwordChars.isNotEmpty()) {
                             showImportPasswordDialog = false
                             importPasswordInput = ""
                             selectedImportUri = null
-                            isBackupBusy = true
-                            coroutineScope.launch(Dispatchers.IO) {
-                                var errorMessage: String? = null
-                                val success = try {
-                                    val bytes = context.contentResolver.openInputStream(uri)?.use {
-                                        it.readBytes()
-                                    } ?: throw IllegalStateException(context.getString(R.string.error_read_backup_file))
-                                    backupManager.restoreBackup(bytes, password)
-                                } catch (e: Exception) {
-                                    errorMessage = e.message ?: context.getString(R.string.error_unknown)
-                                    false
+                            if (requireBiometric && onAuthenticateAction != null) {
+                                onAuthenticateAction {
+                                    executeRestore(uri, passwordChars, allowLegacy = false)
                                 }
-                                withContext(Dispatchers.Main) {
-                                    isBackupBusy = false
-                                    if (errorMessage != null) {
-                                        Toast.makeText(context, context.getString(R.string.toast_restore_failed, errorMessage), Toast.LENGTH_LONG).show()
-                                    } else if (success) {
+                            } else {
+                                executeRestore(uri, passwordChars, allowLegacy = false)
+                            }
+                        } else {
+                            Arrays.fill(passwordChars, '\u0000')
+                        }
+                    }
+                ) {
+                    Text(stringResource(R.string.action_restore))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showImportPasswordDialog = false
+                        importPasswordInput = ""
+                    }
+                ) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+
+    pendingLegacyRestore?.let { (bytes, passwordChars) ->
+        AlertDialog(
+            onDismissRequest = {
+                Arrays.fill(passwordChars, '\u0000')
+                pendingLegacyRestore = null
+            },
+            containerColor = if (isDark) DarkCardSurface else LightSurface,
+            title = { Text(stringResource(R.string.dialog_legacy_backup_title), fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.dialog_legacy_backup_message), fontSize = 13.sp) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingLegacyRestore = null
+                        isBackupBusy = true
+                        coroutineScope.launch(Dispatchers.IO) {
+                            val result = try {
+                                backupManager.restoreBackup(bytes, passwordChars, allowLegacyUnauthenticated = true)
+                            } finally {
+                                Arrays.fill(passwordChars, '\u0000')
+                            }
+                            withContext(Dispatchers.Main) {
+                                isBackupBusy = false
+                                when (result) {
+                                    BackupManager.RestoreResult.Success -> {
                                         Toast.makeText(context, context.getString(R.string.toast_backup_restored), Toast.LENGTH_SHORT).show()
                                         onDataRestored()
-                                    } else {
+                                    }
+                                    BackupManager.RestoreResult.TooLargeOrMalformed -> {
+                                        Toast.makeText(context, context.getString(R.string.toast_backup_too_large), Toast.LENGTH_LONG).show()
+                                    }
+                                    else -> {
                                         Toast.makeText(context, context.getString(R.string.toast_incorrect_password), Toast.LENGTH_LONG).show()
                                     }
                                 }
@@ -272,7 +434,12 @@ fun SettingsScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showImportPasswordDialog = false }) {
+                TextButton(
+                    onClick = {
+                        Arrays.fill(passwordChars, '\u0000')
+                        pendingLegacyRestore = null
+                    }
+                ) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
@@ -636,6 +803,7 @@ fun SettingsScreen(
                             addCategory(Intent.CATEGORY_OPENABLE)
                             type = "*/*"
                         }
+                        onBeforeExternalPicker()
                         openDocumentLauncher.launch(intent)
                     },
                     isDark = isDark

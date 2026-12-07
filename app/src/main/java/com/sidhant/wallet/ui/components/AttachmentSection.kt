@@ -1,8 +1,11 @@
 package com.sidhant.wallet.ui.components
 
 import android.content.Context
-import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.pdf.PdfRenderer
+import android.os.ParcelFileDescriptor
 import android.widget.Toast
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -21,12 +24,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -56,7 +61,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.core.content.FileProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -67,6 +71,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import java.util.Arrays
+import java.util.UUID
 
 @Composable
 fun AttachmentSection(
@@ -79,9 +85,10 @@ fun AttachmentSection(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val coroutineScope = rememberCoroutineScope()
-    var frontBitmap by remember(frontImagePath) { mutableStateOf<android.graphics.Bitmap?>(null) }
-    var backBitmap by remember(backImagePath) { mutableStateOf<android.graphics.Bitmap?>(null) }
-    var previewBitmap by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var frontBitmap by remember(frontImagePath) { mutableStateOf<Bitmap?>(null) }
+    var backBitmap by remember(backImagePath) { mutableStateOf<Bitmap?>(null) }
+    var previewBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    var activePdfSession by remember { mutableStateOf<Pair<String, ByteArray>?>(null) }
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -93,6 +100,8 @@ fun AttachmentSection(
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
             clearPdfPreviewCache(context)
+            activePdfSession?.second?.let { Arrays.fill(it, 0.toByte()) }
+            activePdfSession = null
         }
     }
 
@@ -179,7 +188,23 @@ fun AttachmentSection(
                             .background(MaterialTheme.colorScheme.surface)
                             .clickable {
                                 coroutineScope.launch {
-                                    openPdfFile(context, pdfPath, pdfName, crypto)
+                                    val bytes = withContext(Dispatchers.IO) {
+                                        try {
+                                            crypto.decryptFileToBytes(pdfPath)
+                                        } catch (_: Exception) {
+                                            null
+                                        }
+                                    }
+                                    if (bytes == null) {
+                                        Toast.makeText(
+                                            context,
+                                            context.getString(R.string.toast_decrypt_pdf_failed),
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    } else {
+                                        activePdfSession?.second?.let { Arrays.fill(it, 0.toByte()) }
+                                        activePdfSession = (pdfName ?: context.getString(R.string.label_attached_document)) to bytes
+                                    }
                                 }
                             }
                             .padding(12.dp),
@@ -209,6 +234,17 @@ fun AttachmentSection(
                 }
             }
         }
+    }
+
+    activePdfSession?.let { (title, bytes) ->
+        PdfViewerDialog(
+            title = title,
+            pdfBytes = bytes,
+            onDismiss = {
+                Arrays.fill(bytes, 0.toByte())
+                activePdfSession = null
+            }
+        )
     }
 
     previewBitmap?.let { bmp ->
@@ -283,44 +319,166 @@ fun AttachmentSection(
     }
 }
 
-private fun clearPdfPreviewCache(context: Context) {
+@Composable
+private fun PdfViewerDialog(
+    title: String,
+    pdfBytes: ByteArray,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    var rendererState by remember(pdfBytes) { mutableStateOf<Pair<ParcelFileDescriptor, PdfRenderer>?>(null) }
+    var loadFailed by remember(pdfBytes) { mutableStateOf(false) }
+
+    LaunchedEffect(pdfBytes) {
+        val opened = withContext(Dispatchers.IO) {
+            try {
+                val previewDir = File(context.cacheDir, "pdf_preview").apply { mkdirs() }
+                val tmp = File(previewDir, "view_${UUID.randomUUID()}.pdf")
+                FileOutputStream(tmp).use { it.write(pdfBytes) }
+                val pfd = ParcelFileDescriptor.open(tmp, ParcelFileDescriptor.MODE_READ_ONLY)
+                // Unlink immediately while FD remains open so no plaintext file persists on disk.
+                tmp.delete()
+                pfd to PdfRenderer(pfd)
+            } catch (_: Exception) {
+                null
+            }
+        }
+        if (opened == null) {
+            loadFailed = true
+            Toast.makeText(context, context.getString(R.string.toast_cannot_open_pdf), Toast.LENGTH_SHORT).show()
+            onDismiss()
+        } else {
+            rendererState = opened
+        }
+    }
+
+    DisposableEffect(pdfBytes) {
+        onDispose {
+            rendererState?.let { (pfd, renderer) ->
+                runCatching { renderer.close() }
+                runCatching { pfd.close() }
+            }
+            rendererState = null
+        }
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color(0xFF111113))
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF1C1C1F))
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = title,
+                    color = Color.White,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(onClick = onDismiss) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.action_close),
+                        tint = Color.White
+                    )
+                }
+            }
+
+            val state = rendererState
+            if (state == null && !loadFailed) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = Color.White)
+                }
+            } else if (state != null) {
+                val (_, renderer) = state
+                val pageCount = renderer.pageCount
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(pageCount) { index ->
+                        PdfPageView(renderer = renderer, pageIndex = index, pageCount = pageCount)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PdfPageView(
+    renderer: PdfRenderer,
+    pageIndex: Int,
+    pageCount: Int
+) {
+    var pageBitmap by remember(renderer, pageIndex) { mutableStateOf<Bitmap?>(null) }
+
+    LaunchedEffect(renderer, pageIndex) {
+        pageBitmap = withContext(Dispatchers.IO) {
+            synchronized(renderer) {
+                renderer.openPage(pageIndex).use { page ->
+                    val maxWidth = 1440
+                    val scale = if (page.width > 0) minOf(2f, maxWidth.toFloat() / page.width) else 1f
+                    val targetW = (page.width * scale).toInt().coerceIn(1, maxWidth)
+                    val targetH = (page.height * scale).toInt().coerceIn(1, 4096)
+                    val bmp = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
+                    Canvas(bmp).drawColor(android.graphics.Color.WHITE)
+                    page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    bmp
+                }
+            }
+        }
+    }
+
+    val bmp = pageBitmap
+    if (bmp != null) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Image(
+                bitmap = bmp.asImageBitmap(),
+                contentDescription = stringResource(R.string.pdf_page_indicator, pageIndex + 1, pageCount),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp)),
+                contentScale = ContentScale.FillWidth
+            )
+            Text(
+                text = stringResource(R.string.pdf_page_indicator, pageIndex + 1, pageCount),
+                color = Color.White.copy(alpha = 0.6f),
+                fontSize = 11.sp,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(top = 4.dp)
+            )
+        }
+    }
+}
+
+fun clearPdfPreviewCache(context: Context) {
     val previewDir = File(context.cacheDir, "pdf_preview")
     if (previewDir.exists()) {
         previewDir.listFiles()?.forEach { it.delete() }
     }
 }
 
-private suspend fun openPdfFile(context: Context, pdfPath: String, pdfName: String?, crypto: CryptoManager) {
-    try {
-        val tempFile = withContext(Dispatchers.IO) {
-            val bytes = crypto.decryptFileToBytes(pdfPath) ?: return@withContext null
-            val previewDir = File(context.cacheDir, "pdf_preview").apply { mkdirs() }
-            previewDir.listFiles()?.forEach { it.delete() }
-            val safeName = pdfName?.replace("[^a-zA-Z0-9._-]".toRegex(), "_") ?: "document.pdf"
-            File(previewDir, safeName).also { file ->
-                FileOutputStream(file).use { it.write(bytes) }
-            }
-        }
-        if (tempFile == null) {
-            Toast.makeText(context, context.getString(R.string.toast_decrypt_pdf_failed), Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", tempFile)
-        val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(uri, "application/pdf")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        context.startActivity(intent)
-    } catch (_: Exception) {
-        Toast.makeText(context, context.getString(R.string.toast_cannot_open_pdf), Toast.LENGTH_SHORT).show()
-    }
-}
-
-private fun decodeSampledBitmap(bytes: ByteArray, maxDim: Int): android.graphics.Bitmap? {
+private fun decodeSampledBitmap(bytes: ByteArray, maxDim: Int): Bitmap? {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    if (bounds.outWidth <= 0 || bounds.outHeight <= 0 || bounds.outWidth > 8192 || bounds.outHeight > 8192) {
+        return null
+    }
     var sampleSize = 1
     val largest = maxOf(bounds.outWidth, bounds.outHeight)
     while (largest / sampleSize > maxDim) {
