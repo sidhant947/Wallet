@@ -4,12 +4,23 @@ import android.content.Context
 import android.net.Uri
 import com.sidhant.wallet.crypto.CryptoManager
 import com.sidhant.wallet.data.PassCard
+import com.sidhant.wallet.data.isReservedPassFieldKey
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.ByteArrayOutputStream
-import java.util.zip.ZipInputStream
+import java.security.MessageDigest
+
+data class PkpassImportDraft(
+    val passCard: PassCard,
+    val stripBytes: ByteArray?,
+    val thumbnailBytes: ByteArray?,
+    val logoBytes: ByteArray?,
+    val manifestVerified: Boolean
+)
 
 object PkpassImporter {
+    private const val MAX_FIELDS = 50
+    private const val MAX_FIELD_CHARS = 512
+
     private val passStyleKeys = listOf(
         "boardingPass",
         "eventTicket",
@@ -19,50 +30,80 @@ object PkpassImporter {
         "generic"
     )
 
-    fun import(context: Context, uri: Uri, crypto: CryptoManager): PassCard? {
+    fun parseDraft(context: Context, uri: Uri): PkpassImportDraft? {
         return try {
+            val entries = context.contentResolver.openInputStream(uri)?.use { inputStream ->
+                ZipSafety.readZipEntriesBounded(
+                    input = inputStream,
+                    maxEntries = ZipSafety.MAX_PKPASS_ENTRIES,
+                    maxEntryBytes = ZipSafety.MAX_PKPASS_ENTRY_BYTES,
+                    maxTotalBytes = ZipSafety.MAX_PKPASS_TOTAL_BYTES
+                )
+            } ?: return null
+
             var passJsonBytes: ByteArray? = null
+            var manifestBytes: ByteArray? = null
             var stripBytes: ByteArray? = null
             var thumbnailBytes: ByteArray? = null
             var logoBytes: ByteArray? = null
             var iconBytes: ByteArray? = null
+            var passJsonEntryName: String? = null
 
-            context.contentResolver.openInputStream(uri)?.use { inputStream ->
-                ZipInputStream(inputStream).use { zip ->
-                    var entry = zip.nextEntry
-                    while (entry != null) {
-                        if (!entry.isDirectory) {
-                            val name = entry.name.substringAfterLast('/')
-                            when {
-                                name.equals("pass.json", ignoreCase = true) -> {
-                                    passJsonBytes = readEntryBytes(zip)
-                                }
-                                name.equals("strip@2x.png", ignoreCase = true) ||
-                                    (stripBytes == null && name.equals("strip.png", ignoreCase = true)) -> {
-                                    stripBytes = readEntryBytes(zip)
-                                }
-                                name.equals("thumbnail@2x.png", ignoreCase = true) ||
-                                    (thumbnailBytes == null && name.equals("thumbnail.png", ignoreCase = true)) -> {
-                                    thumbnailBytes = readEntryBytes(zip)
-                                }
-                                name.equals("logo@3x.png", ignoreCase = true) ||
-                                    name.equals("logo@2x.png", ignoreCase = true) ||
-                                    (logoBytes == null && name.equals("logo.png", ignoreCase = true)) -> {
-                                    logoBytes = readEntryBytes(zip)
-                                }
-                                name.equals("icon@2x.png", ignoreCase = true) ||
-                                    (iconBytes == null && name.equals("icon.png", ignoreCase = true)) -> {
-                                    iconBytes = readEntryBytes(zip)
-                                }
-                            }
-                        }
-                        zip.closeEntry()
-                        entry = zip.nextEntry
+            for ((rawName, bytes) in entries) {
+                val name = rawName.substringAfterLast('/')
+                when {
+                    name.equals("pass.json", ignoreCase = true) -> {
+                        passJsonBytes = bytes
+                        passJsonEntryName = rawName
+                    }
+                    name.equals("manifest.json", ignoreCase = true) -> {
+                        manifestBytes = bytes
+                    }
+                    name.equals("strip@2x.png", ignoreCase = true) ||
+                        (stripBytes == null && name.equals("strip.png", ignoreCase = true)) -> {
+                        stripBytes = bytes
+                    }
+                    name.equals("thumbnail@2x.png", ignoreCase = true) ||
+                        (thumbnailBytes == null && name.equals("thumbnail.png", ignoreCase = true)) -> {
+                        thumbnailBytes = bytes
+                    }
+                    name.equals("logo@3x.png", ignoreCase = true) ||
+                        name.equals("logo@2x.png", ignoreCase = true) ||
+                        (logoBytes == null && name.equals("logo.png", ignoreCase = true)) -> {
+                        logoBytes = bytes
+                    }
+                    name.equals("icon@2x.png", ignoreCase = true) ||
+                        (iconBytes == null && name.equals("icon.png", ignoreCase = true)) -> {
+                        iconBytes = bytes
                     }
                 }
             }
 
-            val jsonStr = passJsonBytes?.toString(Charsets.UTF_8) ?: return null
+            val pJsonBytes = passJsonBytes ?: return null
+
+            // Verify manifest.json digest for pass.json if manifest is present; reject tampered archives.
+            var manifestVerified = false
+            if (manifestBytes != null && passJsonEntryName != null) {
+                val manifestObj = JSONObject(manifestBytes.toString(Charsets.UTF_8))
+                val expectedHex = manifestObj.optString(passJsonEntryName).takeIf { it.isNotBlank() }
+                    ?: manifestObj.optString("pass.json").takeIf { it.isNotBlank() }
+                if (expectedHex != null) {
+                    val alg = when (expectedHex.length) {
+                        40 -> "SHA-1"
+                        64 -> "SHA-256"
+                        else -> return null
+                    }
+                    val actualHex = MessageDigest.getInstance(alg)
+                        .digest(pJsonBytes)
+                        .joinToString("") { "%02x".format(it) }
+                    if (!actualHex.equals(expectedHex, ignoreCase = true)) {
+                        return null
+                    }
+                    manifestVerified = true
+                }
+            }
+
+            val jsonStr = pJsonBytes.toString(Charsets.UTF_8)
             val json = JSONObject(jsonStr)
 
             var detectedType = "generic"
@@ -108,55 +149,62 @@ object PkpassImporter {
                 }
             }
 
-            val stripPath = stripBytes?.let { AttachmentUtils.saveBytes(context, it, crypto) }
-            val thumbnailPath = thumbnailBytes?.let { AttachmentUtils.saveBytes(context, it, crypto) }
-            val logoPath = (logoBytes ?: iconBytes)?.let { AttachmentUtils.saveBytes(context, it, crypto) }
-            if (logoPath != null) {
-                fields["logoImagePath"] = logoPath
-            }
-
-            PassCard(
+            val passCard = PassCard(
                 type = detectedType,
-                organizationName = orgName,
-                description = description,
-                logoText = logoText,
+                organizationName = orgName.take(MAX_FIELD_CHARS),
+                description = description?.take(MAX_FIELD_CHARS),
+                logoText = logoText?.take(MAX_FIELD_CHARS),
                 backgroundColor = parsePkpassColor(json.optString("backgroundColor")),
                 foregroundColor = parsePkpassColor(json.optString("foregroundColor")),
                 labelColor = parsePkpassColor(json.optString("labelColor")),
-                barcodeValue = barcodeValue,
+                barcodeValue = barcodeValue.take(4096),
                 barcodeFormat = barcodeFormat,
-                barcodeAltText = barcodeAltText,
+                barcodeAltText = barcodeAltText?.take(MAX_FIELD_CHARS),
                 transitType = transitType,
-                relevantDate = relevantDate,
-                stripImagePath = stripPath,
-                thumbnailImagePath = thumbnailPath,
+                relevantDate = relevantDate?.take(MAX_FIELD_CHARS),
                 fields = fields.takeIf { it.isNotEmpty() }
+            )
+
+            PkpassImportDraft(
+                passCard = passCard,
+                stripBytes = stripBytes,
+                thumbnailBytes = thumbnailBytes,
+                logoBytes = logoBytes ?: iconBytes,
+                manifestVerified = manifestVerified
             )
         } catch (_: Exception) {
             null
         }
     }
 
-    private fun readEntryBytes(zip: ZipInputStream): ByteArray {
-        val out = ByteArrayOutputStream()
-        val buffer = ByteArray(4096)
-        var read = zip.read(buffer)
-        while (read != -1) {
-            out.write(buffer, 0, read)
-            read = zip.read(buffer)
-        }
-        return out.toByteArray()
+    fun commitDraft(context: Context, draft: PkpassImportDraft, crypto: CryptoManager): PassCard {
+        val stripPath = draft.stripBytes?.let { AttachmentUtils.saveBytes(context, it, crypto) }
+        val thumbnailPath = draft.thumbnailBytes?.let { AttachmentUtils.saveBytes(context, it, crypto) }
+        val logoPath = draft.logoBytes?.let { AttachmentUtils.saveBytes(context, it, crypto) }
+        return draft.passCard.copy(
+            stripImagePath = stripPath,
+            thumbnailImagePath = thumbnailPath,
+            logoImagePath = logoPath
+        )
+    }
+
+    fun import(context: Context, uri: Uri, crypto: CryptoManager): PassCard? {
+        val draft = parseDraft(context, uri) ?: return null
+        return commitDraft(context, draft, crypto)
     }
 
     private fun extractFields(array: JSONArray?, target: MutableMap<String, Any?>) {
         if (array == null) return
         for (i in 0 until array.length()) {
+            if (target.size >= MAX_FIELDS) break
             val obj = array.optJSONObject(i) ?: continue
-            val value = obj.opt("value")?.toString()?.takeIf { it.isNotBlank() } ?: continue
+            val value = obj.opt("value")?.toString()?.takeIf { it.isNotBlank() }?.take(MAX_FIELD_CHARS) ?: continue
             val key = obj.optString("label").takeIf { it.isNotBlank() }
                 ?: obj.optString("key").takeIf { it.isNotBlank() }
                 ?: continue
-            target[key] = value
+            val cleanKey = key.take(MAX_FIELD_CHARS)
+            if (isReservedPassFieldKey(cleanKey)) continue
+            target[cleanKey] = value
         }
     }
 
@@ -170,7 +218,7 @@ object PkpassImporter {
     private fun parsePkpassColor(raw: String?): String? {
         if (raw.isNullOrBlank()) return null
         val trimmed = raw.trim()
-        if (trimmed.startsWith("#")) return trimmed
+        if (trimmed.matches(Regex("""^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"""))) return trimmed
         val match = Regex("""rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)""").find(trimmed) ?: return null
         val r = match.groupValues[1].toIntOrNull()?.coerceIn(0, 255) ?: return null
         val g = match.groupValues[2].toIntOrNull()?.coerceIn(0, 255) ?: return null

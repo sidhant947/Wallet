@@ -5,14 +5,22 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.sidhant.wallet.crypto.CryptoManager
+import com.sidhant.wallet.util.PathSafety
 import org.json.JSONObject
 import java.io.File
 
 class DatabaseHelper(private val context: Context, private val crypto: CryptoManager) :
-    SQLiteOpenHelper(context, "wallet_database.db", null, 2) {
+    SQLiteOpenHelper(context, "wallet_database.db", null, 3) {
 
     init {
-        migrateFromFlutterIfNeeded()
+        if (crypto.isUnlocked()) {
+            migrateFromFlutterIfNeeded()
+        }
+    }
+
+    override fun onConfigure(db: SQLiteDatabase) {
+        super.onConfigure(db)
+        db.rawQuery("PRAGMA secure_delete = ON", null).use { }
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -65,6 +73,9 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
                 backImagePath TEXT,
                 stripImagePath TEXT,
                 thumbnailImagePath TEXT,
+                pdfPath TEXT,
+                logoImagePath TEXT,
+                isRedeemed INTEGER DEFAULT 0,
                 fields TEXT,
                 note TEXT,
                 orderIndex INTEGER DEFAULT 0
@@ -99,6 +110,128 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
             db.execSQL("ALTER TABLE passes ADD COLUMN note TEXT")
             db.execSQL("ALTER TABLE identities ADD COLUMN note TEXT")
         }
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE passes ADD COLUMN pdfPath TEXT")
+            db.execSQL("ALTER TABLE passes ADD COLUMN logoImagePath TEXT")
+            db.execSQL("ALTER TABLE passes ADD COLUMN isRedeemed INTEGER DEFAULT 0")
+            if (crypto.isUnlocked()) {
+                upgradeRowsToV2Encryption(db)
+            }
+        }
+    }
+
+    private fun upgradeRowsToV2Encryption(db: SQLiteDatabase) {
+        db.beginTransaction()
+        try {
+            upgradeWalletsToV2(db)
+            upgradePassesToV2(db)
+            upgradeIdentitiesToV2(db)
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    private fun reencryptIfLegacy(raw: String?): String? {
+        if (raw.isNullOrEmpty() || !crypto.isLegacyOrPlaintext(raw)) return raw
+        val plain = crypto.decryptText(raw)
+        return crypto.encryptText(plain)
+    }
+
+    private fun upgradeWalletsToV2(db: SQLiteDatabase) {
+        val cols = listOf(
+            "name", "number", "expiry", "network", "issuer", "customFields",
+            "spends", "rewards", "annualFeeWaiver", "maxlimit", "cardtype",
+            "billdate", "category", "color", "pdfName", "note"
+        )
+        db.rawQuery("SELECT id, ${cols.joinToString(", ")} FROM wallets", null).use { cursor ->
+            val idIdx = cursor.getColumnIndexOrThrow("id")
+            while (cursor.moveToNext()) {
+                val id = cursor.getLong(idIdx)
+                val updates = ContentValues()
+                for (col in cols) {
+                    val idx = cursor.getColumnIndex(col)
+                    if (idx >= 0) {
+                        val raw = cursor.getString(idx)
+                        if (crypto.isLegacyOrPlaintext(raw)) {
+                            updates.put(col, reencryptIfLegacy(raw))
+                        }
+                    }
+                }
+                if (updates.size() > 0) {
+                    db.update("wallets", updates, "id = ?", arrayOf(id.toString()))
+                }
+            }
+        }
+    }
+
+    private fun upgradePassesToV2(db: SQLiteDatabase) {
+        val textCols = listOf("organizationName", "description", "logoText", "barcodeValue", "barcodeAltText", "relevantDate", "note")
+        db.rawQuery("SELECT id, ${textCols.joinToString(", ")}, fields FROM passes", null).use { cursor ->
+            val idIdx = cursor.getColumnIndexOrThrow("id")
+            val fieldsIdx = cursor.getColumnIndex("fields")
+            while (cursor.moveToNext()) {
+                val id = cursor.getLong(idIdx)
+                val updates = ContentValues()
+                for (col in textCols) {
+                    val idx = cursor.getColumnIndex(col)
+                    if (idx >= 0) {
+                        val raw = cursor.getString(idx)
+                        if (crypto.isLegacyOrPlaintext(raw)) {
+                            updates.put(col, reencryptIfLegacy(raw))
+                        }
+                    }
+                }
+                if (fieldsIdx >= 0) {
+                    val rawFields = cursor.getString(fieldsIdx)
+                    val decFields = crypto.decryptText(rawFields)
+                    if (!decFields.isNullOrEmpty() && decFields.startsWith("{")) {
+                        val parsed = parseFields(decFields)
+                        val liftedPdf = (parsed?.get("pdfPath") as? String)?.takeIf {
+                            PathSafety.isAllowedAttachmentFile(context, it, allowLegacyFlutter = true)
+                        }
+                        val liftedLogo = (parsed?.get("logoImagePath") as? String)?.takeIf {
+                            PathSafety.isAllowedAttachmentFile(context, it, allowLegacyFlutter = true)
+                        }
+                        val liftedRedeemed = parsed?.get("isRedeemed") as? Boolean
+                        if (liftedPdf != null) updates.put("pdfPath", liftedPdf)
+                        if (liftedLogo != null) updates.put("logoImagePath", liftedLogo)
+                        if (liftedRedeemed != null) updates.put("isRedeemed", if (liftedRedeemed) 1 else 0)
+                        val cleaned = parsed?.filterKeys { !isReservedPassFieldKey(it) }
+                        val cleanedJson = if (!cleaned.isNullOrEmpty()) JSONObject(cleaned).toString() else null
+                        updates.put("fields", crypto.encryptText(cleanedJson))
+                    } else if (crypto.isLegacyOrPlaintext(rawFields)) {
+                        updates.put("fields", reencryptIfLegacy(rawFields))
+                    }
+                }
+                if (updates.size() > 0) {
+                    db.update("passes", updates, "id = ?", arrayOf(id.toString()))
+                }
+            }
+        }
+    }
+
+    private fun upgradeIdentitiesToV2(db: SQLiteDatabase) {
+        val cols = listOf("name", "value", "cardType", "pdfName", "note")
+        db.rawQuery("SELECT id, ${cols.joinToString(", ")} FROM identities", null).use { cursor ->
+            val idIdx = cursor.getColumnIndexOrThrow("id")
+            while (cursor.moveToNext()) {
+                val id = cursor.getLong(idIdx)
+                val updates = ContentValues()
+                for (col in cols) {
+                    val idx = cursor.getColumnIndex(col)
+                    if (idx >= 0) {
+                        val raw = cursor.getString(idx)
+                        if (crypto.isLegacyOrPlaintext(raw)) {
+                            updates.put(col, reencryptIfLegacy(raw))
+                        }
+                    }
+                }
+                if (updates.size() > 0) {
+                    db.update("identities", updates, "id = ?", arrayOf(id.toString()))
+                }
+            }
+        }
     }
 
     fun retryFlutterMigration(): Int = runFlutterMigration(force = true)
@@ -111,7 +244,7 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
         val prefs = context.getSharedPreferences("wallet_migration", Context.MODE_PRIVATE)
         if (!force && prefs.getBoolean("flutter_migrated_v1", false)) return 0
 
-        val flutterDir = File(context.filesDir.parentFile, "app_flutter")
+        val flutterDir = PathSafety.legacyFlutterDir(context)
         if (!flutterDir.exists()) {
             prefs.edit().putBoolean("flutter_migrated_v1", true).apply()
             return -1
@@ -126,105 +259,138 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
         }
 
         var migratedCount = 0
+        var allSucceeded = true
 
         if (flutterWalletDb.exists()) {
             try {
                 val existingWallets = getAllWallets().map { Triple(it.name, it.number, it.expiry) }.toHashSet()
                 val oldDb = SQLiteDatabase.openDatabase(flutterWalletDb.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
-                val cursor = oldDb.rawQuery("SELECT * FROM wallets", null)
-                while (cursor.moveToNext()) {
-                    val card = WalletCard(
-                        name = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("name"))) ?: "",
-                        number = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("number"))) ?: "",
-                        expiry = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("expiry"))) ?: "",
-                        network = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("network"))),
-                        issuer = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("issuer"))),
-                        customFields = parseCustomFields(crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("customFields")))),
-                        spends = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("spends"))),
-                        rewards = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("rewards"))),
-                        annualFeeWaiver = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("annualFeeWaiver"))),
-                        maxlimit = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("maxlimit"))),
-                        cardtype = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("cardtype"))),
-                        billdate = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("billdate"))),
-                        category = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("category"))),
-                        color = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("color"))),
-                        frontImagePath = cursor.getString(cursor.getColumnIndexOrThrow("frontImagePath")),
-                        backImagePath = cursor.getString(cursor.getColumnIndexOrThrow("backImagePath")),
-                        pdfPath = cursor.getString(cursor.getColumnIndexOrThrow("pdfPath")),
-                        pdfName = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("pdfName"))),
-                        orderIndex = cursor.getInt(cursor.getColumnIndexOrThrow("orderIndex"))
-                    )
-                    if (existingWallets.add(Triple(card.name, card.number, card.expiry))) {
-                        insertWallet(card)
-                        migratedCount++
+                oldDb.use { db ->
+                    db.rawQuery("SELECT * FROM wallets", null).use { cursor ->
+                        while (cursor.moveToNext()) {
+                            val card = WalletCard(
+                                name = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("name"))) ?: "",
+                                number = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("number"))) ?: "",
+                                expiry = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("expiry"))) ?: "",
+                                network = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("network"))),
+                                issuer = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("issuer"))),
+                                customFields = parseCustomFields(crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("customFields")))),
+                                spends = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("spends"))),
+                                rewards = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("rewards"))),
+                                annualFeeWaiver = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("annualFeeWaiver"))),
+                                maxlimit = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("maxlimit"))),
+                                cardtype = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("cardtype"))),
+                                billdate = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("billdate"))),
+                                category = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("category"))),
+                                color = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("color"))),
+                                frontImagePath = cursor.getString(cursor.getColumnIndexOrThrow("frontImagePath")),
+                                backImagePath = cursor.getString(cursor.getColumnIndexOrThrow("backImagePath")),
+                                pdfPath = cursor.getString(cursor.getColumnIndexOrThrow("pdfPath")),
+                                pdfName = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("pdfName"))),
+                                orderIndex = cursor.getInt(cursor.getColumnIndexOrThrow("orderIndex"))
+                            )
+                            if (existingWallets.add(Triple(card.name, card.number, card.expiry))) {
+                                insertWallet(card)
+                                migratedCount++
+                            }
+                        }
                     }
                 }
-                cursor.close()
-                oldDb.close()
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+                allSucceeded = false
+            }
         }
 
         if (flutterPassesDb.exists()) {
             try {
                 val existingPasses = getAllPasses().map { it.organizationName to it.barcodeValue }.toHashSet()
                 val oldDb = SQLiteDatabase.openDatabase(flutterPassesDb.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
-                val cursor = oldDb.rawQuery("SELECT * FROM passes", null)
-                while (cursor.moveToNext()) {
-                    val pass = PassCard(
-                        type = cursor.getString(cursor.getColumnIndexOrThrow("type")) ?: "generic",
-                        organizationName = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("organizationName"))) ?: "",
-                        description = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("description"))),
-                        logoText = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("logoText"))),
-                        backgroundColor = cursor.getString(cursor.getColumnIndexOrThrow("backgroundColor")),
-                        foregroundColor = cursor.getString(cursor.getColumnIndexOrThrow("foregroundColor")),
-                        labelColor = cursor.getString(cursor.getColumnIndexOrThrow("labelColor")),
-                        barcodeValue = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("barcodeValue"))) ?: "",
-                        barcodeFormat = cursor.getString(cursor.getColumnIndexOrThrow("barcodeFormat")),
-                        barcodeAltText = cursor.getString(cursor.getColumnIndexOrThrow("barcodeAltText")),
-                        transitType = cursor.getString(cursor.getColumnIndexOrThrow("transitType")),
-                        relevantDate = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("relevantDate"))),
-                        frontImagePath = cursor.getString(cursor.getColumnIndexOrThrow("frontImagePath")),
-                        backImagePath = cursor.getString(cursor.getColumnIndexOrThrow("backImagePath")),
-                        stripImagePath = cursor.getString(cursor.getColumnIndexOrThrow("stripImagePath")),
-                        thumbnailImagePath = cursor.getString(cursor.getColumnIndexOrThrow("thumbnailImagePath")),
-                        fields = parseFields(crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("fields")))),
-                        orderIndex = cursor.getInt(cursor.getColumnIndexOrThrow("orderIndex"))
-                    )
-                    if (existingPasses.add(pass.organizationName to pass.barcodeValue)) {
-                        insertPass(pass)
-                        migratedCount++
+                oldDb.use { db ->
+                    db.rawQuery("SELECT * FROM passes", null).use { cursor ->
+                        while (cursor.moveToNext()) {
+                            val rawParsed = parseFields(crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("fields"))))
+                            val liftedPdf = (rawParsed?.get("pdfPath") as? String)?.takeIf {
+                                PathSafety.isAllowedAttachmentFile(context, it, allowLegacyFlutter = true)
+                            }
+                            val liftedLogo = (rawParsed?.get("logoImagePath") as? String)?.takeIf {
+                                PathSafety.isAllowedAttachmentFile(context, it, allowLegacyFlutter = true)
+                            }
+                            val liftedRedeemed = rawParsed?.get("isRedeemed") as? Boolean ?: false
+                            val cleanedFields = rawParsed?.filterKeys { !isReservedPassFieldKey(it) }?.takeIf { it.isNotEmpty() }
+
+                            val pass = PassCard(
+                                type = cursor.getString(cursor.getColumnIndexOrThrow("type")) ?: "generic",
+                                organizationName = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("organizationName"))) ?: "",
+                                description = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("description"))),
+                                logoText = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("logoText"))),
+                                backgroundColor = cursor.getString(cursor.getColumnIndexOrThrow("backgroundColor")),
+                                foregroundColor = cursor.getString(cursor.getColumnIndexOrThrow("foregroundColor")),
+                                labelColor = cursor.getString(cursor.getColumnIndexOrThrow("labelColor")),
+                                barcodeValue = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("barcodeValue"))) ?: "",
+                                barcodeFormat = cursor.getString(cursor.getColumnIndexOrThrow("barcodeFormat")),
+                                barcodeAltText = cursor.getString(cursor.getColumnIndexOrThrow("barcodeAltText")),
+                                transitType = cursor.getString(cursor.getColumnIndexOrThrow("transitType")),
+                                relevantDate = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("relevantDate"))),
+                                frontImagePath = cursor.getString(cursor.getColumnIndexOrThrow("frontImagePath")),
+                                backImagePath = cursor.getString(cursor.getColumnIndexOrThrow("backImagePath")),
+                                stripImagePath = cursor.getString(cursor.getColumnIndexOrThrow("stripImagePath")),
+                                thumbnailImagePath = cursor.getString(cursor.getColumnIndexOrThrow("thumbnailImagePath")),
+                                pdfPath = liftedPdf,
+                                logoImagePath = liftedLogo,
+                                isRedeemed = liftedRedeemed,
+                                fields = cleanedFields,
+                                orderIndex = cursor.getInt(cursor.getColumnIndexOrThrow("orderIndex"))
+                            )
+                            if (existingPasses.add(pass.organizationName to pass.barcodeValue)) {
+                                insertPass(pass)
+                                migratedCount++
+                            }
+                        }
                     }
                 }
-                cursor.close()
-                oldDb.close()
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+                allSucceeded = false
+            }
         }
 
         if (flutterIdentityDb.exists()) {
             try {
                 val existingIdentities = getAllIdentities().map { Triple(it.name, it.value, it.cardType) }.toHashSet()
                 val oldDb = SQLiteDatabase.openDatabase(flutterIdentityDb.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
-                val cursor = oldDb.rawQuery("SELECT * FROM identities", null)
-                while (cursor.moveToNext()) {
-                    val identity = IdentityCard(
-                        name = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("name"))) ?: "",
-                        value = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("value"))) ?: "",
-                        cardType = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("cardType"))) ?: "Identity Card",
-                        frontImagePath = cursor.getString(cursor.getColumnIndexOrThrow("frontImagePath")),
-                        backImagePath = cursor.getString(cursor.getColumnIndexOrThrow("backImagePath")),
-                        pdfPath = cursor.getString(cursor.getColumnIndexOrThrow("pdfPath")),
-                        pdfName = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("pdfName"))),
-                        color = cursor.getString(cursor.getColumnIndexOrThrow("color")),
-                        orderIndex = cursor.getInt(cursor.getColumnIndexOrThrow("orderIndex"))
-                    )
-                    if (existingIdentities.add(Triple(identity.name, identity.value, identity.cardType))) {
-                        insertIdentity(identity)
-                        migratedCount++
+                oldDb.use { db ->
+                    db.rawQuery("SELECT * FROM identities", null).use { cursor ->
+                        while (cursor.moveToNext()) {
+                            val identity = IdentityCard(
+                                name = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("name"))) ?: "",
+                                value = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("value"))) ?: "",
+                                cardType = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("cardType"))) ?: "Identity Card",
+                                frontImagePath = cursor.getString(cursor.getColumnIndexOrThrow("frontImagePath")),
+                                backImagePath = cursor.getString(cursor.getColumnIndexOrThrow("backImagePath")),
+                                pdfPath = cursor.getString(cursor.getColumnIndexOrThrow("pdfPath")),
+                                pdfName = crypto.decryptText(cursor.getString(cursor.getColumnIndexOrThrow("pdfName"))),
+                                color = cursor.getString(cursor.getColumnIndexOrThrow("color")),
+                                orderIndex = cursor.getInt(cursor.getColumnIndexOrThrow("orderIndex"))
+                            )
+                            if (existingIdentities.add(Triple(identity.name, identity.value, identity.cardType))) {
+                                insertIdentity(identity)
+                                migratedCount++
+                            }
+                        }
                     }
                 }
-                cursor.close()
-                oldDb.close()
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+                allSucceeded = false
+            }
+        }
+
+        if (allSucceeded) {
+            listOf(flutterWalletDb, flutterPassesDb, flutterIdentityDb).forEach { dbFile ->
+                listOf("", "-wal", "-shm", "-journal").forEach { suffix ->
+                    val f = File(dbFile.absolutePath + suffix)
+                    if (f.exists()) f.delete()
+                }
+            }
+            crypto.purgeLegacyFlutterKeys()
         }
 
         prefs.edit().putBoolean("flutter_migrated_v1", true).apply()
@@ -432,6 +598,11 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
         return list
     }
 
+    private fun sanitizedPassFieldsJson(fields: Map<String, Any?>?): String? {
+        val clean = fields?.filterKeys { !isReservedPassFieldKey(it) }?.takeIf { it.isNotEmpty() } ?: return null
+        return JSONObject(clean).toString()
+    }
+
     fun insertPass(pass: PassCard): Long {
         val db = writableDatabase
         val values = ContentValues().apply {
@@ -444,15 +615,17 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
             put("labelColor", pass.labelColor)
             put("barcodeValue", crypto.encryptText(pass.barcodeValue))
             put("barcodeFormat", pass.barcodeFormat)
-            put("barcodeAltText", pass.barcodeAltText)
+            put("barcodeAltText", crypto.encryptText(pass.barcodeAltText))
             put("transitType", pass.transitType)
             put("relevantDate", crypto.encryptText(pass.relevantDate))
             put("frontImagePath", pass.frontImagePath)
             put("backImagePath", pass.backImagePath)
             put("stripImagePath", pass.stripImagePath)
             put("thumbnailImagePath", pass.thumbnailImagePath)
-            val fJson = if (pass.fields != null) JSONObject(pass.fields).toString() else null
-            put("fields", crypto.encryptText(fJson))
+            put("pdfPath", pass.pdfPath)
+            put("logoImagePath", pass.logoImagePath)
+            put("isRedeemed", if (pass.isRedeemed) 1 else 0)
+            put("fields", crypto.encryptText(sanitizedPassFieldsJson(pass.fields)))
             put("note", crypto.encryptText(pass.note))
             put("orderIndex", pass.orderIndex)
         }
@@ -466,7 +639,7 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
                 db,
                 "passes",
                 it,
-                arrayOf("frontImagePath", "backImagePath", "stripImagePath", "thumbnailImagePath")
+                arrayOf("frontImagePath", "backImagePath", "stripImagePath", "thumbnailImagePath", "pdfPath", "logoImagePath")
             )
         } ?: emptyList()
         val values = ContentValues().apply {
@@ -479,21 +652,30 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
             put("labelColor", pass.labelColor)
             put("barcodeValue", crypto.encryptText(pass.barcodeValue))
             put("barcodeFormat", pass.barcodeFormat)
-            put("barcodeAltText", pass.barcodeAltText)
+            put("barcodeAltText", crypto.encryptText(pass.barcodeAltText))
             put("transitType", pass.transitType)
             put("relevantDate", crypto.encryptText(pass.relevantDate))
             put("frontImagePath", pass.frontImagePath)
             put("backImagePath", pass.backImagePath)
             put("stripImagePath", pass.stripImagePath)
             put("thumbnailImagePath", pass.thumbnailImagePath)
-            val fJson = if (pass.fields != null) JSONObject(pass.fields).toString() else null
-            put("fields", crypto.encryptText(fJson))
+            put("pdfPath", pass.pdfPath)
+            put("logoImagePath", pass.logoImagePath)
+            put("isRedeemed", if (pass.isRedeemed) 1 else 0)
+            put("fields", crypto.encryptText(sanitizedPassFieldsJson(pass.fields)))
             put("note", crypto.encryptText(pass.note))
             put("orderIndex", pass.orderIndex)
         }
         val rows = db.update("passes", values, "id = ?", arrayOf(pass.id.toString()))
         if (rows > 0) {
-            val kept = setOfNotNull(pass.frontImagePath, pass.backImagePath, pass.stripImagePath, pass.thumbnailImagePath)
+            val kept = setOfNotNull(
+                pass.frontImagePath,
+                pass.backImagePath,
+                pass.stripImagePath,
+                pass.thumbnailImagePath,
+                pass.pdfPath,
+                pass.logoImagePath
+            )
             deleteFiles(oldPaths.filter { it != null && it !in kept })
         }
         return rows
@@ -505,7 +687,7 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
             db,
             "passes",
             id,
-            arrayOf("frontImagePath", "backImagePath", "stripImagePath", "thumbnailImagePath")
+            arrayOf("frontImagePath", "backImagePath", "stripImagePath", "thumbnailImagePath", "pdfPath", "logoImagePath")
         )
         val rows = db.delete("passes", "id = ?", arrayOf(id.toString()))
         if (rows > 0) {
@@ -535,10 +717,16 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
             val backIdx = cursor.getColumnIndexOrThrow("backImagePath")
             val stripIdx = cursor.getColumnIndexOrThrow("stripImagePath")
             val thumbIdx = cursor.getColumnIndexOrThrow("thumbnailImagePath")
+            val pdfIdx = cursor.getColumnIndex("pdfPath")
+            val logoImgIdx = cursor.getColumnIndex("logoImagePath")
+            val redeemedIdx = cursor.getColumnIndex("isRedeemed")
             val fieldsIdx = cursor.getColumnIndexOrThrow("fields")
             val noteIdx = cursor.getColumnIndex("note")
             val orderIdx = cursor.getColumnIndexOrThrow("orderIndex")
             while (cursor.moveToNext()) {
+                val parsedFields = parseFields(crypto.decryptText(cursor.getString(fieldsIdx)))
+                    ?.filterKeys { !isReservedPassFieldKey(it) }
+                    ?.takeIf { it.isNotEmpty() }
                 list.add(
                     PassCard(
                         id = cursor.getLong(idIdx),
@@ -551,14 +739,17 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
                         labelColor = cursor.getString(labelIdx),
                         barcodeValue = crypto.decryptText(cursor.getString(barcodeValIdx)) ?: "",
                         barcodeFormat = cursor.getString(barcodeFmtIdx),
-                        barcodeAltText = cursor.getString(barcodeAltIdx),
+                        barcodeAltText = crypto.decryptText(cursor.getString(barcodeAltIdx)),
                         transitType = cursor.getString(transitIdx),
                         relevantDate = crypto.decryptText(cursor.getString(relDateIdx)),
                         frontImagePath = cursor.getString(frontIdx),
                         backImagePath = cursor.getString(backIdx),
                         stripImagePath = cursor.getString(stripIdx),
                         thumbnailImagePath = cursor.getString(thumbIdx),
-                        fields = parseFields(crypto.decryptText(cursor.getString(fieldsIdx))),
+                        pdfPath = if (pdfIdx >= 0) cursor.getString(pdfIdx) else null,
+                        logoImagePath = if (logoImgIdx >= 0) cursor.getString(logoImgIdx) else null,
+                        isRedeemed = if (redeemedIdx >= 0) cursor.getInt(redeemedIdx) != 0 else false,
+                        fields = parsedFields,
                         note = if (noteIdx >= 0) crypto.decryptText(cursor.getString(noteIdx)) else null,
                         orderIndex = cursor.getInt(orderIdx)
                     )
@@ -664,7 +855,13 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
         val db = writableDatabase
         val oldPaths = mutableListOf<String?>()
         oldPaths.addAll(queryAllAttachmentPaths(db, "wallets", arrayOf("frontImagePath", "backImagePath", "pdfPath")))
-        oldPaths.addAll(queryAllAttachmentPaths(db, "passes", arrayOf("frontImagePath", "backImagePath", "stripImagePath", "thumbnailImagePath")))
+        oldPaths.addAll(
+            queryAllAttachmentPaths(
+                db,
+                "passes",
+                arrayOf("frontImagePath", "backImagePath", "stripImagePath", "thumbnailImagePath", "pdfPath", "logoImagePath")
+            )
+        )
         oldPaths.addAll(queryAllAttachmentPaths(db, "identities", arrayOf("frontImagePath", "backImagePath", "pdfPath")))
 
         db.beginTransaction()
@@ -691,6 +888,8 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
                 it.backImagePath?.let(::add)
                 it.stripImagePath?.let(::add)
                 it.thumbnailImagePath?.let(::add)
+                it.pdfPath?.let(::add)
+                it.logoImagePath?.let(::add)
             }
             identities.forEach {
                 it.frontImagePath?.let(::add)
@@ -735,10 +934,11 @@ class DatabaseHelper(private val context: Context, private val crypto: CryptoMan
     }
 
     private fun deleteFiles(paths: List<String?>) {
+        val allowedDir = PathSafety.attachmentsDir(context)
         paths.forEach { path ->
-            if (!path.isNullOrEmpty()) {
+            if (PathSafety.isPathWithinDirectory(path, allowedDir)) {
                 try {
-                    val file = File(path)
+                    val file = File(path!!)
                     if (file.exists()) {
                         file.delete()
                     }

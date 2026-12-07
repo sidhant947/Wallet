@@ -1,19 +1,29 @@
 package com.sidhant.wallet.util
 
-import android.util.Base64
 import com.sidhant.wallet.data.PassCard
+import com.sidhant.wallet.data.isReservedPassFieldKey
+import org.bouncycastle.util.encoders.UrlBase64
 import org.json.JSONArray
 import org.json.JSONObject
+import java.net.URI
+import java.nio.charset.StandardCharsets
 
 object GoogleWalletJwtImporter {
+    private const val MAX_INPUT_CHARS = 256 * 1024
+    private const val MAX_FIELDS = 50
+    private const val MAX_FIELD_CHARS = 512
+
+    private val STANDALONE_JWT_REGEX = Regex("""^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$""")
+
     fun import(raw: String): PassCard? {
+        if (raw.length > MAX_INPUT_CHARS) return null
         return try {
             val token = extractJwt(raw) ?: return null
             val parts = token.split('.')
             if (parts.size < 2) return null
 
-            val payloadBytes = Base64.decode(parts[1], Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
-            val root = JSONObject(String(payloadBytes, Charsets.UTF_8))
+            val payloadBytes = decodeBase64Url(parts[1]) ?: return null
+            val root = JSONObject(String(payloadBytes, StandardCharsets.UTF_8))
             val payload = root.optJSONObject("payload") ?: root
 
             val mappings = listOf(
@@ -37,17 +47,32 @@ object GoogleWalletJwtImporter {
         }
     }
 
-    private fun extractJwt(raw: String): String? {
+    internal fun extractJwt(raw: String): String? {
         val trimmed = raw.trim()
-        if (trimmed.contains("pay.google.com/gp/v/save/")) {
-            return trimmed.substringAfter("pay.google.com/gp/v/save/")
-                .substringBefore('?')
-                .substringBefore('#')
-                .trim('/')
-                .takeIf { it.isNotBlank() }
+        if (trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)) {
+            val uri = try { URI(trimmed) } catch (_: Exception) { return null }
+            if (!uri.scheme.equals("https", ignoreCase = true)) return null
+            if (!uri.host.equals("pay.google.com", ignoreCase = true)) return null
+            val path = uri.rawPath ?: return null
+            if (!path.startsWith("/gp/v/save/")) return null
+            val candidate = path.removePrefix("/gp/v/save/").trim('/')
+            return candidate.takeIf { STANDALONE_JWT_REGEX.matches(it) }
         }
-        val jwtMatch = Regex("""eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*""").find(trimmed)
-        return jwtMatch?.value
+        return trimmed.takeIf { STANDALONE_JWT_REGEX.matches(it) }
+    }
+
+    private fun decodeBase64Url(segment: String): ByteArray? {
+        if (segment.isEmpty()) return null
+        return try {
+            val padded = when (segment.length % 4) {
+                2 -> "$segment.."
+                3 -> "$segment."
+                else -> segment
+            }
+            UrlBase64.decode(padded)
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private fun buildPassCard(type: String, obj: JSONObject, cls: JSONObject?): PassCard {
@@ -75,50 +100,50 @@ object GoogleWalletJwtImporter {
             ?: cls?.optString("hexBackgroundColor")?.takeIf { it.isNotBlank() }
 
         val fields = mutableMapOf<String, Any?>()
-        header?.let { fields["header"] = it }
-        subheader?.let { fields["subheader"] = it }
+        header?.let { fields["header"] = it.take(MAX_FIELD_CHARS) }
+        subheader?.let { fields["subheader"] = it.take(MAX_FIELD_CHARS) }
 
-        obj.optString("accountId").takeIf { it.isNotBlank() }?.let { fields["accountId"] = it }
-        obj.optString("accountName").takeIf { it.isNotBlank() }?.let { fields["passengerName"] = it }
+        obj.optString("accountId").takeIf { it.isNotBlank() }?.let { fields["accountId"] = it.take(MAX_FIELD_CHARS) }
+        obj.optString("accountName").takeIf { it.isNotBlank() }?.let { fields["passengerName"] = it.take(MAX_FIELD_CHARS) }
         obj.optJSONObject("loyaltyPoints")?.optJSONObject("balance")?.let { bal ->
             val pts = bal.opt("int")?.toString() ?: bal.opt("double")?.toString() ?: bal.optString("string")
-            if (!pts.isNullOrBlank()) fields["points"] = pts
+            if (!pts.isNullOrBlank()) fields["points"] = pts.take(MAX_FIELD_CHARS)
         }
-        obj.optString("cardNumber").takeIf { it.isNotBlank() }?.let { fields["cardNumber"] = it }
-        obj.optString("pin").takeIf { it.isNotBlank() }?.let { fields["pin"] = it }
+        obj.optString("cardNumber").takeIf { it.isNotBlank() }?.let { fields["cardNumber"] = it.take(MAX_FIELD_CHARS) }
+        obj.optString("pin").takeIf { it.isNotBlank() }?.let { fields["pin"] = it.take(MAX_FIELD_CHARS) }
         obj.optJSONObject("balance")?.let { bal ->
             val micros = bal.optLong("micros", -1L)
             if (micros >= 0) fields["balance"] = String.format("%.2f", micros / 1_000_000.0)
-            bal.optString("currencyCode").takeIf { it.isNotBlank() }?.let { fields["currencyCode"] = it }
+            bal.optString("currencyCode").takeIf { it.isNotBlank() }?.let { fields["currencyCode"] = it.take(MAX_FIELD_CHARS) }
         }
         obj.optJSONObject("seatInfo")?.let { seat ->
-            localized(seat.optJSONObject("seat"))?.let { fields["seat"] = it }
-            localized(seat.optJSONObject("row"))?.let { fields["row"] = it }
-            localized(seat.optJSONObject("section"))?.let { fields["section"] = it }
-            localized(seat.optJSONObject("gate"))?.let { fields["gate"] = it }
+            localized(seat.optJSONObject("seat"))?.let { fields["seat"] = it.take(MAX_FIELD_CHARS) }
+            localized(seat.optJSONObject("row"))?.let { fields["row"] = it.take(MAX_FIELD_CHARS) }
+            localized(seat.optJSONObject("section"))?.let { fields["section"] = it.take(MAX_FIELD_CHARS) }
+            localized(seat.optJSONObject("gate"))?.let { fields["gate"] = it.take(MAX_FIELD_CHARS) }
         }
-        obj.optString("passengerName").takeIf { it.isNotBlank() }?.let { fields["passengerName"] = it }
+        obj.optString("passengerName").takeIf { it.isNotBlank() }?.let { fields["passengerName"] = it.take(MAX_FIELD_CHARS) }
         obj.optJSONObject("boardingAndSeatingInfo")?.let { b ->
-            b.optString("seatNumber").takeIf { it.isNotBlank() }?.let { fields["seat"] = it }
-            b.optString("boardingGroup").takeIf { it.isNotBlank() }?.let { fields["boardingGroup"] = it }
+            b.optString("seatNumber").takeIf { it.isNotBlank() }?.let { fields["seat"] = it.take(MAX_FIELD_CHARS) }
+            b.optString("boardingGroup").takeIf { it.isNotBlank() }?.let { fields["boardingGroup"] = it.take(MAX_FIELD_CHARS) }
         }
-        cls?.optJSONObject("origin")?.optString("airportIataCode")?.takeIf { it.isNotBlank() }?.let { fields["origin"] = it }
-        cls?.optJSONObject("destination")?.optString("airportIataCode")?.takeIf { it.isNotBlank() }?.let { fields["destination"] = it }
+        cls?.optJSONObject("origin")?.optString("airportIataCode")?.takeIf { it.isNotBlank() }?.let { fields["origin"] = it.take(MAX_FIELD_CHARS) }
+        cls?.optJSONObject("destination")?.optString("airportIataCode")?.takeIf { it.isNotBlank() }?.let { fields["destination"] = it.take(MAX_FIELD_CHARS) }
         cls?.optJSONObject("flightHeader")?.let { fh ->
-            fh.optString("flightNumber").takeIf { it.isNotBlank() }?.let { fields["flightNumber"] = it }
-            fh.optJSONObject("carrier")?.optString("carrierIataCode")?.takeIf { it.isNotBlank() }?.let { fields["carrierCode"] = it }
+            fh.optString("flightNumber").takeIf { it.isNotBlank() }?.let { fields["flightNumber"] = it.take(MAX_FIELD_CHARS) }
+            fh.optJSONObject("carrier")?.optString("carrierIataCode")?.takeIf { it.isNotBlank() }?.let { fields["carrierCode"] = it.take(MAX_FIELD_CHARS) }
         }
         extractTextModules(obj.optJSONArray("textModulesData"), fields)
 
         return PassCard(
             type = type,
-            organizationName = orgName,
-            description = subheader,
-            logoText = header,
-            backgroundColor = bgColor,
-            barcodeValue = barcodeValue,
+            organizationName = orgName.take(MAX_FIELD_CHARS),
+            description = subheader?.take(MAX_FIELD_CHARS),
+            logoText = header?.take(MAX_FIELD_CHARS),
+            backgroundColor = bgColor?.take(32),
+            barcodeValue = barcodeValue.take(4096),
             barcodeFormat = barcodeFormat,
-            barcodeAltText = barcodeAltText,
+            barcodeAltText = barcodeAltText?.take(MAX_FIELD_CHARS),
             fields = fields.takeIf { it.isNotEmpty() }
         )
     }
@@ -126,12 +151,15 @@ object GoogleWalletJwtImporter {
     private fun extractTextModules(array: JSONArray?, target: MutableMap<String, Any?>) {
         if (array == null) return
         for (i in 0 until array.length()) {
+            if (target.size >= MAX_FIELDS) break
             val item = array.optJSONObject(i) ?: continue
             val header = item.optString("header").takeIf { it.isNotBlank() }
                 ?: item.optString("id").takeIf { it.isNotBlank() }
                 ?: continue
-            val body = item.optString("body").takeIf { it.isNotBlank() } ?: continue
-            target[header] = body
+            val cleanKey = header.take(MAX_FIELD_CHARS)
+            if (isReservedPassFieldKey(cleanKey)) continue
+            val body = item.optString("body").takeIf { it.isNotBlank() }?.take(MAX_FIELD_CHARS) ?: continue
+            target[cleanKey] = body
         }
     }
 

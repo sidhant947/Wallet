@@ -1,7 +1,6 @@
 package com.sidhant.wallet.util
 
 import android.content.Context
-import android.util.Base64
 import com.sidhant.wallet.crypto.CryptoManager
 import com.sidhant.wallet.data.DatabaseHelper
 import com.sidhant.wallet.data.IdentityCard
@@ -13,26 +12,36 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.charset.StandardCharsets
-import java.security.SecureRandom
 import java.text.SimpleDateFormat
+import java.util.Arrays
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 import java.util.zip.ZipEntry
-import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
-import javax.crypto.Cipher
-import javax.crypto.spec.GCMParameterSpec
-import javax.crypto.spec.IvParameterSpec
-import javax.crypto.spec.SecretKeySpec
 
 class BackupManager(
     private val context: Context,
     private val dbHelper: DatabaseHelper,
     private val crypto: CryptoManager
 ) {
-    private val secureRandom = SecureRandom()
+    sealed class RestoreResult {
+        data object Success : RestoreResult()
+        data object WrongPasswordOrCorrupted : RestoreResult()
+        data object LegacyUnauthenticatedNeedsConfirmation : RestoreResult()
+        data object TooLargeOrMalformed : RestoreResult()
+    }
 
     fun createBackup(password: String): ByteArray {
+        val chars = password.toCharArray()
+        return try {
+            createBackup(chars)
+        } finally {
+            Arrays.fill(chars, '\u0000')
+        }
+    }
+
+    fun createBackup(password: CharArray): ByteArray {
         val wallets = dbHelper.getAllWallets()
         val passes = dbHelper.getAllPasses()
         val identities = dbHelper.getAllIdentities()
@@ -43,8 +52,9 @@ class BackupManager(
         fun registerAttachment(path: String?): String? {
             if (path.isNullOrEmpty()) return path
             attachmentsMap[path]?.let { return it }
+            if (!PathSafety.isAllowedAttachmentFile(context, path, allowLegacyFlutter = true)) return null
             val file = File(path)
-            if (!file.exists()) return path
+            if (!file.exists()) return null
             var candidate = file.name
             var suffix = 1
             while (!usedNames.add(candidate)) {
@@ -57,7 +67,7 @@ class BackupManager(
         }
 
         val rootJson = JSONObject().apply {
-            put("version", "4.0")
+            put("version", "4.1")
             put("timestamp", SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).format(Date()))
 
             val walletsArr = JSONArray()
@@ -77,7 +87,9 @@ class BackupManager(
                     frontImagePath = registerAttachment(p.frontImagePath),
                     backImagePath = registerAttachment(p.backImagePath),
                     stripImagePath = registerAttachment(p.stripImagePath),
-                    thumbnailImagePath = registerAttachment(p.thumbnailImagePath)
+                    thumbnailImagePath = registerAttachment(p.thumbnailImagePath),
+                    pdfPath = registerAttachment(p.pdfPath),
+                    logoImagePath = registerAttachment(p.logoImagePath)
                 )
                 passesArr.put(mapped.toJsonObject())
             }
@@ -113,103 +125,88 @@ class BackupManager(
 
             for ((absPath, zipPath) in attachmentsMap) {
                 val plainBytes = crypto.decryptFileToBytes(absPath) ?: continue
-                zos.putNextEntry(ZipEntry(zipPath))
-                zos.write(plainBytes)
-                zos.closeEntry()
+                try {
+                    zos.putNextEntry(ZipEntry(zipPath))
+                    zos.write(plainBytes)
+                    zos.closeEntry()
+                } finally {
+                    Arrays.fill(plainBytes, 0.toByte())
+                }
             }
         }
         val unencryptedZip = zipStream.toByteArray()
-
-        val salt = ByteArray(16)
-        secureRandom.nextBytes(salt)
-        val keyBytes = crypto.deriveKeyArgon2id(password, salt)
-        val key = SecretKeySpec(keyBytes, "AES")
-
-        val iv = ByteArray(12)
-        secureRandom.nextBytes(iv)
-
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.ENCRYPT_MODE, key, GCMParameterSpec(128, iv))
-        val ciphertext = cipher.doFinal(unencryptedZip)
-
-        val saltB64 = Base64.encodeToString(salt, Base64.NO_WRAP)
-        val ivB64 = Base64.encodeToString(iv, Base64.NO_WRAP)
-        val cipherB64 = Base64.encodeToString(ciphertext, Base64.NO_WRAP)
-
-        return "argon2:$saltB64:$ivB64:$cipherB64".toByteArray(StandardCharsets.UTF_8)
+        return try {
+            BackupCrypto.encryptV2(unencryptedZip, password)
+        } finally {
+            Arrays.fill(unencryptedZip, 0.toByte())
+        }
     }
 
-    fun restoreBackup(encryptedData: ByteArray, password: String): Boolean {
+    fun restoreBackup(
+        encryptedData: ByteArray,
+        password: String,
+        allowLegacyUnauthenticated: Boolean = false
+    ): RestoreResult {
+        val chars = password.toCharArray()
         return try {
-            val content = String(encryptedData, StandardCharsets.UTF_8)
-            val zipBytes: ByteArray
+            restoreBackup(encryptedData, chars, allowLegacyUnauthenticated)
+        } finally {
+            Arrays.fill(chars, '\u0000')
+        }
+    }
 
-            if (content.contains(":")) {
-                val isArgon2 = content.startsWith("argon2:")
-                val payload = if (isArgon2) content.substring(7) else content
-                val parts = payload.split(":")
-                if (parts.size != 3) return false
+    fun restoreBackup(
+        encryptedData: ByteArray,
+        password: CharArray,
+        allowLegacyUnauthenticated: Boolean = false
+    ): RestoreResult {
+        if (encryptedData.size.toLong() > ZipSafety.MAX_BACKUP_FILE_BYTES) {
+            return RestoreResult.TooLargeOrMalformed
+        }
 
-                val salt = Base64.decode(parts[0], Base64.NO_WRAP)
-                val iv = Base64.decode(parts[1], Base64.NO_WRAP)
-                val ciphertext = Base64.decode(parts[2], Base64.NO_WRAP)
+        val outcome = BackupCrypto.decrypt(encryptedData, password, allowLegacyUnauthenticated)
+        val zipBytes = when (outcome) {
+            is BackupCrypto.DecryptOutcome.Success -> outcome.plaintext
+            BackupCrypto.DecryptOutcome.LegacyUnauthenticatedRequired -> return RestoreResult.LegacyUnauthenticatedNeedsConfirmation
+            BackupCrypto.DecryptOutcome.Failed -> return RestoreResult.WrongPasswordOrCorrupted
+        }
 
-                val keyBytes = if (isArgon2) {
-                    crypto.deriveKeyArgon2id(password, salt)
-                } else {
-                    crypto.deriveKeyPBKDF2(password, salt)
-                }
-                val key = SecretKeySpec(keyBytes, "AES")
-
-                if (iv.size == 12) {
-                    val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-                    cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, iv))
-                    zipBytes = cipher.doFinal(ciphertext)
-                } else {
-                    val cipher = Cipher.getInstance("AES/CBC/PKCS7Padding")
-                    cipher.init(Cipher.DECRYPT_MODE, key, IvParameterSpec(iv))
-                    zipBytes = cipher.doFinal(ciphertext)
-                }
-            } else {
-                return false
+        val createdFiles = mutableListOf<File>()
+        try {
+            val entries = ZipSafety.readZipEntriesBounded(
+                input = ByteArrayInputStream(zipBytes),
+                maxEntries = ZipSafety.MAX_BACKUP_ENTRIES,
+                maxEntryBytes = ZipSafety.MAX_BACKUP_ENTRY_BYTES,
+                maxTotalBytes = ZipSafety.MAX_BACKUP_TOTAL_BYTES
+            ) { name ->
+                name == "data.json" || name.startsWith("attachments/")
             }
 
-            var jsonString: String? = null
-            val attachmentBlobs = mutableMapOf<String, ByteArray>()
-            ZipInputStream(ByteArrayInputStream(zipBytes)).use { zis ->
-                var entry: ZipEntry? = zis.nextEntry
-                while (entry != null) {
-                    if (entry.name == "data.json") {
-                        val out = ByteArrayOutputStream()
-                        zis.copyTo(out)
-                        jsonString = out.toString(StandardCharsets.UTF_8.name())
-                    } else if (!entry.isDirectory && entry.name.startsWith("attachments/")) {
-                        val safeName = File(entry.name).name
-                        if (safeName.isNotEmpty() && safeName != "." && safeName != "..") {
-                            val out = ByteArrayOutputStream()
-                            zis.copyTo(out)
-                            attachmentBlobs["attachments/$safeName"] = out.toByteArray()
-                        }
-                    }
-                    entry = zis.nextEntry
-                }
-            }
+            val jsonBytes = entries["data.json"] ?: return RestoreResult.TooLargeOrMalformed
+            val root = JSONObject(String(jsonBytes, StandardCharsets.UTF_8))
 
-            if (jsonString == null) return false
-            val root = JSONObject(jsonString!!)
-
-            val attachmentsDir = File(context.filesDir, "attachments").apply { mkdirs() }
+            val attachmentsDir = PathSafety.attachmentsDir(context).apply { mkdirs() }
             val restoredPaths = mutableMapOf<String, String>()
-            for ((zipPath, plainBytes) in attachmentBlobs) {
-                val safeName = File(zipPath).name
-                val targetFile = File(attachmentsDir, safeName)
-                targetFile.writeBytes(crypto.encryptBytes(plainBytes))
-                restoredPaths[zipPath] = targetFile.absolutePath
+
+            for ((entryName, plainBytes) in entries) {
+                if (entryName == "data.json" || !entryName.startsWith("attachments/")) continue
+                val safeName = File(entryName).name
+                if (safeName.isEmpty() || safeName == "." || safeName == "..") continue
+                val canonicalKey = "attachments/$safeName"
+                val freshFile = File(attachmentsDir, "att_${System.currentTimeMillis()}_${UUID.randomUUID().toString().take(8)}")
+                try {
+                    freshFile.writeBytes(crypto.encryptBytes(plainBytes))
+                    createdFiles.add(freshFile)
+                    restoredPaths[canonicalKey] = freshFile.absolutePath
+                } finally {
+                    Arrays.fill(plainBytes, 0.toByte())
+                }
             }
 
+            // Strict allowlist: never trust raw absolute paths from backup JSON.
             fun resolvePath(path: String?): String? {
-                if (path.isNullOrEmpty()) return path
-                return restoredPaths[path] ?: path
+                if (path.isNullOrEmpty()) return null
+                return restoredPaths[path]
             }
 
             val wallets = mutableListOf<WalletCard>()
@@ -237,7 +234,9 @@ class BackupManager(
                             frontImagePath = resolvePath(p.frontImagePath),
                             backImagePath = resolvePath(p.backImagePath),
                             stripImagePath = resolvePath(p.stripImagePath),
-                            thumbnailImagePath = resolvePath(p.thumbnailImagePath)
+                            thumbnailImagePath = resolvePath(p.thumbnailImagePath),
+                            pdfPath = resolvePath(p.pdfPath),
+                            logoImagePath = resolvePath(p.logoImagePath)
                         )
                     )
                 }
@@ -259,9 +258,15 @@ class BackupManager(
             }
 
             dbHelper.replaceAllData(wallets, passes, identities)
-            true
+            return RestoreResult.Success
+        } catch (_: SizeLimitExceededException) {
+            createdFiles.forEach { runCatching { it.delete() } }
+            return RestoreResult.TooLargeOrMalformed
         } catch (_: Exception) {
-            false
+            createdFiles.forEach { runCatching { it.delete() } }
+            return RestoreResult.TooLargeOrMalformed
+        } finally {
+            Arrays.fill(zipBytes, 0.toByte())
         }
     }
 }

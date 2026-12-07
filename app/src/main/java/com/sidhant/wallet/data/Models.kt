@@ -96,6 +96,11 @@ data class WalletCard(
     }
 }
 
+/** Keys that hold internal state and must never be taken from untrusted `fields` input. */
+val RESERVED_PASS_FIELD_KEYS: Set<String> = setOf("pdfpath", "logoimagepath", "isredeemed")
+
+fun isReservedPassFieldKey(key: String): Boolean = key.trim().lowercase() in RESERVED_PASS_FIELD_KEYS
+
 data class PassCard(
     val id: Long? = null,
     val type: String = "generic",
@@ -114,6 +119,9 @@ data class PassCard(
     val backImagePath: String? = null,
     val stripImagePath: String? = null,
     val thumbnailImagePath: String? = null,
+    val pdfPath: String? = null,
+    val logoImagePath: String? = null,
+    val isRedeemed: Boolean = false,
     val fields: Map<String, Any?>? = null,
     val note: String? = null,
     val orderIndex: Int = 0
@@ -137,9 +145,12 @@ data class PassCard(
         json.put("backImagePath", backImagePath ?: JSONObject.NULL)
         json.put("stripImagePath", stripImagePath ?: JSONObject.NULL)
         json.put("thumbnailImagePath", thumbnailImagePath ?: JSONObject.NULL)
+        json.put("pdfPath", pdfPath ?: JSONObject.NULL)
+        json.put("logoImagePath", logoImagePath ?: JSONObject.NULL)
+        json.put("isRedeemed", isRedeemed)
         if (fields != null) {
             val fJson = JSONObject()
-            fields.forEach { (k, v) -> fJson.put(k, v ?: JSONObject.NULL) }
+            fields.forEach { (k, v) -> if (!isReservedPassFieldKey(k)) fJson.put(k, v ?: JSONObject.NULL) }
             json.put("fields", fJson.toString())
         } else {
             json.put("fields", JSONObject.NULL)
@@ -161,6 +172,12 @@ data class PassCard(
                 } else null
             } else null
 
+            // Backups created before v2.0.2 stored internal state inside `fields`; lift it out.
+            val legacyPdf = fieldsMap?.get("pdfPath") as? String
+            val legacyLogo = fieldsMap?.get("logoImagePath") as? String
+            val legacyRedeemed = fieldsMap?.get("isRedeemed") as? Boolean
+            val cleanFields = fieldsMap?.filterKeys { !isReservedPassFieldKey(it) }?.takeIf { it.isNotEmpty() }
+
             return PassCard(
                 id = if (json.has("id") && !json.isNull("id")) json.optLong("id") else null,
                 type = json.optString("type", "generic"),
@@ -179,7 +196,10 @@ data class PassCard(
                 backImagePath = if (json.isNull("backImagePath")) null else json.optString("backImagePath"),
                 stripImagePath = if (json.isNull("stripImagePath")) null else json.optString("stripImagePath"),
                 thumbnailImagePath = if (json.isNull("thumbnailImagePath")) null else json.optString("thumbnailImagePath"),
-                fields = fieldsMap,
+                pdfPath = if (!json.has("pdfPath") || json.isNull("pdfPath")) legacyPdf else json.optString("pdfPath"),
+                logoImagePath = if (!json.has("logoImagePath") || json.isNull("logoImagePath")) legacyLogo else json.optString("logoImagePath"),
+                isRedeemed = if (json.has("isRedeemed")) json.optBoolean("isRedeemed", false) else (legacyRedeemed ?: false),
+                fields = cleanFields,
                 note = if (json.isNull("note")) null else json.optString("note"),
                 orderIndex = json.optInt("orderIndex", 0)
             )
