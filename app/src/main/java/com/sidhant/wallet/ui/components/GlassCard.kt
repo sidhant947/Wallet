@@ -198,7 +198,7 @@ private fun CardFrontContent(card: WalletCard, maskNumber: Boolean, inkColor: Co
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = if (groups.size > 1) Arrangement.SpaceBetween else Arrangement.Start,
+            horizontalArrangement = if (groups.size >= 4) Arrangement.SpaceBetween else Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             for (group in groups) {
@@ -254,6 +254,7 @@ fun NetworkLogo(network: String?, size: Int = 28, tint: Color = Color.White.copy
         "rupay" -> R.drawable.rupay
         "amex", "american express" -> R.drawable.amex
         "discover" -> R.drawable.discover
+        "unionpay", "union pay" -> R.drawable.unionpay
         else -> null
     }
 

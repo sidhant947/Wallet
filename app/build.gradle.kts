@@ -22,8 +22,8 @@ android {
         applicationId = "com.sidhant.wallet"
         minSdk = 24
         targetSdk = 37
-        versionCode = 4700
-        versionName = "2.0.1"
+        versionCode = 4800
+        versionName = "2.0.2"
     }
 
     dependenciesInfo {

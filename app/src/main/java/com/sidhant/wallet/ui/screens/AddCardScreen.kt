@@ -524,7 +524,7 @@ private fun AddWalletForm(
         pdfName = name ?: "Card Document.pdf"
     }
 
-    val networks = listOf("visa", "mastercard", "rupay", "amex", "discover")
+    val networks = listOf("visa", "mastercard", "rupay", "amex", "discover", "unionpay")
 
     fun detectNetwork(num: String): String? {
         val clean = num.replace(" ", "")
@@ -536,6 +536,7 @@ private fun AddWalletForm(
             clean.startsWith("60") || clean.startsWith("65") || clean.startsWith("81") ||
             clean.startsWith("82") || clean.startsWith("508") -> "rupay"
             clean.startsWith("6011") || clean.startsWith("644") -> "discover"
+            clean.startsWith("62") -> "unionpay"
             else -> null
         }
     }
@@ -543,7 +544,7 @@ private fun AddWalletForm(
     val previewCard = WalletCard(
         id = editWallet?.id,
         name = name.ifEmpty { stringResource(R.string.preview_card_name) },
-        number = number.ifEmpty { "••••••••••••••••" },
+        number = number.padEnd(16, '•'),
         expiry = expiry.ifEmpty { "••••" },
         issuer = issuer.ifEmpty { null },
         network = network,
