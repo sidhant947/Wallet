@@ -3,6 +3,7 @@ package com.sidhant.wallet.ui.components
 import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -48,7 +49,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -71,6 +71,10 @@ import com.sidhant.wallet.data.PassCard
 import com.sidhant.wallet.util.BarcodeUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+private val passBitmapCache = object : LruCache<String, Bitmap>(16 * 1024 * 1024) {
+    override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount
+}
 
 private fun defaultPassBackground(type: String): Color = when (type.lowercase()) {
     "boardingpass" -> Color(0xFF0F3D5E)
@@ -167,38 +171,58 @@ fun PassCardWidget(
     var showFullscreenBarcode by remember { mutableStateOf(false) }
 
     val logoPath = pass.fields?.get("logoImagePath")?.toString()?.takeIf { it.isNotBlank() }
-    var logoBitmap by remember(logoPath, crypto) { mutableStateOf<Bitmap?>(null) }
+    var logoBitmap by remember(logoPath, crypto) {
+        mutableStateOf(logoPath?.let { passBitmapCache.get("logo:$it") })
+    }
 
     LaunchedEffect(logoPath, crypto) {
-        logoBitmap = if (logoPath != null && crypto != null) {
-            withContext(Dispatchers.IO) {
-                try {
-                    crypto.decryptFileToBytes(logoPath)?.let { bytes ->
-                        BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+        if (logoPath != null && crypto != null) {
+            val key = "logo:$logoPath"
+            val cached = passBitmapCache.get(key)
+            if (cached != null) {
+                logoBitmap = cached
+            } else {
+                logoBitmap = withContext(Dispatchers.IO) {
+                    try {
+                        crypto.decryptFileToBytes(logoPath)?.let { bytes ->
+                            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.also { bmp ->
+                                passBitmapCache.put(key, bmp)
+                            }
+                        }
+                    } catch (_: Exception) {
+                        null
                     }
-                } catch (_: Exception) {
-                    null
                 }
             }
         } else {
-            null
+            logoBitmap = null
         }
     }
 
+    val barcodeW = if (isSquareBarcode) 320 else 480
+    val barcodeH = if (isSquareBarcode) 320 else 180
+    val barcodeCacheKey = "bc:${pass.barcodeFormat}:${pass.barcodeValue}:${barcodeW}x${barcodeH}"
     LaunchedEffect(showBarcode, pass.barcodeValue, pass.barcodeFormat) {
-        barcodeBitmap = if (showBarcode) {
-            withContext(Dispatchers.Default) {
-                BarcodeUtils.generateBarcodeBitmap(
-                    content = pass.barcodeValue,
-                    formatName = pass.barcodeFormat,
-                    width = if (isSquareBarcode) 800 else 960,
-                    height = if (isSquareBarcode) 800 else 360,
-                    foregroundColor = android.graphics.Color.BLACK,
-                    backgroundColor = android.graphics.Color.WHITE
-                )
+        if (showBarcode) {
+            val cached = passBitmapCache.get(barcodeCacheKey)
+            if (cached != null) {
+                barcodeBitmap = cached
+            } else {
+                barcodeBitmap = withContext(Dispatchers.Default) {
+                    BarcodeUtils.generateBarcodeBitmap(
+                        content = pass.barcodeValue,
+                        formatName = pass.barcodeFormat,
+                        width = barcodeW,
+                        height = barcodeH,
+                        foregroundColor = android.graphics.Color.BLACK,
+                        backgroundColor = android.graphics.Color.WHITE
+                    )?.also { bmp ->
+                        passBitmapCache.put(barcodeCacheKey, bmp)
+                    }
+                }
             }
         } else {
-            null
+            barcodeBitmap = null
         }
     }
 
@@ -217,14 +241,7 @@ fun PassCardWidget(
 
     Box(
         modifier = modifier
-            .pressScale()
             .fillMaxWidth()
-            .shadow(
-                elevation = 10.dp,
-                shape = shape,
-                ambientColor = style.baseColor.copy(alpha = 0.28f),
-                spotColor = style.baseColor.copy(alpha = 0.34f)
-            )
             .clip(shape)
             .background(style.gradient)
             .border(1.dp, style.borderColor, shape)
@@ -319,10 +336,10 @@ fun PassCardWidget(
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     metadata.forEachIndexed { index, (label, value) ->
-                        val alignment = if (metadata.size > 1 && index == metadata.lastIndex) {
-                            Alignment.End
-                        } else {
-                            Alignment.Start
+                        val alignment = when {
+                            metadata.size == 3 && index == 1 -> Alignment.CenterHorizontally
+                            metadata.size > 1 && index == metadata.lastIndex -> Alignment.End
+                            else -> Alignment.Start
                         }
                         PassFieldItem(
                             label = label,

@@ -1,7 +1,9 @@
 package com.sidhant.wallet.data
 
+import androidx.compose.runtime.Immutable
 import org.json.JSONObject
 
+@Immutable
 data class WalletCard(
     val id: Long? = null,
     val name: String,
@@ -96,6 +98,7 @@ data class WalletCard(
     }
 }
 
+@Immutable
 data class PassCard(
     val id: Long? = null,
     val type: String = "generic",
@@ -187,6 +190,7 @@ data class PassCard(
     }
 }
 
+@Immutable
 data class IdentityCard(
     val id: Long? = null,
     val name: String,

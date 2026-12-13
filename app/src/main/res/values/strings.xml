@@ -89,6 +89,8 @@
     <string name="setting_auth_screen">Authentication Screen</string>
     <string name="setting_auth_subtitle">Require biometrics when app starts</string>
     <string name="setting_default_screen">Default Screen</string>
+    <string name="setting_payment_cards_only">Payment Cards Only</string>
+    <string name="setting_payment_cards_only_subtitle">Hide passes and identity tabs</string>
     <string name="section_appearance">Appearance</string>
     <string name="setting_app_theme">App Theme</string>
     <string name="dialog_choose_theme">Choose Theme</string>
@@ -99,6 +101,8 @@
     <string name="dialog_choose_language">Choose Language</string>
     <string name="setting_system_font">System Default Font</string>
     <string name="setting_system_font_subtitle">Use device font instead of custom font</string>
+    <string name="setting_show_barcode">Show Barcode</string>
+    <string name="setting_show_barcode_subtitle">Display barcode on pass cards</string>
     <string name="section_data_management">Data Management</string>
     <string name="setting_create_backup">Create Backup</string>
     <string name="setting_create_backup_subtitle">Save an encrypted copy of your data</string>
@@ -180,8 +184,12 @@
     <string name="attachment_back_image">Back Image</string>
     <string name="attachment_pdf_attached">PDF Attached</string>
     <string name="attachment_attach_pdf">Attach PDF Document</string>
+    <string name="attachment_image_source_title">Add Image</string>
+    <string name="attachment_take_photo">Take Photo</string>
+    <string name="attachment_choose_gallery">Choose from Gallery</string>
 
     <string name="camera_permission_required">Camera permission required to scan</string>
+    <string name="camera_permission_required_photo">Camera permission required to take a photo</string>
 
     <string name="preview_card_name">CARD NAME</string>
     <string name="preview_organization_name">ORGANIZATION NAME</string>

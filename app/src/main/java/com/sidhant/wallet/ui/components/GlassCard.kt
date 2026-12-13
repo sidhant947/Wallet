@@ -1,19 +1,10 @@
 package com.sidhant.wallet.ui.components
 
-import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,29 +24,17 @@ import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.ImageShader
-import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.graphics.TileMode
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
@@ -65,48 +44,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sidhant.wallet.R
 import com.sidhant.wallet.data.WalletCard
-
-@OptIn(ExperimentalSharedTransitionApi::class)
-val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
-val LocalAnimatedVisibilityScope = compositionLocalOf<AnimatedVisibilityScope?> { null }
-
-@OptIn(ExperimentalSharedTransitionApi::class)
-fun Modifier.sharedCardElement(key: Any?): Modifier = composed {
-    val sharedScope = LocalSharedTransitionScope.current
-    val animScope = LocalAnimatedVisibilityScope.current
-    if (key != null && sharedScope != null && animScope != null) {
-        with(sharedScope) {
-            this@composed.sharedElement(
-                rememberSharedContentState(key = key),
-                animatedVisibilityScope = animScope
-            )
-        }
-    } else {
-        this
-    }
-}
-
-fun Modifier.pressScale(targetScale: Float = 0.97f): Modifier = composed {
-    var pressed by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) targetScale else 1f,
-        animationSpec = spring(stiffness = Spring.StiffnessMedium),
-        label = "pressScale"
-    )
-    this
-        .graphicsLayer {
-            scaleX = scale
-            scaleY = scale
-        }
-        .pointerInput(Unit) {
-            awaitEachGesture {
-                awaitFirstDown(requireUnconsumed = false)
-                pressed = true
-                waitForUpOrCancellation()
-                pressed = false
-            }
-        }
-}
 
 @Composable
 fun GlassCard(
@@ -131,15 +68,8 @@ fun GlassCard(
 
     Box(
         modifier = modifier
-            .pressScale()
             .fillMaxWidth()
             .aspectRatio(1.586f)
-            .shadow(
-                elevation = 12.dp,
-                shape = shape,
-                ambientColor = baseColor.copy(alpha = 0.38f),
-                spotColor = baseColor.copy(alpha = 0.45f)
-            )
             .clip(shape)
             .background(gradient)
             .border(1.dp, rimBorder, shape)
@@ -315,23 +245,6 @@ private fun resolveCardBaseColor(colorCode: String?): Color {
     }
 }
 
-private val cardNoiseBitmap: ImageBitmap by lazy {
-    val size = 64
-    val pixels = IntArray(size * size)
-    var seed = 0x13579BDF
-    for (i in pixels.indices) {
-        seed = seed * 1664525 + 1013904223
-        val v = (seed ushr 24) and 0xFF
-        pixels[i] = android.graphics.Color.argb(255, v, v, v)
-    }
-    android.graphics.Bitmap.createBitmap(pixels, size, size, android.graphics.Bitmap.Config.ARGB_8888)
-        .asImageBitmap()
-}
-
-private val cardNoiseBrush: ShaderBrush by lazy {
-    ShaderBrush(ImageShader(cardNoiseBitmap, TileMode.Repeated, TileMode.Repeated))
-}
-
 private fun shiftCardColor(base: Color, hueDelta: Float, lightDelta: Float): Color {
     val baseInt = android.graphics.Color.rgb(
         (base.red * 255).toInt(),
@@ -397,16 +310,10 @@ fun CardSurfaceBackdrop(
                     start = Offset(0f, size.height * 0.15f),
                     end = Offset(size.width * 0.85f, size.height * 0.75f)
                 )
-                val noiseAlpha = if (isLight) 0.035f else 0.045f
                 onDrawBehind {
                     drawRect(brush = topGlow)
                     drawRect(brush = bottomShade)
                     drawRect(brush = sheen)
-                    drawRect(
-                        brush = cardNoiseBrush,
-                        alpha = noiseAlpha,
-                        blendMode = BlendMode.Overlay
-                    )
                 }
             }
     )

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -57,7 +58,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import com.sidhant.wallet.R
-import com.sidhant.wallet.ui.components.sharedCardElement
 import kotlinx.coroutines.delay
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -161,7 +161,7 @@ fun CardDetailsScreen(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
                                 contentDescription = stringResource(R.string.cd_back),
                                 tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(18.dp).offset(x = 4.dp)
                             )
                         }
                     }
@@ -219,7 +219,6 @@ fun CardDetailsScreen(
             val cardNumberLabel = stringResource(R.string.field_card_number)
             GlassCard(
                 card = card,
-                modifier = Modifier.sharedCardElement(card.id?.let { "wallet-$it" }),
                 maskNumber = !unmaskNumber,
                 onClick = { copyToClipboard(cardNumberLabel, card.number.replace(" ", "")) }
             )

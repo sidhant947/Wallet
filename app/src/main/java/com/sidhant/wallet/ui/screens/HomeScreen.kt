@@ -2,14 +2,7 @@ package com.sidhant.wallet.ui.screens
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -99,7 +92,6 @@ import com.sidhant.wallet.crypto.CryptoManager
 import com.sidhant.wallet.data.IdentityCard
 import com.sidhant.wallet.data.PassCard
 import com.sidhant.wallet.data.WalletCard
-import com.sidhant.wallet.ui.components.sharedCardElement
 import com.sidhant.wallet.ui.components.GlassCard
 import com.sidhant.wallet.ui.components.IdentityCardWidget
 import com.sidhant.wallet.ui.components.PassCardWidget
@@ -136,8 +128,11 @@ fun HomeScreen(
     onReorderPasses: (List<Long>) -> Unit,
     onReorderIdentities: (List<Long>) -> Unit,
     onOpenSettings: () -> Unit,
-    crypto: CryptoManager? = null
+    crypto: CryptoManager? = null,
+    showPassBarcode: Boolean = false,
+    paymentCardsOnly: Boolean = false
 ) {
+    val effectiveTab = if (paymentCardsOnly) 0 else selectedTab
     val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
     var selectedNetworkFilter by remember { mutableStateOf("all") }
@@ -146,6 +141,9 @@ fun HomeScreen(
     var pendingDelete by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
 
     val isDark = MaterialTheme.colorScheme.background == DarkBackground
+    val paymentsListState = rememberLazyListState()
+    val passesListState = rememberLazyListState()
+    val identitiesListState = rememberLazyListState()
     val actionBg = if (isDark) DarkElevatedSurface else LightElevatedSurface
     val actionTint = if (isDark) Color.White else LightTextPrimary
 
@@ -226,7 +224,7 @@ fun HomeScreen(
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { onAddCard(selectedTab) },
+                onClick = { onAddCard(effectiveTab) },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 shape = RoundedCornerShape(16.dp)
@@ -235,69 +233,71 @@ fun HomeScreen(
             }
         },
         bottomBar = {
-            Column {
-                HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = if (isDark) DarkBorder else LightBorder
-                )
-                NavigationBar(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    tonalElevation = 0.dp
-                ) {
-                    NavigationBarItem(
-                        selected = selectedTab == 0,
-                        onClick = { onTabSelected(0) },
-                        icon = {
-                            Icon(
-                                imageVector = if (selectedTab == 0) Icons.Filled.CreditCard else Icons.Outlined.CreditCard,
-                                contentDescription = stringResource(R.string.tab_payments)
-                            )
-                        },
-                        label = { Text(stringResource(R.string.tab_payments)) },
-                        colors = NavigationBarItemDefaults.colors(
-                            indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                        )
+            if (!paymentCardsOnly) {
+                Column {
+                    HorizontalDivider(
+                        thickness = 0.5.dp,
+                        color = if (isDark) DarkBorder else LightBorder
                     )
-                    NavigationBarItem(
-                        selected = selectedTab == 1,
-                        onClick = { onTabSelected(1) },
-                        icon = {
-                            Icon(
-                                imageVector = if (selectedTab == 1) Icons.Filled.ConfirmationNumber else Icons.Outlined.ConfirmationNumber,
-                                contentDescription = stringResource(R.string.tab_passes)
+                    NavigationBar(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        tonalElevation = 0.dp
+                    ) {
+                        NavigationBarItem(
+                            selected = effectiveTab == 0,
+                            onClick = { onTabSelected(0) },
+                            icon = {
+                                Icon(
+                                    imageVector = if (effectiveTab == 0) Icons.Filled.CreditCard else Icons.Outlined.CreditCard,
+                                    contentDescription = stringResource(R.string.tab_payments)
+                                )
+                            },
+                            label = { Text(stringResource(R.string.tab_payments)) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                             )
-                        },
-                        label = { Text(stringResource(R.string.tab_passes)) },
-                        colors = NavigationBarItemDefaults.colors(
-                            indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                         )
-                    )
-                    NavigationBarItem(
-                        selected = selectedTab == 2,
-                        onClick = { onTabSelected(2) },
-                        icon = {
-                            Icon(
-                                imageVector = if (selectedTab == 2) Icons.Filled.Badge else Icons.Outlined.Badge,
-                                contentDescription = stringResource(R.string.tab_identity)
+                        NavigationBarItem(
+                            selected = effectiveTab == 1,
+                            onClick = { onTabSelected(1) },
+                            icon = {
+                                Icon(
+                                    imageVector = if (effectiveTab == 1) Icons.Filled.ConfirmationNumber else Icons.Outlined.ConfirmationNumber,
+                                    contentDescription = stringResource(R.string.tab_passes)
+                                )
+                            },
+                            label = { Text(stringResource(R.string.tab_passes)) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                             )
-                        },
-                        label = { Text(stringResource(R.string.tab_identity)) },
-                        colors = NavigationBarItemDefaults.colors(
-                            indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                         )
-                    )
+                        NavigationBarItem(
+                            selected = effectiveTab == 2,
+                            onClick = { onTabSelected(2) },
+                            icon = {
+                                Icon(
+                                    imageVector = if (effectiveTab == 2) Icons.Filled.Badge else Icons.Outlined.Badge,
+                                    contentDescription = stringResource(R.string.tab_identity)
+                                )
+                            },
+                            label = { Text(stringResource(R.string.tab_identity)) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                            )
+                        )
+                    }
                 }
             }
         }
@@ -307,19 +307,19 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            AnimatedContent(
-                targetState = selectedTab,
-                transitionSpec = {
-                    val dir = if (targetState > initialState) 1 else -1
-                    (slideInHorizontally(tween(220)) { dir * it / 4 } + fadeIn(tween(220))) togetherWith
-                        (slideOutHorizontally(tween(180)) { -dir * it / 4 } + fadeOut(tween(150)))
-                },
-                label = "homeTab"
-            ) { tab ->
-                Column(modifier = Modifier.fillMaxSize()) {
-                    when (tab) {
+            when (effectiveTab) {
                 0 -> {
                     val networks = listOf("all", "visa", "mastercard", "rupay", "amex", "discover", "unionpay")
+                    val availableNetworks = remember(wallets) {
+                        networks.filter { net ->
+                            net == "all" || wallets.any { it.network?.equals(net, ignoreCase = true) == true }
+                        }
+                    }
+                    LaunchedEffect(availableNetworks) {
+                        if (selectedNetworkFilter !in availableNetworks) {
+                            selectedNetworkFilter = "all"
+                        }
+                    }
                     val filteredWallets = remember(wallets, searchQuery, selectedNetworkFilter) {
                         wallets.filter { w ->
                             val matchesQuery = searchQuery.isEmpty() ||
@@ -338,6 +338,7 @@ fun HomeScreen(
                     ReorderableCardList(
                         items = filteredWallets,
                         keyOf = { it.id ?: it.hashCode().toLong() },
+                        listState = paymentsListState,
                         canReorder = searchQuery.isEmpty() && selectedNetworkFilter == "all",
                         onReorder = { reordered ->
                             onReorderWallets(reordered.mapNotNull { it.id })
@@ -356,24 +357,26 @@ fun HomeScreen(
                                         .padding(16.dp)
                                 )
 
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .horizontalScroll(rememberScrollState())
-                                        .padding(horizontal = 16.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    for (net in networks) {
-                                        FilterSegmentChip(
-                                            label = if (net == "all") stringResource(R.string.filter_all) else net.uppercase(),
-                                            isSelected = selectedNetworkFilter == net,
-                                            onClick = { selectedNetworkFilter = net },
-                                            isDark = isDark
-                                        )
+                                if (availableNetworks.size > 1) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .horizontalScroll(rememberScrollState())
+                                            .padding(horizontal = 16.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        for (net in availableNetworks) {
+                                            FilterSegmentChip(
+                                                label = if (net == "all") stringResource(R.string.filter_all) else net.uppercase(),
+                                                isSelected = selectedNetworkFilter == net,
+                                                onClick = { selectedNetworkFilter = net },
+                                                isDark = isDark
+                                            )
+                                        }
                                     }
-                                }
 
-                                Spacer(modifier = Modifier.height(4.dp))
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                }
                             }
                         },
                         emptyContent = {
@@ -394,7 +397,6 @@ fun HomeScreen(
                         ) {
                             GlassCard(
                                 card = card,
-                                modifier = Modifier.sharedCardElement(card.id?.let { "wallet-$it" }),
                                 maskNumber = true,
                                 onClick = { onWalletClick(card) }
                             )
@@ -403,6 +405,23 @@ fun HomeScreen(
                 }
                 1 -> {
                     val passCategories = listOf("all", "storeCard", "giftCard", "coupon", "eventTicket", "boardingPass", "transit", "generic")
+                    val matchesPassCategory: (PassCard, String) -> Boolean = { p, cat ->
+                        cat == "all" ||
+                            p.type.equals(cat, ignoreCase = true) ||
+                            (cat == "storeCard" && p.type.equals("loyaltyCard", ignoreCase = true)) ||
+                            (cat == "coupon" && p.type.equals("offer", ignoreCase = true)) ||
+                            (cat == "transit" && (p.type.equals("transitPass", ignoreCase = true) || p.type.equals("transitTicket", ignoreCase = true)))
+                    }
+                    val availablePassCategories = remember(passes) {
+                        passCategories.filter { cat ->
+                            cat == "all" || passes.any { matchesPassCategory(it, cat) }
+                        }
+                    }
+                    LaunchedEffect(availablePassCategories) {
+                        if (selectedPassFilter !in availablePassCategories) {
+                            selectedPassFilter = "all"
+                        }
+                    }
                     val sortedPasses = remember(passes, searchQuery, selectedPassFilter, isTimelineSort) {
                         val filtered = passes.filter { p ->
                             val matchesQuery = searchQuery.isEmpty() ||
@@ -410,13 +429,7 @@ fun HomeScreen(
                                     p.barcodeValue.contains(searchQuery, ignoreCase = true) ||
                                     (p.description?.contains(searchQuery, ignoreCase = true) == true)
 
-                            val matchesFilter = selectedPassFilter == "all" ||
-                                    p.type.equals(selectedPassFilter, ignoreCase = true) ||
-                                    (selectedPassFilter == "storeCard" && p.type.equals("loyaltyCard", ignoreCase = true)) ||
-                                    (selectedPassFilter == "coupon" && p.type.equals("offer", ignoreCase = true)) ||
-                                    (selectedPassFilter == "transit" && (p.type.equals("transitPass", ignoreCase = true) || p.type.equals("transitTicket", ignoreCase = true)))
-
-                            matchesQuery && matchesFilter
+                            matchesQuery && matchesPassCategory(p, selectedPassFilter)
                         }
 
                         if (isTimelineSort) {
@@ -438,6 +451,7 @@ fun HomeScreen(
                     ReorderableCardList(
                         items = sortedPasses,
                         keyOf = { it.id ?: it.hashCode().toLong() },
+                        listState = passesListState,
                         canReorder = searchQuery.isEmpty() && selectedPassFilter == "all" && !isTimelineSort,
                         onReorder = { reordered ->
                             onReorderPasses(reordered.mapNotNull { it.id })
@@ -489,34 +503,36 @@ fun HomeScreen(
                                     }
                                 }
 
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .horizontalScroll(rememberScrollState())
-                                        .padding(horizontal = 16.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    for (cat in passCategories) {
-                                        val label = when (cat) {
-                                            "all" -> stringResource(R.string.filter_all)
-                                            "storeCard" -> stringResource(R.string.pass_cat_loyalty)
-                                            "giftCard" -> stringResource(R.string.pass_cat_gift_card)
-                                            "coupon" -> stringResource(R.string.pass_cat_offer)
-                                            "eventTicket" -> stringResource(R.string.pass_cat_event_ticket)
-                                            "boardingPass" -> stringResource(R.string.pass_cat_boarding_pass)
-                                            "transit" -> stringResource(R.string.pass_cat_transit)
-                                            else -> stringResource(R.string.pass_cat_generic)
+                                if (availablePassCategories.size > 1) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .horizontalScroll(rememberScrollState())
+                                            .padding(horizontal = 16.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        for (cat in availablePassCategories) {
+                                            val label = when (cat) {
+                                                "all" -> stringResource(R.string.filter_all)
+                                                "storeCard" -> stringResource(R.string.pass_cat_loyalty)
+                                                "giftCard" -> stringResource(R.string.pass_cat_gift_card)
+                                                "coupon" -> stringResource(R.string.pass_cat_offer)
+                                                "eventTicket" -> stringResource(R.string.pass_cat_event_ticket)
+                                                "boardingPass" -> stringResource(R.string.pass_cat_boarding_pass)
+                                                "transit" -> stringResource(R.string.pass_cat_transit)
+                                                else -> stringResource(R.string.pass_cat_generic)
+                                            }
+                                            FilterSegmentChip(
+                                                label = label,
+                                                isSelected = selectedPassFilter == cat,
+                                                onClick = { selectedPassFilter = cat },
+                                                isDark = isDark
+                                            )
                                         }
-                                        FilterSegmentChip(
-                                            label = label,
-                                            isSelected = selectedPassFilter == cat,
-                                            onClick = { selectedPassFilter = cat },
-                                            isDark = isDark
-                                        )
                                     }
-                                }
 
-                                Spacer(modifier = Modifier.height(6.dp))
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                }
                             }
                         },
                         emptyContent = {
@@ -537,7 +553,7 @@ fun HomeScreen(
                         ) {
                             PassCardWidget(
                                 pass = pass,
-                                modifier = Modifier.sharedCardElement(pass.id?.let { "pass-$it" }),
+                                showBarcode = showPassBarcode,
                                 crypto = crypto,
                                 onClick = { onPassClick(pass) }
                             )
@@ -557,6 +573,7 @@ fun HomeScreen(
                     ReorderableCardList(
                         items = filteredIdentities,
                         keyOf = { it.id ?: it.hashCode().toLong() },
+                        listState = identitiesListState,
                         canReorder = searchQuery.isEmpty(),
                         onReorder = { reordered ->
                             onReorderIdentities(reordered.mapNotNull { it.id })
@@ -592,13 +609,10 @@ fun HomeScreen(
                         ) {
                             IdentityCardWidget(
                                 identity = idCard,
-                                modifier = Modifier.sharedCardElement(idCard.id?.let { "identity-$it" }),
                                 onClick = { onIdentityClick(idCard) }
                             )
                         }
                     }
-                }
-            }
                 }
             }
         }
@@ -609,6 +623,7 @@ fun HomeScreen(
 private fun <T> ReorderableCardList(
     items: List<T>,
     keyOf: (T) -> Long,
+    listState: LazyListState = rememberLazyListState(),
     canReorder: Boolean,
     onReorder: (List<T>) -> Unit,
     contentPadding: PaddingValues,
@@ -618,7 +633,6 @@ private fun <T> ReorderableCardList(
     itemContent: @Composable (T) -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
-    val listState: LazyListState = rememberLazyListState()
     var localItems by remember(items) { mutableStateOf(items) }
     var draggingKey by remember { mutableStateOf<Long?>(null) }
     var draggingOffsetY by remember { mutableFloatStateOf(0f) }
@@ -757,11 +771,6 @@ private fun SwipeableCardContainer(
         state = dismissState,
         backgroundContent = {
             val direction = dismissState.dismissDirection
-            val isTriggered = dismissState.targetValue != SwipeToDismissBoxValue.Settled
-            val iconScale by animateFloatAsState(
-                targetValue = if (isTriggered) 1.15f else 0.9f,
-                label = "swipeIconScale"
-            )
 
             when (direction) {
                 SwipeToDismissBoxValue.StartToEnd -> {
@@ -772,8 +781,7 @@ private fun SwipeableCardContainer(
                         contentAlignment = Alignment.CenterStart
                     ) {
                         Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.scale(iconScale)
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
                                 imageVector = Icons.Default.DeleteOutline,
@@ -800,8 +808,7 @@ private fun SwipeableCardContainer(
                         contentAlignment = Alignment.CenterEnd
                     ) {
                         Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.scale(iconScale)
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 text = stringResource(R.string.action_edit),

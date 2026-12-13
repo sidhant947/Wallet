@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -59,14 +58,7 @@ fun IdentityCardWidget(
 
     Box(
         modifier = modifier
-            .pressScale()
             .fillMaxWidth()
-            .shadow(
-                elevation = 12.dp,
-                shape = shape,
-                ambientColor = baseColor.copy(alpha = 0.36f),
-                spotColor = baseColor.copy(alpha = 0.42f)
-            )
             .clip(shape)
             .background(gradient)
             .border(1.dp, rimBorder, shape)

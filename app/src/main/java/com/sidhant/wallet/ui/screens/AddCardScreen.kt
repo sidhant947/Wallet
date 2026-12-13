@@ -1,6 +1,12 @@
 package com.sidhant.wallet.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import java.io.File
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -18,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -28,6 +35,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.filled.AttachFile
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FileOpen
@@ -36,7 +44,9 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -46,6 +56,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -237,7 +248,7 @@ private fun IndividualAddScaffold(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
                                 contentDescription = stringResource(R.string.cd_back),
                                 tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(18.dp).offset(x = 4.dp)
                             )
                         }
                     }
@@ -490,6 +501,114 @@ private fun rememberAttachmentLauncher(
 }
 
 @Composable
+private fun rememberImagePicker(
+    crypto: CryptoManager,
+    onSaved: (path: String) -> Unit
+): () -> Unit {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    var showSourceDialog by remember { mutableStateOf(false) }
+    var pendingCaptureFile by remember { mutableStateOf<File?>(null) }
+    var pendingCaptureUri by remember { mutableStateOf<Uri?>(null) }
+
+    val galleryLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+        onSaved(path)
+    }
+
+    val takePictureLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+        val uri = pendingCaptureUri
+        val file = pendingCaptureFile
+        pendingCaptureUri = null
+        pendingCaptureFile = null
+        if (success && uri != null) {
+            coroutineScope.launch {
+                val path = withContext(Dispatchers.IO) {
+                    try {
+                        AttachmentUtils.saveAttachment(context, uri, crypto)
+                    } finally {
+                        file?.delete()
+                    }
+                }
+                if (path != null) {
+                    onSaved(path)
+                }
+            }
+        } else {
+            file?.delete()
+        }
+    }
+
+    fun launchCamera() {
+        val file = File.createTempFile("capture_", ".jpg", context.cacheDir)
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        pendingCaptureFile = file
+        pendingCaptureUri = uri
+        takePictureLauncher.launch(uri)
+    }
+
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            launchCamera()
+        } else {
+            Toast.makeText(context, context.getString(R.string.camera_permission_required_photo), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    if (showSourceDialog) {
+        AlertDialog(
+            onDismissRequest = { showSourceDialog = false },
+            title = { Text(stringResource(R.string.attachment_image_source_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable {
+                                showSourceDialog = false
+                                if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                                    launchCamera()
+                                } else {
+                                    cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                                }
+                            }
+                            .padding(horizontal = 12.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(imageVector = Icons.Default.CameraAlt, contentDescription = null)
+                        Text(stringResource(R.string.attachment_take_photo))
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable {
+                                showSourceDialog = false
+                                galleryLauncher.launch("image/*")
+                            }
+                            .padding(horizontal = 12.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(imageVector = Icons.Default.Image, contentDescription = null)
+                        Text(stringResource(R.string.attachment_choose_gallery))
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { showSourceDialog = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+
+    return { showSourceDialog = true }
+}
+
+@Composable
 private fun AddWalletForm(
     editWallet: WalletCard? = null,
     crypto: CryptoManager,
@@ -511,11 +630,11 @@ private fun AddWalletForm(
     var pdfPath by remember { mutableStateOf(editWallet?.pdfPath) }
     var pdfName by remember { mutableStateOf(editWallet?.pdfName) }
 
-    val frontLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+    val pickFront = rememberImagePicker(crypto) { path ->
         frontImagePath = path
     }
 
-    val backLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+    val pickBack = rememberImagePicker(crypto) { path ->
         backImagePath = path
     }
 
@@ -533,9 +652,9 @@ private fun AddWalletForm(
             clean.startsWith("51") || clean.startsWith("52") || clean.startsWith("53") ||
             clean.startsWith("54") || clean.startsWith("55") || clean.startsWith("2") -> "mastercard"
             clean.startsWith("34") || clean.startsWith("37") -> "amex"
+            clean.startsWith("6011") || clean.startsWith("644") -> "discover"
             clean.startsWith("60") || clean.startsWith("65") || clean.startsWith("81") ||
             clean.startsWith("82") || clean.startsWith("508") -> "rupay"
-            clean.startsWith("6011") || clean.startsWith("644") -> "discover"
             clean.startsWith("62") -> "unionpay"
             else -> null
         }
@@ -704,8 +823,8 @@ private fun AddWalletForm(
             backImagePath = backImagePath,
             pdfPath = pdfPath,
             pdfName = pdfName,
-            onPickFront = { frontLauncher.launch("image/*") },
-            onPickBack = { backLauncher.launch("image/*") },
+            onPickFront = pickFront,
+            onPickBack = pickBack,
             onPickPdf = { pdfLauncher.launch("application/pdf") },
             onClearFront = { frontImagePath = null },
             onClearBack = { backImagePath = null },
@@ -931,11 +1050,11 @@ private fun AddPassForm(
         return if (map.isNotEmpty()) map else null
     }
 
-    val frontLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+    val pickFront = rememberImagePicker(crypto) { path ->
         frontImagePath = path
     }
 
-    val backLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+    val pickBack = rememberImagePicker(crypto) { path ->
         backImagePath = path
     }
 
@@ -1300,8 +1419,8 @@ private fun AddPassForm(
             backImagePath = backImagePath,
             pdfPath = pdfPath,
             pdfName = "Pass Document.pdf",
-            onPickFront = { frontLauncher.launch("image/*") },
-            onPickBack = { backLauncher.launch("image/*") },
+            onPickFront = pickFront,
+            onPickBack = pickBack,
             onPickPdf = { pdfLauncher.launch("application/pdf") },
             onClearFront = { frontImagePath = null },
             onClearBack = { backImagePath = null },
@@ -1367,11 +1486,11 @@ private fun AddIdentityForm(
     var pdfPath by remember { mutableStateOf(editIdentity?.pdfPath) }
     var pdfName by remember { mutableStateOf(editIdentity?.pdfName) }
 
-    val frontLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+    val pickFront = rememberImagePicker(crypto) { path ->
         frontImagePath = path
     }
 
-    val backLauncher = rememberAttachmentLauncher(crypto) { path, _ ->
+    val pickBack = rememberImagePicker(crypto) { path ->
         backImagePath = path
     }
 
@@ -1460,8 +1579,8 @@ private fun AddIdentityForm(
             backImagePath = backImagePath,
             pdfPath = pdfPath,
             pdfName = pdfName,
-            onPickFront = { frontLauncher.launch("image/*") },
-            onPickBack = { backLauncher.launch("image/*") },
+            onPickFront = pickFront,
+            onPickBack = pickBack,
             onPickPdf = { pdfLauncher.launch("application/pdf") },
             onClearFront = { frontImagePath = null },
             onClearBack = { backImagePath = null },

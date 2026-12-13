@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -32,12 +33,14 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Brightness6
+import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.LocalCafe
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.Shield
@@ -96,6 +99,8 @@ fun SettingsScreen(
     requireBiometric: Boolean,
     themeMode: String,
     useSystemFont: Boolean,
+    showPassBarcode: Boolean,
+    paymentCardsOnly: Boolean,
     languageCode: String,
     defaultHomeTab: Int,
     backupManager: BackupManager,
@@ -103,6 +108,8 @@ fun SettingsScreen(
     onBiometricToggle: (Boolean) -> Unit,
     onThemeChange: (String) -> Unit,
     onSystemFontToggle: (Boolean) -> Unit,
+    onShowPassBarcodeToggle: (Boolean) -> Unit,
+    onPaymentCardsOnlyToggle: (Boolean) -> Unit,
     onLanguageChange: (String) -> Unit,
     onDefaultTabChange: (Int) -> Unit,
     onDataRestored: () -> Unit,
@@ -467,7 +474,7 @@ fun SettingsScreen(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
                                 contentDescription = stringResource(R.string.cd_back),
                                 tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(18.dp).offset(x = 4.dp)
                             )
                         }
                     }
@@ -546,18 +553,36 @@ fun SettingsScreen(
                     thickness = 0.5.dp,
                     color = if (isDark) DarkBorder else LightBorder
                 )
-                val defaultTabLabel = when (defaultHomeTab) {
-                    1 -> stringResource(R.string.tab_passes)
-                    2 -> stringResource(R.string.tab_identity)
-                    else -> stringResource(R.string.tab_cards)
-                }
                 LiquidGlassTile(
-                    icon = Icons.Default.Home,
-                    title = stringResource(R.string.setting_default_screen),
-                    subtitle = defaultTabLabel,
-                    onTap = { showDefaultTabDialog = true },
+                    icon = Icons.Default.CreditCard,
+                    title = stringResource(R.string.setting_payment_cards_only),
+                    subtitle = stringResource(R.string.setting_payment_cards_only_subtitle),
+                    trailing = {
+                        Switch(
+                            checked = paymentCardsOnly,
+                            onCheckedChange = onPaymentCardsOnlyToggle
+                        )
+                    },
                     isDark = isDark
                 )
+                if (!paymentCardsOnly) {
+                    HorizontalDivider(
+                        thickness = 0.5.dp,
+                        color = if (isDark) DarkBorder else LightBorder
+                    )
+                    val defaultTabLabel = when (defaultHomeTab) {
+                        1 -> stringResource(R.string.tab_passes)
+                        2 -> stringResource(R.string.tab_identity)
+                        else -> stringResource(R.string.tab_cards)
+                    }
+                    LiquidGlassTile(
+                        icon = Icons.Default.Home,
+                        title = stringResource(R.string.setting_default_screen),
+                        subtitle = defaultTabLabel,
+                        onTap = { showDefaultTabDialog = true },
+                        isDark = isDark
+                    )
+                }
             }
 
             LiquidGlassSection(
@@ -605,6 +630,22 @@ fun SettingsScreen(
                         Switch(
                             checked = useSystemFont,
                             onCheckedChange = onSystemFontToggle
+                        )
+                    },
+                    isDark = isDark
+                )
+                HorizontalDivider(
+                    thickness = 0.5.dp,
+                    color = if (isDark) DarkBorder else LightBorder
+                )
+                LiquidGlassTile(
+                    icon = Icons.Default.QrCode2,
+                    title = stringResource(R.string.setting_show_barcode),
+                    subtitle = stringResource(R.string.setting_show_barcode_subtitle),
+                    trailing = {
+                        Switch(
+                            checked = showPassBarcode,
+                            onCheckedChange = onShowPassBarcodeToggle
                         )
                     },
                     isDark = isDark

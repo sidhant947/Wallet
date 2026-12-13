@@ -13,14 +13,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -40,7 +36,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,8 +59,6 @@ import com.sidhant.wallet.data.DatabaseHelper
 import com.sidhant.wallet.data.IdentityCard
 import com.sidhant.wallet.data.PassCard
 import com.sidhant.wallet.data.WalletCard
-import com.sidhant.wallet.ui.components.LocalAnimatedVisibilityScope
-import com.sidhant.wallet.ui.components.LocalSharedTransitionScope
 import com.sidhant.wallet.ui.screens.AddIdentityScreen
 import com.sidhant.wallet.ui.screens.AddPassScreen
 import com.sidhant.wallet.ui.screens.AddPaymentScreen
@@ -183,6 +176,8 @@ class MainActivity : FragmentActivity() {
             var biometricEnabled by remember { mutableStateOf(requireBiometric) }
             var defaultHomeTab by remember { mutableIntStateOf(initialDefaultTab) }
             var useSystemFont by remember { mutableStateOf(prefs.getBoolean("use_system_font", false)) }
+            var showPassBarcode by remember { mutableStateOf(prefs.getBoolean("show_pass_barcode", false)) }
+            var paymentCardsOnly by remember { mutableStateOf(prefs.getBoolean("payment_cards_only", false)) }
 
             val lifecycleOwner = LocalLifecycleOwner.current
             DisposableEffect(lifecycleOwner) {
@@ -265,6 +260,8 @@ class MainActivity : FragmentActivity() {
                                     requireBiometric = biometricEnabled,
                                     themeMode = themeMode,
                                     useSystemFont = useSystemFont,
+                                    showPassBarcode = showPassBarcode,
+                                    paymentCardsOnly = paymentCardsOnly,
                                     languageCode = languageCode,
                                     defaultHomeTab = defaultHomeTab,
                                     initialOpenSettings = reopenSettings,
@@ -296,6 +293,14 @@ class MainActivity : FragmentActivity() {
                                     onSystemFontToggle = { enabled ->
                                         useSystemFont = enabled
                                         prefs.edit().putBoolean("use_system_font", enabled).apply()
+                                    },
+                                    onShowPassBarcodeToggle = { enabled ->
+                                        showPassBarcode = enabled
+                                        prefs.edit().putBoolean("show_pass_barcode", enabled).apply()
+                                    },
+                                    onPaymentCardsOnlyToggle = { enabled ->
+                                        paymentCardsOnly = enabled
+                                        prefs.edit().putBoolean("payment_cards_only", enabled).apply()
                                     }
                                 )
                             }
@@ -362,7 +367,6 @@ fun BiometricLockScreen(onAuthenticate: () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun MainAppContent(
     dbHelper: DatabaseHelper,
@@ -371,6 +375,8 @@ fun MainAppContent(
     requireBiometric: Boolean,
     themeMode: String,
     useSystemFont: Boolean,
+    showPassBarcode: Boolean,
+    paymentCardsOnly: Boolean,
     languageCode: String,
     defaultHomeTab: Int,
     initialOpenSettings: Boolean,
@@ -379,6 +385,8 @@ fun MainAppContent(
     onBiometricToggle: (Boolean) -> Unit,
     onThemeChange: (String) -> Unit,
     onSystemFontToggle: (Boolean) -> Unit,
+    onShowPassBarcodeToggle: (Boolean) -> Unit,
+    onPaymentCardsOnlyToggle: (Boolean) -> Unit,
     onLanguageChange: (String) -> Unit,
     onDefaultTabChange: (Int) -> Unit
 ) {
@@ -472,25 +480,7 @@ fun MainAppContent(
         navigateBack()
     }
 
-    SharedTransitionLayout {
-        CompositionLocalProvider(LocalSharedTransitionScope provides this) {
-            AnimatedContent(
-                targetState = currentScreen,
-                transitionSpec = {
-                    val isForward = targetState !is Screen.Home &&
-                        (initialState is Screen.Home || targetState is Screen.AddPayment || targetState is Screen.AddPass || targetState is Screen.AddIdentity)
-                    if (isForward) {
-                        (slideInHorizontally(tween(240)) { it / 5 } + fadeIn(tween(240))) togetherWith
-                            (slideOutHorizontally(tween(200)) { -it / 6 } + fadeOut(tween(180)))
-                    } else {
-                        (slideInHorizontally(tween(240)) { -it / 6 } + fadeIn(tween(240))) togetherWith
-                            (slideOutHorizontally(tween(200)) { it / 5 } + fadeOut(tween(180)))
-                    }
-                },
-                label = "screenTransition"
-            ) { s ->
-                CompositionLocalProvider(LocalAnimatedVisibilityScope provides this) {
-                    when (s) {
+    when (val s = currentScreen) {
         is Screen.Home -> {
             HomeScreen(
                 wallets = wallets,
@@ -513,7 +503,6 @@ fun MainAppContent(
                     wallets = wallets.filterNot { it.id == id }
                     coroutineScope.launch(Dispatchers.IO) {
                         dbHelper.deleteWallet(id)
-                        refreshWallets()
                     }
                 },
                 onEditPass = { pass -> navigateTo(Screen.AddPass(editPass = pass)) },
@@ -521,7 +510,6 @@ fun MainAppContent(
                     passes = passes.filterNot { it.id == id }
                     coroutineScope.launch(Dispatchers.IO) {
                         dbHelper.deletePass(id)
-                        refreshPasses()
                     }
                 },
                 onEditIdentity = { idCard -> navigateTo(Screen.AddIdentity(editIdentity = idCard)) },
@@ -529,7 +517,6 @@ fun MainAppContent(
                     identities = identities.filterNot { it.id == id }
                     coroutineScope.launch(Dispatchers.IO) {
                         dbHelper.deleteIdentity(id)
-                        refreshIdentities()
                     }
                 },
                 onReorderWallets = { ids ->
@@ -551,7 +538,9 @@ fun MainAppContent(
                     }
                 },
                 onOpenSettings = { navigateTo(Screen.Settings) },
-                crypto = crypto
+                crypto = crypto,
+                showPassBarcode = showPassBarcode,
+                paymentCardsOnly = paymentCardsOnly
             )
         }
         is Screen.AddPayment -> {
@@ -709,7 +698,8 @@ fun MainAppContent(
                             screenStack = screenStack.dropLast(1) + Screen.PassDetails(updatedPass)
                         }
                     }
-                }
+                },
+                showPassBarcode = showPassBarcode
             )
         }
         is Screen.IdentityDetails -> {
@@ -733,6 +723,8 @@ fun MainAppContent(
                 requireBiometric = requireBiometric,
                 themeMode = themeMode,
                 useSystemFont = useSystemFont,
+                showPassBarcode = showPassBarcode,
+                paymentCardsOnly = paymentCardsOnly,
                 languageCode = languageCode,
                 defaultHomeTab = defaultHomeTab,
                 backupManager = backupManager,
@@ -740,15 +732,13 @@ fun MainAppContent(
                 onBiometricToggle = onBiometricToggle,
                 onThemeChange = onThemeChange,
                 onSystemFontToggle = onSystemFontToggle,
+                onShowPassBarcodeToggle = onShowPassBarcodeToggle,
+                onPaymentCardsOnlyToggle = onPaymentCardsOnlyToggle,
                 onLanguageChange = onLanguageChange,
                 onDefaultTabChange = onDefaultTabChange,
                 onDataRestored = { refreshData() },
                 onRetryMigration = { dbHelper.retryFlutterMigration() }
             )
-        }
-                    }
-                }
-            }
         }
     }
 }

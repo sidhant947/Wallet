@@ -26,6 +26,12 @@ import java.security.spec.MGF1ParameterSpec
 class CryptoManager(private val context: Context) {
 
     private val secureRandom = SecureRandom()
+    private val gcmCipher = object : ThreadLocal<Cipher>() {
+        override fun initialValue(): Cipher = Cipher.getInstance("AES/GCM/NoPadding")
+    }
+    private val cbcCipher = object : ThreadLocal<Cipher>() {
+        override fun initialValue(): Cipher = Cipher.getInstance("AES/CBC/PKCS7Padding")
+    }
     private val masterKey: SecretKey = loadOrCreateMasterKey()
 
     private fun loadOrCreateMasterKey(): SecretKey {
@@ -185,7 +191,7 @@ class CryptoManager(private val context: Context) {
         if (plainText.isNullOrEmpty()) return plainText
         val iv = ByteArray(12)
         secureRandom.nextBytes(iv)
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        val cipher = gcmCipher.get()!!
         cipher.init(Cipher.ENCRYPT_MODE, masterKey, GCMParameterSpec(128, iv))
         val ciphertext = cipher.doFinal(plainText.toByteArray(StandardCharsets.UTF_8))
         val ivB64 = Base64.encodeToString(iv, Base64.NO_WRAP)
@@ -209,12 +215,12 @@ class CryptoManager(private val context: Context) {
 
         return when (iv.size) {
             12 -> {
-                val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+                val cipher = gcmCipher.get()!!
                 cipher.init(Cipher.DECRYPT_MODE, masterKey, GCMParameterSpec(128, iv))
                 String(cipher.doFinal(ciphertext), StandardCharsets.UTF_8)
             }
             16 -> {
-                val cipher = Cipher.getInstance("AES/CBC/PKCS7Padding")
+                val cipher = cbcCipher.get()!!
                 cipher.init(Cipher.DECRYPT_MODE, masterKey, IvParameterSpec(iv))
                 String(cipher.doFinal(ciphertext), StandardCharsets.UTF_8)
             }
@@ -225,7 +231,7 @@ class CryptoManager(private val context: Context) {
     fun encryptBytes(data: ByteArray): ByteArray {
         val iv = ByteArray(12)
         secureRandom.nextBytes(iv)
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        val cipher = gcmCipher.get()!!
         cipher.init(Cipher.ENCRYPT_MODE, masterKey, GCMParameterSpec(128, iv))
         val ciphertext = cipher.doFinal(data)
         val out = ByteArray(iv.size + ciphertext.size)
@@ -240,7 +246,7 @@ class CryptoManager(private val context: Context) {
         val ciphertext = ByteArray(data.size - 12)
         System.arraycopy(data, 0, iv, 0, 12)
         System.arraycopy(data, 12, ciphertext, 0, ciphertext.size)
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        val cipher = gcmCipher.get()!!
         cipher.init(Cipher.DECRYPT_MODE, masterKey, GCMParameterSpec(128, iv))
         return cipher.doFinal(ciphertext)
     }
@@ -256,11 +262,11 @@ class CryptoManager(private val context: Context) {
         if (legacyParsed != null) {
             val (iv, encrypted) = legacyParsed
             return if (iv.size == 12) {
-                val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+                val cipher = gcmCipher.get()!!
                 cipher.init(Cipher.DECRYPT_MODE, masterKey, GCMParameterSpec(128, iv))
                 cipher.doFinal(encrypted)
             } else {
-                val cipher = Cipher.getInstance("AES/CBC/PKCS7Padding")
+                val cipher = cbcCipher.get()!!
                 cipher.init(Cipher.DECRYPT_MODE, masterKey, IvParameterSpec(iv))
                 cipher.doFinal(encrypted)
             }

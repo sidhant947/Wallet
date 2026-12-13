@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,7 +54,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import com.sidhant.wallet.R
-import com.sidhant.wallet.ui.components.sharedCardElement
 import kotlinx.coroutines.delay
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -154,7 +154,7 @@ fun IdentityDetailsScreen(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
                                 contentDescription = stringResource(R.string.cd_back),
                                 tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(18.dp).offset(x = 4.dp)
                             )
                         }
                     }
@@ -211,7 +211,6 @@ fun IdentityDetailsScreen(
         ) {
             IdentityCardWidget(
                 identity = identity,
-                modifier = Modifier.sharedCardElement(identity.id?.let { "identity-$it" }),
                 onClick = { copyToClipboard(identity.value) }
             )
 
