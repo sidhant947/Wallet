@@ -13,28 +13,37 @@ import androidx.activity.enableEdgeToEdge
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ContainedLoadingIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -142,6 +151,7 @@ class MainActivity : FragmentActivity() {
         }
     }
 
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         handleIncomingIntent(intent)
@@ -228,10 +238,13 @@ class MainActivity : FragmentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                    val spatialSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+                    val effectsSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
                     AnimatedContent(
                         targetState = isUnlocked,
                         transitionSpec = {
-                            (fadeIn(tween(240)) + scaleIn(initialScale = 0.96f, animationSpec = tween(240))) togetherWith fadeOut(tween(180))
+                            (fadeIn(effectsSpec) + scaleIn(initialScale = 0.94f, animationSpec = spatialSpec)) togetherWith
+                                (fadeOut(effectsSpec) + scaleOut(targetScale = 1.02f, animationSpec = spatialSpec))
                         },
                         label = "unlockTransition"
                     ) { unlocked ->
@@ -250,7 +263,7 @@ class MainActivity : FragmentActivity() {
                                     modifier = Modifier.fillMaxSize(),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    CircularProgressIndicator()
+                                    ContainedLoadingIndicator()
                                 }
                             } else {
                                 MainAppContent(
@@ -344,29 +357,65 @@ class MainActivity : FragmentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun BiometricLockScreen(onAuthenticate: () -> Unit) {
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-        contentAlignment = Alignment.Center
+            .background(MaterialTheme.colorScheme.background)
+            .padding(32.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Surface(
+            modifier = Modifier.size(96.dp),
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.Default.Lock,
+                    contentDescription = null,
+                    modifier = Modifier.size(40.dp)
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(24.dp))
+        Text(
+            text = stringResource(R.string.app_name),
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.biometric_unlock_subtitle),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(32.dp))
         Button(
             onClick = onAuthenticate,
-            shape = RoundedCornerShape(16.dp),
+            shapes = ButtonDefaults.shapes(),
+            modifier = Modifier.height(56.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             )
         ) {
-            Icon(Icons.Default.Fingerprint, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(stringResource(R.string.biometric_unlock_title), fontWeight = FontWeight.SemiBold)
+            Icon(Icons.Default.Fingerprint, contentDescription = null, modifier = Modifier.size(22.dp))
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = stringResource(R.string.biometric_unlock_title),
+                style = MaterialTheme.typography.labelLarge
+            )
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MainAppContent(
     dbHelper: DatabaseHelper,
@@ -480,7 +529,24 @@ fun MainAppContent(
         navigateBack()
     }
 
-    when (val s = currentScreen) {
+    val navSpatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntOffset>()
+    val navEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+
+    AnimatedContent(
+        targetState = currentScreen to screenStack.size,
+        transitionSpec = {
+            val isForward = targetState.second >= initialState.second
+            if (isForward) {
+                (slideInHorizontally(navSpatial) { it / 6 } + fadeIn(navEffects)) togetherWith
+                    (slideOutHorizontally(navSpatial) { -it / 10 } + fadeOut(navEffects))
+            } else {
+                (slideInHorizontally(navSpatial) { -it / 10 } + fadeIn(navEffects)) togetherWith
+                    (slideOutHorizontally(navSpatial) { it / 6 } + fadeOut(navEffects))
+            }
+        },
+        label = "screenTransition"
+    ) { (s, _) ->
+    when (s) {
         is Screen.Home -> {
             HomeScreen(
                 wallets = wallets,
@@ -740,5 +806,6 @@ fun MainAppContent(
                 onRetryMigration = { dbHelper.retryFlutterMigration() }
             )
         }
+    }
     }
 }

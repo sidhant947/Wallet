@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -33,6 +34,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Brightness6
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.BugReport
@@ -48,20 +50,26 @@ import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import com.sidhant.wallet.ui.components.groupedItemShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -93,7 +101,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsScreen(
     requireBiometric: Boolean,
@@ -177,16 +185,18 @@ fun SettingsScreen(
     if (showExportPasswordDialog) {
         AlertDialog(
             onDismissRequest = { showExportPasswordDialog = false },
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
-            title = { Text(stringResource(R.string.dialog_export_title), fontWeight = FontWeight.Bold) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.dialog_export_title), style = MaterialTheme.typography.headlineSmall) },
             text = {
                 Column {
-                    Text(stringResource(R.string.dialog_export_message), fontSize = 13.sp)
+                    Text(stringResource(R.string.dialog_export_message), style = MaterialTheme.typography.bodyMedium)
                     Spacer(modifier = Modifier.height(12.dp))
                     OutlinedTextField(
                         value = exportPasswordInput,
                         onValueChange = { exportPasswordInput = it },
                         label = { Text(stringResource(R.string.field_password)) },
+                        shape = RoundedCornerShape(16.dp),
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier.fillMaxWidth()
@@ -194,7 +204,7 @@ fun SettingsScreen(
                 }
             },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         if (exportPasswordInput.isNotEmpty()) {
                             pendingExportPassword = exportPasswordInput
@@ -207,13 +217,17 @@ fun SettingsScreen(
                             }
                             createDocumentLauncher.launch(intent)
                         }
-                    }
+                    },
+                    shapes = ButtonDefaults.shapes()
                 ) {
                     Text(stringResource(R.string.action_export))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showExportPasswordDialog = false }) {
+                TextButton(
+                    onClick = { showExportPasswordDialog = false },
+                    shapes = ButtonDefaults.shapes()
+                ) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
@@ -223,16 +237,18 @@ fun SettingsScreen(
     if (showImportPasswordDialog) {
         AlertDialog(
             onDismissRequest = { showImportPasswordDialog = false },
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
-            title = { Text(stringResource(R.string.dialog_restore_title), fontWeight = FontWeight.Bold) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.dialog_restore_title), style = MaterialTheme.typography.headlineSmall) },
             text = {
                 Column {
-                    Text(stringResource(R.string.dialog_restore_message), fontSize = 13.sp)
+                    Text(stringResource(R.string.dialog_restore_message), style = MaterialTheme.typography.bodyMedium)
                     Spacer(modifier = Modifier.height(12.dp))
                     OutlinedTextField(
                         value = importPasswordInput,
                         onValueChange = { importPasswordInput = it },
                         label = { Text(stringResource(R.string.field_password)) },
+                        shape = RoundedCornerShape(16.dp),
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier.fillMaxWidth()
@@ -240,7 +256,7 @@ fun SettingsScreen(
                 }
             },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         val uri = selectedImportUri
                         val password = importPasswordInput
@@ -273,13 +289,17 @@ fun SettingsScreen(
                                 }
                             }
                         }
-                    }
+                    },
+                    shapes = ButtonDefaults.shapes()
                 ) {
                     Text(stringResource(R.string.action_restore))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showImportPasswordDialog = false }) {
+                TextButton(
+                    onClick = { showImportPasswordDialog = false },
+                    shapes = ButtonDefaults.shapes()
+                ) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
@@ -289,14 +309,15 @@ fun SettingsScreen(
     if (isBackupBusy) {
         AlertDialog(
             onDismissRequest = {},
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             text = {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(28.dp))
-                    Text(stringResource(R.string.progress_processing_backup), fontSize = 14.sp)
+                    LoadingIndicator(modifier = Modifier.size(36.dp))
+                    Text(stringResource(R.string.progress_processing_backup), style = MaterialTheme.typography.bodyMedium)
                 }
             },
             confirmButton = {}
@@ -306,8 +327,9 @@ fun SettingsScreen(
     if (showDefaultTabDialog) {
         AlertDialog(
             onDismissRequest = { showDefaultTabDialog = false },
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
-            title = { Text(stringResource(R.string.setting_default_screen), fontWeight = FontWeight.Bold) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.setting_default_screen), style = MaterialTheme.typography.headlineSmall) },
             text = {
                 Column {
                     listOf(
@@ -318,6 +340,7 @@ fun SettingsScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
                                 .selectable(
                                     selected = defaultHomeTab == tab,
                                     onClick = {
@@ -325,7 +348,7 @@ fun SettingsScreen(
                                         showDefaultTabDialog = false
                                     }
                                 )
-                                .padding(vertical = 10.dp),
+                                .padding(horizontal = 8.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             RadioButton(
@@ -336,13 +359,16 @@ fun SettingsScreen(
                                 }
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(label, fontSize = 15.sp)
+                            Text(label, style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showDefaultTabDialog = false }) {
+                TextButton(
+                    onClick = { showDefaultTabDialog = false },
+                    shapes = ButtonDefaults.shapes()
+                ) {
                     Text(stringResource(R.string.action_close))
                 }
             }
@@ -352,8 +378,9 @@ fun SettingsScreen(
     if (showThemeDialog) {
         AlertDialog(
             onDismissRequest = { showThemeDialog = false },
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
-            title = { Text(stringResource(R.string.dialog_choose_theme), fontWeight = FontWeight.Bold) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.dialog_choose_theme), style = MaterialTheme.typography.headlineSmall) },
             text = {
                 Column {
                     listOf(
@@ -364,6 +391,7 @@ fun SettingsScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
                                 .selectable(
                                     selected = themeMode == mode,
                                     onClick = {
@@ -371,7 +399,7 @@ fun SettingsScreen(
                                         showThemeDialog = false
                                     }
                                 )
-                                .padding(vertical = 10.dp),
+                                .padding(horizontal = 8.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             RadioButton(
@@ -382,7 +410,7 @@ fun SettingsScreen(
                                 }
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(text = label, fontSize = 15.sp)
+                            Text(text = label, style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                 }
@@ -396,8 +424,9 @@ fun SettingsScreen(
             LocaleHelper.supportedLanguages.map { it.code to it.nativeName }
         AlertDialog(
             onDismissRequest = { showLanguageDialog = false },
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
-            title = { Text(stringResource(R.string.dialog_choose_language), fontWeight = FontWeight.Bold) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.dialog_choose_language), style = MaterialTheme.typography.headlineSmall) },
             text = {
                 LazyColumn(
                     modifier = Modifier
@@ -408,6 +437,7 @@ fun SettingsScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
                                 .selectable(
                                     selected = languageCode == code,
                                     onClick = {
@@ -415,7 +445,7 @@ fun SettingsScreen(
                                         onLanguageChange(code)
                                     }
                                 )
-                                .padding(vertical = 10.dp),
+                                .padding(horizontal = 8.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             RadioButton(
@@ -423,13 +453,16 @@ fun SettingsScreen(
                                 onClick = null
                             )
                             Spacer(modifier = Modifier.width(12.dp))
-                            Text(text = label, fontSize = 15.sp)
+                            Text(text = label, style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showLanguageDialog = false }) {
+                TextButton(
+                    onClick = { showLanguageDialog = false },
+                    shapes = ButtonDefaults.shapes()
+                ) {
                     Text(stringResource(R.string.action_close))
                 }
             }
@@ -439,17 +472,20 @@ fun SettingsScreen(
     if (showTrademarkDialog) {
         AlertDialog(
             onDismissRequest = { showTrademarkDialog = false },
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
-            title = { Text(stringResource(R.string.dialog_trademark_title), fontWeight = FontWeight.Bold) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.dialog_trademark_title), style = MaterialTheme.typography.headlineSmall) },
             text = {
                 Text(
                     stringResource(R.string.dialog_trademark_body),
-                    fontSize = 13.sp,
-                    lineHeight = 18.sp
+                    style = MaterialTheme.typography.bodyMedium
                 )
             },
             confirmButton = {
-                TextButton(onClick = { showTrademarkDialog = false }) {
+                TextButton(
+                    onClick = { showTrademarkDialog = false },
+                    shapes = ButtonDefaults.shapes()
+                ) {
                     Text(stringResource(R.string.action_close))
                 }
             }
@@ -457,26 +493,24 @@ fun SettingsScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.title_settings), fontWeight = FontWeight.SemiBold) },
+                title = { Text(stringResource(R.string.title_settings), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
-                    Box(
-                        modifier = Modifier
-                            .padding(start = 8.dp)
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = onBack,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        ),
+                        modifier = Modifier.padding(start = 8.dp)
                     ) {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
-                                contentDescription = stringResource(R.string.cd_back),
-                                tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(18.dp).offset(x = 4.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
+                            contentDescription = stringResource(R.string.cd_back),
+                            modifier = Modifier.size(18.dp).offset(x = 3.dp)
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -491,43 +525,52 @@ fun SettingsScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            Box(
+            Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(if (isDark) DarkCardSurface else LightSurface)
-                    .border(0.5.dp, if (isDark) DarkBorder else LightBorder, RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .clickable {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/sidhant947"))
                         context.startActivity(intent)
-                    }
-                    .padding(horizontal = 16.dp, vertical = 14.dp)
+                    },
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.LocalCafe,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                        tint = if (isDark) Color.White.copy(alpha = 0.7f) else Color.Black.copy(alpha = 0.87f)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.LocalCafe,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(14.dp))
                     Text(
                         text = stringResource(R.string.setting_buy_coffee),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = if (isDark) Color.White else Color.Black,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.weight(1f)
                     )
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp),
-                        tint = if (isDark) Color.White.copy(alpha = 0.3f) else Color.Black.copy(alpha = 0.38f)
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
                     )
                 }
             }
@@ -537,39 +580,36 @@ fun SettingsScreen(
                 icon = Icons.Default.RocketLaunch,
                 isDark = isDark
             ) {
+                val itemCount = if (!paymentCardsOnly) 3 else 2
                 LiquidGlassTile(
                     icon = Icons.Default.Shield,
                     title = stringResource(R.string.setting_auth_screen),
                     subtitle = stringResource(R.string.setting_auth_subtitle),
                     trailing = {
-                        Switch(
+                        ExpressiveSwitch(
                             checked = requireBiometric,
                             onCheckedChange = onBiometricToggle
                         )
                     },
-                    isDark = isDark
-                )
-                HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = if (isDark) DarkBorder else LightBorder
+                    isDark = isDark,
+                    index = 0,
+                    count = itemCount
                 )
                 LiquidGlassTile(
                     icon = Icons.Default.CreditCard,
                     title = stringResource(R.string.setting_payment_cards_only),
                     subtitle = stringResource(R.string.setting_payment_cards_only_subtitle),
                     trailing = {
-                        Switch(
+                        ExpressiveSwitch(
                             checked = paymentCardsOnly,
                             onCheckedChange = onPaymentCardsOnlyToggle
                         )
                     },
-                    isDark = isDark
+                    isDark = isDark,
+                    index = 1,
+                    count = itemCount
                 )
                 if (!paymentCardsOnly) {
-                    HorizontalDivider(
-                        thickness = 0.5.dp,
-                        color = if (isDark) DarkBorder else LightBorder
-                    )
                     val defaultTabLabel = when (defaultHomeTab) {
                         1 -> stringResource(R.string.tab_passes)
                         2 -> stringResource(R.string.tab_identity)
@@ -580,7 +620,9 @@ fun SettingsScreen(
                         title = stringResource(R.string.setting_default_screen),
                         subtitle = defaultTabLabel,
                         onTap = { showDefaultTabDialog = true },
-                        isDark = isDark
+                        isDark = isDark,
+                        index = 2,
+                        count = itemCount
                     )
                 }
             }
@@ -600,11 +642,9 @@ fun SettingsScreen(
                     title = stringResource(R.string.setting_app_theme),
                     subtitle = themeLabel,
                     onTap = { showThemeDialog = true },
-                    isDark = isDark
-                )
-                HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = if (isDark) DarkBorder else LightBorder
+                    isDark = isDark,
+                    index = 0,
+                    count = 4
                 )
                 val languageLabel = if (languageCode == LocaleHelper.SYSTEM_DEFAULT) {
                     stringResource(R.string.option_follow_system)
@@ -616,39 +656,37 @@ fun SettingsScreen(
                     title = stringResource(R.string.setting_language),
                     subtitle = languageLabel,
                     onTap = { showLanguageDialog = true },
-                    isDark = isDark
-                )
-                HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = if (isDark) DarkBorder else LightBorder
+                    isDark = isDark,
+                    index = 1,
+                    count = 4
                 )
                 LiquidGlassTile(
                     icon = Icons.Default.TextFields,
                     title = stringResource(R.string.setting_system_font),
                     subtitle = stringResource(R.string.setting_system_font_subtitle),
                     trailing = {
-                        Switch(
+                        ExpressiveSwitch(
                             checked = useSystemFont,
                             onCheckedChange = onSystemFontToggle
                         )
                     },
-                    isDark = isDark
-                )
-                HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = if (isDark) DarkBorder else LightBorder
+                    isDark = isDark,
+                    index = 2,
+                    count = 4
                 )
                 LiquidGlassTile(
                     icon = Icons.Default.QrCode2,
                     title = stringResource(R.string.setting_show_barcode),
                     subtitle = stringResource(R.string.setting_show_barcode_subtitle),
                     trailing = {
-                        Switch(
+                        ExpressiveSwitch(
                             checked = showPassBarcode,
                             onCheckedChange = onShowPassBarcodeToggle
                         )
                     },
-                    isDark = isDark
+                    isDark = isDark,
+                    index = 3,
+                    count = 4
                 )
             }
 
@@ -662,11 +700,9 @@ fun SettingsScreen(
                     title = stringResource(R.string.setting_create_backup),
                     subtitle = stringResource(R.string.setting_create_backup_subtitle),
                     onTap = { showExportPasswordDialog = true },
-                    isDark = isDark
-                )
-                HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = if (isDark) DarkBorder else LightBorder
+                    isDark = isDark,
+                    index = 0,
+                    count = 3
                 )
                 LiquidGlassTile(
                     icon = Icons.Default.Restore,
@@ -679,18 +715,18 @@ fun SettingsScreen(
                         }
                         openDocumentLauncher.launch(intent)
                     },
-                    isDark = isDark
-                )
-                HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = if (isDark) DarkBorder else LightBorder
+                    isDark = isDark,
+                    index = 1,
+                    count = 3
                 )
                 LiquidGlassTile(
                     icon = Icons.Default.Info,
                     title = stringResource(R.string.setting_trademark_notice),
                     subtitle = stringResource(R.string.setting_trademark_subtitle),
                     onTap = { showTrademarkDialog = true },
-                    isDark = isDark
+                    isDark = isDark,
+                    index = 2,
+                    count = 3
                 )
             }
 
@@ -707,11 +743,9 @@ fun SettingsScreen(
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/sidhant947/Wallet/issues"))
                         context.startActivity(intent)
                     },
-                    isDark = isDark
-                )
-                HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = if (isDark) DarkBorder else LightBorder
+                    isDark = isDark,
+                    index = 0,
+                    count = 2
                 )
                 LiquidGlassTile(
                     icon = Icons.Default.Sync,
@@ -733,7 +767,9 @@ fun SettingsScreen(
                             }
                         }
                     },
-                    isDark = isDark
+                    isDark = isDark,
+                    index = 1,
+                    count = 2
                 )
             }
 
@@ -743,47 +779,63 @@ fun SettingsScreen(
 }
 
 @Composable
+private fun ExpressiveSwitch(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    Switch(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        thumbContent = if (checked) {
+            {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                )
+            }
+        } else {
+            null
+        }
+    )
+}
+
+@Composable
 fun LiquidGlassSection(
     title: String,
     icon: ImageVector? = null,
     isDark: Boolean,
     content: @Composable () -> Unit
 ) {
-    val headerColor = if (isDark) Color.White.copy(alpha = 0.38f) else Color.Black.copy(alpha = 0.38f)
+    val headerColor = MaterialTheme.colorScheme.primary
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+            modifier = Modifier.padding(start = 12.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (icon != null) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    modifier = Modifier.size(14.dp),
+                    modifier = Modifier.size(16.dp),
                     tint = headerColor
                 )
                 Spacer(modifier = Modifier.width(8.dp))
             }
             Text(
-                text = title.uppercase(),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                color = headerColor,
-                letterSpacing = 1.2.sp
+                text = title,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = headerColor
             )
         }
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(if (isDark) DarkCardSurface else LightSurface)
-                .border(0.5.dp, if (isDark) DarkBorder else LightBorder, RoundedCornerShape(20.dp))
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                content()
-            }
+            content()
         }
     }
 }
@@ -795,48 +847,51 @@ fun LiquidGlassTile(
     subtitle: String? = null,
     trailing: (@Composable () -> Unit)? = null,
     onTap: (() -> Unit)? = null,
-    isDark: Boolean
+    isDark: Boolean,
+    index: Int = 0,
+    count: Int = 1
 ) {
-    val textColor = if (isDark) Color.White else Color.Black
-    val iconContainerBg = if (isDark) DarkElevatedSurface else LightElevatedSurface
+    val shape = groupedItemShape(index, count)
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
-                .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(iconContainerBg),
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.secondaryContainer),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = textColor,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(20.dp)
             )
         }
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(14.dp))
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                fontSize = 14.sp,
+                style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium,
-                color = textColor
+                color = MaterialTheme.colorScheme.onSurface
             )
             if (subtitle != null) {
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
-                    fontSize = 12.sp,
-                    color = if (isDark) Color.White.copy(alpha = 0.54f) else Color.Black.copy(alpha = 0.54f)
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -848,7 +903,7 @@ fun LiquidGlassTile(
                 imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
-                tint = if (isDark) Color.White.copy(alpha = 0.30f) else Color.Black.copy(alpha = 0.26f)
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
             )
         }
     }

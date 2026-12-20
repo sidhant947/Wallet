@@ -31,12 +31,14 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -82,7 +84,7 @@ import com.sidhant.wallet.ui.theme.LightElevatedSurface
 import com.sidhant.wallet.ui.theme.LightSurface
 import com.sidhant.wallet.util.BarcodeUtils
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PassDetailsScreen(
     pass: PassCard,
@@ -127,8 +129,9 @@ fun PassDetailsScreen(
         BarcodeUtils.isSquareFormat(pass.barcodeFormat)
     }
 
-    var barcodeBitmap by remember(pass.barcodeValue, pass.barcodeFormat) { mutableStateOf<Bitmap?>(null) }
-    LaunchedEffect(pass.barcodeValue, pass.barcodeFormat) {
+    val barcodeEncoding = pass.fields?.get("barcodeEncoding")?.toString()
+    var barcodeBitmap by remember(pass.barcodeValue, pass.barcodeFormat, barcodeEncoding) { mutableStateOf<Bitmap?>(null) }
+    LaunchedEffect(pass.barcodeValue, pass.barcodeFormat, barcodeEncoding) {
         barcodeBitmap = withContext(Dispatchers.Default) {
             BarcodeUtils.generateBarcodeBitmap(
                 content = pass.barcodeValue,
@@ -136,7 +139,8 @@ fun PassDetailsScreen(
                 width = if (isSquareBarcode) 800 else 960,
                 height = if (isSquareBarcode) 800 else 360,
                 foregroundColor = android.graphics.Color.BLACK,
-                backgroundColor = android.graphics.Color.WHITE
+                backgroundColor = android.graphics.Color.WHITE,
+                encoding = barcodeEncoding
             )
         }
     }
@@ -155,22 +159,30 @@ fun PassDetailsScreen(
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
-            title = { Text(stringResource(R.string.delete_pass_title), fontWeight = FontWeight.Bold) },
-            text = { Text(stringResource(R.string.delete_confirm_message, pass.organizationName)) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.delete_pass_title), style = MaterialTheme.typography.headlineSmall) },
+            text = { Text(stringResource(R.string.delete_confirm_message, pass.organizationName), style = MaterialTheme.typography.bodyMedium) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         showDeleteConfirm = false
                         pass.id?.let { onDelete(it) }
                     },
-                    colors = ButtonDefaults.textButtonColors(contentColor = ErrorRed)
+                    shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
                 ) {
                     Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteConfirm = false }) {
+                TextButton(
+                    onClick = { showDeleteConfirm = false },
+                    shapes = ButtonDefaults.shapes()
+                ) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
@@ -178,62 +190,53 @@ fun PassDetailsScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(pass.organizationName, fontWeight = FontWeight.SemiBold) },
+                title = { Text(pass.organizationName, style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
-                    Box(
-                        modifier = Modifier
-                            .padding(start = 8.dp)
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = onBack,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        ),
+                        modifier = Modifier.padding(start = 8.dp)
                     ) {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
-                                contentDescription = stringResource(R.string.cd_back),
-                                tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(18.dp).offset(x = 4.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
+                            contentDescription = stringResource(R.string.cd_back),
+                            modifier = Modifier.size(18.dp).offset(x = 3.dp)
+                        )
                     }
                 },
                 actions = {
-                    Box(
-                        modifier = Modifier
-                            .padding(end = 4.dp)
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = onEdit,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        )
                     ) {
-                        IconButton(onClick = onEdit) {
-                            Icon(
-                                imageVector = Icons.Default.Edit,
-                                contentDescription = stringResource(R.string.action_edit),
-                                tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.action_edit),
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
-                    Box(
-                        modifier = Modifier
-                            .padding(end = 8.dp)
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = { showDeleteConfirm = true },
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer,
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer
+                        ),
+                        modifier = Modifier.padding(start = 4.dp, end = 8.dp)
                     ) {
-                        IconButton(onClick = { showDeleteConfirm = true }) {
-                            Icon(
-                                imageVector = Icons.Default.DeleteOutline,
-                                contentDescription = stringResource(R.string.action_delete),
-                                tint = ErrorRed,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Default.DeleteOutline,
+                            contentDescription = stringResource(R.string.action_delete),
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -258,13 +261,17 @@ fun PassDetailsScreen(
             )
 
             if (barcodeBitmap != null) {
-                FilledTonalButton(
+                Button(
                     onClick = { showFullscreenBarcode = true },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp)
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.fillMaxWidth().height(52.dp)
                 ) {
-                    Icon(Icons.Default.QrCode2, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text(stringResource(R.string.action_show_barcode), modifier = Modifier.padding(start = 8.dp), fontSize = 13.sp)
+                    Icon(Icons.Default.QrCode2, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Text(
+                        text = stringResource(R.string.action_show_barcode),
+                        modifier = Modifier.padding(start = 8.dp),
+                        style = MaterialTheme.typography.labelLarge
+                    )
                 }
             }
 
@@ -275,8 +282,8 @@ fun PassDetailsScreen(
             ) {
                 FilledTonalButton(
                     onClick = { copyToClipboard(pass.barcodeValue) },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp)
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.fillMaxWidth().height(48.dp)
                 ) {
                     Icon(
                         imageVector = if (copied) Icons.Default.Check else Icons.Default.ContentCopy,
@@ -286,7 +293,7 @@ fun PassDetailsScreen(
                     Text(
                         text = if (copied) stringResource(R.string.action_copied) else stringResource(R.string.action_copy_code),
                         modifier = Modifier.padding(start = 8.dp),
-                        fontSize = 13.sp
+                        style = MaterialTheme.typography.labelLarge
                     )
                 }
 
@@ -298,8 +305,8 @@ fun PassDetailsScreen(
                         }
                         onToggleRedeemed(pass.copy(fields = updatedFields))
                     },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp)
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.fillMaxWidth().height(48.dp)
                 ) {
                     Icon(
                         imageVector = if (isRedeemed) Icons.Default.Replay else Icons.Default.CheckCircleOutline,
@@ -309,7 +316,7 @@ fun PassDetailsScreen(
                     Text(
                         text = if (isRedeemed) stringResource(R.string.action_mark_active) else stringResource(R.string.action_mark_redeemed),
                         modifier = Modifier.padding(start = 8.dp),
-                        fontSize = 13.sp
+                        style = MaterialTheme.typography.labelLarge
                     )
                 }
             }
@@ -331,7 +338,7 @@ fun PassDetailsScreen(
                     add(DetailField(stringResource(R.string.detail_relevant_date), it))
                 }
                 pass.fields?.forEach { (k, v) ->
-                    if (v != null && k !in setOf("pdfPath", "isRedeemed", "logoImagePath")) {
+                    if (v != null && k !in setOf("pdfPath", "isRedeemed", "logoImagePath", "barcodeEncoding")) {
                         val label = k.replace(Regex("([a-z])([A-Z])"), "$1 $2")
                             .replaceFirstChar { it.uppercase() }
                         add(DetailField(label, v.toString()))

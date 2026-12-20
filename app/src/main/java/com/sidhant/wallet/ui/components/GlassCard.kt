@@ -64,7 +64,7 @@ fun GlassCard(
         CardStyleCache(base, isLight, cardSurfaceRimBorder(isLight), cardSurfaceGradient(base, isLight))
     }
     val inkColor = if (isLightCard) Color(0xFF09090B) else Color(0xFFFAFAFA)
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(28.dp)
 
     Box(
         modifier = modifier

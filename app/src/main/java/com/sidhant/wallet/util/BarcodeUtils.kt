@@ -5,6 +5,7 @@ import android.graphics.Color
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.MultiFormatWriter
+import java.nio.charset.Charset
 import java.util.EnumMap
 
 object BarcodeUtils {
@@ -15,14 +16,15 @@ object BarcodeUtils {
         width: Int = 800,
         height: Int = 300,
         foregroundColor: Int = Color.BLACK,
-        backgroundColor: Int = Color.WHITE
+        backgroundColor: Int = Color.WHITE,
+        encoding: String? = null
     ): Bitmap? {
         if (content.isEmpty()) return null
         val format = parseFormat(formatName)
         return try {
             val hints = EnumMap<EncodeHintType, Any>(EncodeHintType::class.java).apply {
                 put(EncodeHintType.MARGIN, 1)
-                put(EncodeHintType.CHARACTER_SET, "UTF-8")
+                put(EncodeHintType.CHARACTER_SET, resolveCharset(encoding))
             }
             val bitMatrix = MultiFormatWriter().encode(content, format, width, height, hints)
             val matrixWidth = bitMatrix.width
@@ -39,6 +41,15 @@ object BarcodeUtils {
             bitmap
         } catch (_: Exception) {
             null
+        }
+    }
+
+    fun resolveCharset(encoding: String?): String {
+        val candidate = encoding?.trim()?.takeIf { it.isNotEmpty() } ?: return "UTF-8"
+        return try {
+            Charset.forName(candidate).name()
+        } catch (_: Exception) {
+            "UTF-8"
         }
     }
 

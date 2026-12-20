@@ -29,14 +29,14 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -79,7 +79,7 @@ import com.sidhant.wallet.ui.theme.LightBorder
 import com.sidhant.wallet.ui.theme.LightElevatedSurface
 import com.sidhant.wallet.ui.theme.LightSurface
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CardDetailsScreen(
     card: WalletCard,
@@ -121,22 +121,30 @@ fun CardDetailsScreen(
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
-            title = { Text(stringResource(R.string.delete_card_title), fontWeight = FontWeight.Bold) },
-            text = { Text(stringResource(R.string.delete_confirm_message, card.name)) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.delete_card_title), style = MaterialTheme.typography.headlineSmall) },
+            text = { Text(stringResource(R.string.delete_confirm_message, card.name), style = MaterialTheme.typography.bodyMedium) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         showDeleteConfirm = false
                         card.id?.let { onDelete(it) }
                     },
-                    colors = ButtonDefaults.textButtonColors(contentColor = ErrorRed)
+                    shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
                 ) {
                     Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteConfirm = false }) {
+                TextButton(
+                    onClick = { showDeleteConfirm = false },
+                    shapes = ButtonDefaults.shapes()
+                ) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
@@ -144,62 +152,58 @@ fun CardDetailsScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(card.issuer ?: stringResource(R.string.title_card_details), fontWeight = FontWeight.SemiBold) },
+                title = {
+                    Text(
+                        text = card.issuer ?: stringResource(R.string.title_card_details),
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                },
                 navigationIcon = {
-                    Box(
-                        modifier = Modifier
-                            .padding(start = 8.dp)
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = onBack,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        ),
+                        modifier = Modifier.padding(start = 8.dp)
                     ) {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
-                                contentDescription = stringResource(R.string.cd_back),
-                                tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(18.dp).offset(x = 4.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
+                            contentDescription = stringResource(R.string.cd_back),
+                            modifier = Modifier.size(18.dp).offset(x = 3.dp)
+                        )
                     }
                 },
                 actions = {
-                    Box(
-                        modifier = Modifier
-                            .padding(end = 4.dp)
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = onEdit,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        )
                     ) {
-                        IconButton(onClick = onEdit) {
-                            Icon(
-                                imageVector = Icons.Default.Edit,
-                                contentDescription = stringResource(R.string.action_edit),
-                                tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.action_edit),
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
-                    Box(
-                        modifier = Modifier
-                            .padding(end = 8.dp)
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = { showDeleteConfirm = true },
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer,
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer
+                        ),
+                        modifier = Modifier.padding(start = 4.dp, end = 8.dp)
                     ) {
-                        IconButton(onClick = { showDeleteConfirm = true }) {
-                            Icon(
-                                imageVector = Icons.Default.DeleteOutline,
-                                contentDescription = stringResource(R.string.action_delete),
-                                tint = ErrorRed,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Default.DeleteOutline,
+                            contentDescription = stringResource(R.string.action_delete),
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -229,32 +233,36 @@ fun CardDetailsScreen(
             ) {
                 FilledTonalButton(
                     onClick = { copyToClipboard(cardNumberLabel, card.number.replace(" ", "")) },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(14.dp)
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.weight(1f).height(48.dp)
                 ) {
                     Icon(
                         imageVector = if (copied) Icons.Default.Check else Icons.Default.ContentCopy,
                         contentDescription = null,
-                        modifier = Modifier.size(16.dp)
+                        modifier = Modifier.size(18.dp)
                     )
                     Text(
                         text = if (copied) stringResource(R.string.action_copied) else stringResource(R.string.action_copy_number),
-                        modifier = Modifier.padding(start = 6.dp),
-                        fontSize = 12.sp
+                        modifier = Modifier.padding(start = 8.dp),
+                        style = MaterialTheme.typography.labelLarge
                     )
                 }
 
                 FilledTonalButton(
                     onClick = { unmaskNumber = !unmaskNumber },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(14.dp)
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.weight(1f).height(48.dp)
                 ) {
                     Icon(
                         imageVector = if (unmaskNumber) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                         contentDescription = null,
-                        modifier = Modifier.size(16.dp)
+                        modifier = Modifier.size(18.dp)
                     )
-                    Text(if (unmaskNumber) stringResource(R.string.action_mask) else stringResource(R.string.action_reveal), modifier = Modifier.padding(start = 6.dp), fontSize = 12.sp)
+                    Text(
+                        text = if (unmaskNumber) stringResource(R.string.action_mask) else stringResource(R.string.action_reveal),
+                        modifier = Modifier.padding(start = 8.dp),
+                        style = MaterialTheme.typography.labelLarge
+                    )
                 }
             }
 

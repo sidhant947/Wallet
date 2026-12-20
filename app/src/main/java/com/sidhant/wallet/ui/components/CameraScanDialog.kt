@@ -17,9 +17,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -46,7 +50,7 @@ import com.google.zxing.PlanarYUVLuminanceSource
 import com.google.zxing.common.HybridBinarizer
 import java.util.concurrent.Executors
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CameraScanDialog(
     onDismiss: () -> Unit,
@@ -73,13 +77,15 @@ fun CameraScanDialog(
     }
 
     BasicAlertDialog(onDismissRequest = onDismiss) {
-        Box(
+        Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(450.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(Color.Black)
+                .height(460.dp),
+            shape = RoundedCornerShape(28.dp),
+            color = Color.Black,
+            tonalElevation = 6.dp
         ) {
+            Box(modifier = Modifier.fillMaxSize()) {
             if (hasCameraPermission) {
                 var isScanned by remember { mutableStateOf(false) }
                 val cameraExecutor = remember { Executors.newSingleThreadExecutor() }
@@ -195,13 +201,15 @@ fun CameraScanDialog(
                 }
             }
 
-            TextButton(
+            FilledTonalButton(
                 onClick = onDismiss,
+                shapes = ButtonDefaults.shapes(),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 16.dp)
             ) {
-                Text(text = stringResource(R.string.action_cancel), color = Color.White)
+                Text(text = stringResource(R.string.action_cancel), style = MaterialTheme.typography.labelLarge)
+            }
             }
         }
     }

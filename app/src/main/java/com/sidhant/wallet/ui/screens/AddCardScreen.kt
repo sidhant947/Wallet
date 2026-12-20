@@ -46,17 +46,22 @@ import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -221,6 +226,32 @@ private fun ColorThemePicker(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun ExpressiveOptionChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    ToggleButton(
+        checked = selected,
+        onCheckedChange = { onClick() },
+        shapes = ToggleButtonDefaults.shapesFor(ButtonDefaults.MinHeight),
+        colors = ToggleButtonDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 1
+        )
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun IndividualAddScaffold(
@@ -229,28 +260,25 @@ private fun IndividualAddScaffold(
     actions: @Composable RowScope.() -> Unit = {},
     content: @Composable () -> Unit
 ) {
-    val isDark = MaterialTheme.colorScheme.background == DarkBackground
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(title, fontWeight = FontWeight.SemiBold) },
+                title = { Text(title, style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
-                    Box(
-                        modifier = Modifier
-                            .padding(start = 8.dp)
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = onBack,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        ),
+                        modifier = Modifier.padding(start = 8.dp)
                     ) {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
-                                contentDescription = stringResource(R.string.cd_back),
-                                tint = if (isDark) Color.White else Color.Black,
-                                modifier = Modifier.size(18.dp).offset(x = 4.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
+                            contentDescription = stringResource(R.string.cd_back),
+                            modifier = Modifier.size(18.dp).offset(x = 3.dp)
+                        )
                     }
                 },
                 actions = actions,
@@ -319,22 +347,19 @@ fun AddPassScreen(
         onBack = onBack,
         actions = {
             if (editPass == null) {
-                Box(
-                    modifier = Modifier
-                        .padding(end = 8.dp)
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (isDark) DarkElevatedSurface else LightElevatedSurface),
-                    contentAlignment = Alignment.Center
+                FilledTonalIconButton(
+                    onClick = { pkpassLauncher.launch(arrayOf("*/*")) },
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ),
+                    modifier = Modifier.padding(end = 8.dp)
                 ) {
-                    IconButton(onClick = { pkpassLauncher.launch(arrayOf("*/*")) }) {
-                        Icon(
-                            imageVector = Icons.Default.FileOpen,
-                            contentDescription = stringResource(R.string.cd_import_pkpass),
-                            tint = if (isDark) Color.White else Color.Black,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
+                    Icon(
+                        imageVector = Icons.Default.FileOpen,
+                        contentDescription = stringResource(R.string.cd_import_pkpass),
+                        modifier = Modifier.size(20.dp)
+                    )
                 }
             }
         }
@@ -425,19 +450,13 @@ private fun AttachmentButton(
 ) {
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(
-                if (hasAttachment) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
-                else MaterialTheme.colorScheme.surfaceVariant
-            )
-            .border(
-                1.dp,
-                if (hasAttachment) MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
-                else Color.Transparent,
-                RoundedCornerShape(12.dp)
+                if (hasAttachment) MaterialTheme.colorScheme.primaryContainer
+                else MaterialTheme.colorScheme.surfaceContainerHigh
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -448,16 +467,16 @@ private fun AttachmentButton(
             Icon(
                 imageVector = if (hasAttachment) Icons.Default.Check else icon,
                 contentDescription = null,
-                tint = if (hasAttachment) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(16.dp)
+                tint = if (hasAttachment) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp)
             )
-            Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = label,
-                fontSize = 12.sp,
-                fontWeight = if (hasAttachment) FontWeight.Bold else FontWeight.Medium,
-                color = if (hasAttachment) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                maxLines = 1
+                style = MaterialTheme.typography.labelLarge,
+                color = if (hasAttachment) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
         if (hasAttachment) {
@@ -557,13 +576,16 @@ private fun rememberImagePicker(
     if (showSourceDialog) {
         AlertDialog(
             onDismissRequest = { showSourceDialog = false },
-            title = { Text(stringResource(R.string.attachment_image_source_title)) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.attachment_image_source_title), style = MaterialTheme.typography.headlineSmall) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainer)
                             .clickable {
                                 showSourceDialog = false
                                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
@@ -572,27 +594,28 @@ private fun rememberImagePicker(
                                     cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
                                 }
                             }
-                            .padding(horizontal = 12.dp, vertical = 12.dp),
+                            .padding(horizontal = 14.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.CameraAlt, contentDescription = null)
-                        Text(stringResource(R.string.attachment_take_photo))
+                        Icon(imageVector = Icons.Default.CameraAlt, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.attachment_take_photo), style = MaterialTheme.typography.bodyLarge)
                     }
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainer)
                             .clickable {
                                 showSourceDialog = false
                                 galleryLauncher.launch("image/*")
                             }
-                            .padding(horizontal = 12.dp, vertical = 12.dp),
+                            .padding(horizontal = 14.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.Image, contentDescription = null)
-                        Text(stringResource(R.string.attachment_choose_gallery))
+                        Icon(imageVector = Icons.Default.Image, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.attachment_choose_gallery), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
             },
@@ -608,6 +631,7 @@ private fun rememberImagePicker(
     return { showSourceDialog = true }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun AddWalletForm(
     editWallet: WalletCard? = null,
@@ -727,6 +751,17 @@ private fun AddWalletForm(
                     if (!enabled && number.length > 16) {
                         number = number.take(16)
                     }
+                },
+                thumbContent = if (allowLongNumber) {
+                    {
+                        Icon(
+                            imageVector = Icons.Default.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize)
+                        )
+                    }
+                } else {
+                    null
                 }
             )
         }
@@ -766,21 +801,11 @@ private fun AddWalletForm(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             for (net in networks) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (network == net) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                        .clickable { network = net }
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = net.uppercase(),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (network == net) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                ExpressiveOptionChip(
+                    label = net.uppercase(),
+                    selected = network == net,
+                    onClick = { network = net }
+                )
             }
         }
 
@@ -798,21 +823,11 @@ private fun AddWalletForm(
         ) {
             for ((value, label) in cardTypes) {
                 val isSelected = cardType == value
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                        .clickable { cardType = if (isSelected) null else value }
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = label,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                ExpressiveOptionChip(
+                    label = label,
+                    selected = isSelected,
+                    onClick = { cardType = if (isSelected) null else value }
+                )
             }
         }
 
@@ -861,21 +876,22 @@ private fun AddWalletForm(
                     )
                 }
             },
+            shapes = ButtonDefaults.shapes(),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(52.dp),
-            shape = RoundedCornerShape(16.dp),
+                .height(56.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ),
             enabled = name.isNotBlank() && number.isNotBlank() && expiry.isNotBlank()
         ) {
-            Text(stringResource(if (editWallet != null) R.string.action_update_card else R.string.action_save_card), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text(stringResource(if (editWallet != null) R.string.action_update_card else R.string.action_save_card), style = MaterialTheme.typography.labelLarge)
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun AddPassForm(
     editPass: PassCard? = null,
@@ -1175,21 +1191,11 @@ private fun AddPassForm(
                     "transit" -> stringResource(R.string.pass_cat_transit)
                     else -> stringResource(R.string.pass_cat_generic)
                 }
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (passType == pt) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                        .clickable { passType = pt }
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = label,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (passType == pt) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                ExpressiveOptionChip(
+                    label = label,
+                    selected = passType == pt,
+                    onClick = { passType = pt }
+                )
             }
         }
 
@@ -1276,15 +1282,11 @@ private fun AddPassForm(
                 )
                 Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("RAIL", "BUS", "SUBWAY", "TRAM", "FERRY").forEach { mode ->
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(if (transitType == mode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                                .clickable { transitType = mode }
-                                .padding(horizontal = 12.dp, vertical = 8.dp)
-                        ) {
-                            Text(transitLabels[mode] ?: mode, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = if (transitType == mode) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
-                        }
+                        ExpressiveOptionChip(
+                            label = transitLabels[mode] ?: mode,
+                            selected = transitType == mode,
+                            onClick = { transitType = mode }
+                        )
                     }
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1321,11 +1323,10 @@ private fun AddPassForm(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainer)
                     .clickable { showAdditionalInfo = !showAdditionalInfo }
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -1394,21 +1395,11 @@ private fun AddPassForm(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             for (fmt in formats) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (barcodeFormat == fmt) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                        .clickable { barcodeFormat = fmt }
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = fmt.replace("_", " "),
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (barcodeFormat == fmt) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                ExpressiveOptionChip(
+                    label = fmt.replace("_", " "),
+                    selected = barcodeFormat == fmt,
+                    onClick = { barcodeFormat = fmt }
+                )
             }
         }
 
@@ -1454,21 +1445,22 @@ private fun AddPassForm(
                     )
                 }
             },
+            shapes = ButtonDefaults.shapes(),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(52.dp),
-            shape = RoundedCornerShape(16.dp),
+                .height(56.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ),
             enabled = orgName.isNotBlank() && barcodeValue.isNotBlank()
         ) {
-            Text(stringResource(if (editPass != null) R.string.action_update_pass else R.string.action_save_pass), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text(stringResource(if (editPass != null) R.string.action_update_pass else R.string.action_save_pass), style = MaterialTheme.typography.labelLarge)
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun AddIdentityForm(
     editIdentity: IdentityCard? = null,
@@ -1554,21 +1546,11 @@ private fun AddIdentityForm(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             for (t in types) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (cardType == t) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                        .clickable { cardType = t }
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = typeLabels[t] ?: t,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (cardType == t) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                ExpressiveOptionChip(
+                    label = typeLabels[t] ?: t,
+                    selected = cardType == t,
+                    onClick = { cardType = t }
+                )
             }
         }
 
@@ -1612,17 +1594,17 @@ private fun AddIdentityForm(
                     )
                 }
             },
+            shapes = ButtonDefaults.shapes(),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(52.dp),
-            shape = RoundedCornerShape(16.dp),
+                .height(56.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ),
             enabled = name.isNotBlank() && value.isNotBlank()
         ) {
-            Text(stringResource(if (editIdentity != null) R.string.action_update_identity else R.string.action_save_identity), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text(stringResource(if (editIdentity != null) R.string.action_update_identity else R.string.action_save_identity), style = MaterialTheme.typography.labelLarge)
         }
     }
 }

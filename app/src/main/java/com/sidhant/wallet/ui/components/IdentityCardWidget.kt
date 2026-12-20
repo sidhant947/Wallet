@@ -48,7 +48,7 @@ fun IdentityCardWidget(
         IdentityStyleCache(base, light, cardSurfaceGradient(base, light), cardSurfaceRimBorder(light))
     }
     val inkColor = if (isLight) Color(0xFF09090B) else Color(0xFFFAFAFA)
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(28.dp)
 
     val maskedValue = if (identity.value.length > 4) {
         "••••  ${identity.value.takeLast(4)}"

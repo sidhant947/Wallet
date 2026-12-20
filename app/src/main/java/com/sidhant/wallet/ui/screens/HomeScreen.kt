@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Timeline
@@ -41,23 +43,30 @@ import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.ConfirmationNumber
 import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberSwipeToDismissBoxState
@@ -106,7 +115,7 @@ import com.sidhant.wallet.ui.theme.LightElevatedSurface
 import com.sidhant.wallet.ui.theme.LightSurface
 import com.sidhant.wallet.ui.theme.LightTextPrimary
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun HomeScreen(
     wallets: List<WalletCard>,
@@ -144,28 +153,40 @@ fun HomeScreen(
     val paymentsListState = rememberLazyListState()
     val passesListState = rememberLazyListState()
     val identitiesListState = rememberLazyListState()
-    val actionBg = if (isDark) DarkElevatedSurface else LightElevatedSurface
-    val actionTint = if (isDark) Color.White else LightTextPrimary
+
+    val topBarTitle = when (effectiveTab) {
+        0 -> stringResource(R.string.tab_payments)
+        1 -> stringResource(R.string.tab_passes)
+        else -> stringResource(R.string.tab_identity)
+    }
 
     pendingDelete?.let { (label, onConfirm) ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            containerColor = if (isDark) DarkCardSurface else LightSurface,
-            title = { Text(stringResource(R.string.delete_dialog_title), fontWeight = FontWeight.Bold) },
-            text = { Text(stringResource(R.string.delete_confirm_message, label)) },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = { Text(stringResource(R.string.delete_dialog_title), style = MaterialTheme.typography.headlineSmall) },
+            text = { Text(stringResource(R.string.delete_confirm_message, label), style = MaterialTheme.typography.bodyMedium) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         pendingDelete = null
                         onConfirm()
                     },
-                    colors = ButtonDefaults.textButtonColors(contentColor = ErrorRed)
+                    shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
                 ) {
                     Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) {
+                TextButton(
+                    onClick = { pendingDelete = null },
+                    shapes = ButtonDefaults.shapes()
+                ) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
@@ -173,131 +194,125 @@ fun HomeScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = {},
-                navigationIcon = {
-                    Box(
-                        modifier = Modifier
-                            .padding(start = 8.dp)
-                            .size(44.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        IconButton(
-                            onClick = {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/sidhant947/Wallet"))
-                                context.startActivity(intent)
-                            }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Star,
-                                contentDescription = stringResource(R.string.cd_github),
-                                tint = AccentAmber,
-                                modifier = Modifier.size(22.dp)
-                            )
-                        }
-                    }
+                title = {
+                    Text(
+                        text = topBarTitle,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
                 },
                 actions = {
-                    Box(
-                        modifier = Modifier
-                            .padding(end = 8.dp)
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(actionBg),
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = {
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/sidhant947/Wallet"))
+                            context.startActivity(intent)
+                        },
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = AccentAmber
+                        )
                     ) {
-                        IconButton(onClick = onOpenSettings) {
-                            Icon(
-                                imageVector = Icons.Default.Settings,
-                                contentDescription = stringResource(R.string.cd_settings),
-                                tint = actionTint,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = stringResource(R.string.cd_github),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(6.dp))
+                    FilledTonalIconButton(
+                        onClick = onOpenSettings,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        ),
+                        modifier = Modifier.padding(end = 8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = stringResource(R.string.cd_settings),
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
+                    containerColor = MaterialTheme.colorScheme.background,
+                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
                 )
             )
         },
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { onAddCard(effectiveTab) },
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-                shape = RoundedCornerShape(16.dp)
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                shape = RoundedCornerShape(20.dp)
             ) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.cd_add))
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.cd_add), modifier = Modifier.size(26.dp))
             }
         },
         bottomBar = {
             if (!paymentCardsOnly) {
-                Column {
-                    HorizontalDivider(
-                        thickness = 0.5.dp,
-                        color = if (isDark) DarkBorder else LightBorder
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    tonalElevation = 0.dp
+                ) {
+                    NavigationBarItem(
+                        selected = effectiveTab == 0,
+                        onClick = { onTabSelected(0) },
+                        icon = {
+                            Icon(
+                                imageVector = if (effectiveTab == 0) Icons.Filled.CreditCard else Icons.Outlined.CreditCard,
+                                contentDescription = stringResource(R.string.tab_payments)
+                            )
+                        },
+                        label = { Text(stringResource(R.string.tab_payments), style = MaterialTheme.typography.labelMedium) },
+                        colors = NavigationBarItemDefaults.colors(
+                            indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                            selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     )
-                    NavigationBar(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        tonalElevation = 0.dp
-                    ) {
-                        NavigationBarItem(
-                            selected = effectiveTab == 0,
-                            onClick = { onTabSelected(0) },
-                            icon = {
-                                Icon(
-                                    imageVector = if (effectiveTab == 0) Icons.Filled.CreditCard else Icons.Outlined.CreditCard,
-                                    contentDescription = stringResource(R.string.tab_payments)
-                                )
-                            },
-                            label = { Text(stringResource(R.string.tab_payments)) },
-                            colors = NavigationBarItemDefaults.colors(
-                                indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    NavigationBarItem(
+                        selected = effectiveTab == 1,
+                        onClick = { onTabSelected(1) },
+                        icon = {
+                            Icon(
+                                imageVector = if (effectiveTab == 1) Icons.Filled.ConfirmationNumber else Icons.Outlined.ConfirmationNumber,
+                                contentDescription = stringResource(R.string.tab_passes)
                             )
+                        },
+                        label = { Text(stringResource(R.string.tab_passes), style = MaterialTheme.typography.labelMedium) },
+                        colors = NavigationBarItemDefaults.colors(
+                            indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                            selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        NavigationBarItem(
-                            selected = effectiveTab == 1,
-                            onClick = { onTabSelected(1) },
-                            icon = {
-                                Icon(
-                                    imageVector = if (effectiveTab == 1) Icons.Filled.ConfirmationNumber else Icons.Outlined.ConfirmationNumber,
-                                    contentDescription = stringResource(R.string.tab_passes)
-                                )
-                            },
-                            label = { Text(stringResource(R.string.tab_passes)) },
-                            colors = NavigationBarItemDefaults.colors(
-                                indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    )
+                    NavigationBarItem(
+                        selected = effectiveTab == 2,
+                        onClick = { onTabSelected(2) },
+                        icon = {
+                            Icon(
+                                imageVector = if (effectiveTab == 2) Icons.Filled.Badge else Icons.Outlined.Badge,
+                                contentDescription = stringResource(R.string.tab_identity)
                             )
+                        },
+                        label = { Text(stringResource(R.string.tab_identity), style = MaterialTheme.typography.labelMedium) },
+                        colors = NavigationBarItemDefaults.colors(
+                            indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                            selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        NavigationBarItem(
-                            selected = effectiveTab == 2,
-                            onClick = { onTabSelected(2) },
-                            icon = {
-                                Icon(
-                                    imageVector = if (effectiveTab == 2) Icons.Filled.Badge else Icons.Outlined.Badge,
-                                    contentDescription = stringResource(R.string.tab_identity)
-                                )
-                            },
-                            label = { Text(stringResource(R.string.tab_identity)) },
-                            colors = NavigationBarItemDefaults.colors(
-                                indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                            )
-                        )
-                    }
+                    )
                 }
             }
         }
@@ -475,31 +490,23 @@ fun HomeScreen(
                                         modifier = Modifier.weight(1f)
                                     )
 
-                                    Box(
-                                        modifier = Modifier
-                                            .size(50.dp)
-                                            .clip(RoundedCornerShape(14.dp))
-                                            .background(
-                                                if (isTimelineSort) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
-                                                else if (isDark) DarkCardSurface else LightSurface
-                                            )
-                                            .border(
-                                                width = 1.dp,
-                                                color = if (isTimelineSort) MaterialTheme.colorScheme.primary.copy(alpha = 0.40f)
-                                                else if (isDark) DarkBorder else LightBorder,
-                                                shape = RoundedCornerShape(14.dp)
-                                            ),
-                                        contentAlignment = Alignment.Center
+                                    FilledTonalIconToggleButton(
+                                        checked = isTimelineSort,
+                                        onCheckedChange = { isTimelineSort = it },
+                                        modifier = Modifier.size(52.dp),
+                                        shape = if (isTimelineSort) RoundedCornerShape(16.dp) else CircleShape,
+                                        colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
+                                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                        )
                                     ) {
-                                        IconButton(onClick = { isTimelineSort = !isTimelineSort }) {
-                                            Icon(
-                                                imageVector = Icons.Default.Timeline,
-                                                contentDescription = stringResource(R.string.cd_timeline),
-                                                tint = if (isTimelineSort) MaterialTheme.colorScheme.primary
-                                                else if (isDark) Color.White.copy(alpha = 0.70f) else Color.Black.copy(alpha = 0.54f),
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                        }
+                                        Icon(
+                                            imageVector = Icons.Default.Timeline,
+                                            contentDescription = stringResource(R.string.cd_timeline),
+                                            modifier = Modifier.size(22.dp)
+                                        )
                                     }
                                 }
 
@@ -777,6 +784,8 @@ private fun SwipeableCardContainer(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
+                            .clip(RoundedCornerShape(28.dp))
+                            .background(MaterialTheme.colorScheme.errorContainer)
                             .padding(horizontal = 24.dp),
                         contentAlignment = Alignment.CenterStart
                     ) {
@@ -786,24 +795,24 @@ private fun SwipeableCardContainer(
                             Icon(
                                 imageVector = Icons.Default.DeleteOutline,
                                 contentDescription = stringResource(R.string.action_delete),
-                                tint = ErrorRed,
+                                tint = MaterialTheme.colorScheme.onErrorContainer,
                                 modifier = Modifier.size(22.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = stringResource(R.string.action_delete),
-                                color = ErrorRed,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Medium
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                style = MaterialTheme.typography.labelLarge
                             )
                         }
                     }
                 }
                 SwipeToDismissBoxValue.EndToStart -> {
-                    val editTint = MaterialTheme.colorScheme.onBackground
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
+                            .clip(RoundedCornerShape(28.dp))
+                            .background(MaterialTheme.colorScheme.secondaryContainer)
                             .padding(horizontal = 24.dp),
                         contentAlignment = Alignment.CenterEnd
                     ) {
@@ -812,15 +821,14 @@ private fun SwipeableCardContainer(
                         ) {
                             Text(
                                 text = stringResource(R.string.action_edit),
-                                color = editTint,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Medium
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                style = MaterialTheme.typography.labelLarge
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Icon(
                                 imageVector = Icons.Default.Edit,
                                 contentDescription = stringResource(R.string.action_edit),
-                                tint = editTint,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -844,26 +852,27 @@ fun SearchBarBox(
     isDark: Boolean,
     modifier: Modifier = Modifier
 ) {
-    Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (isDark) DarkCardSurface else LightSurface)
-            .border(
-                width = 1.dp,
-                color = if (isDark) DarkBorder else LightBorder,
-                shape = RoundedCornerShape(16.dp)
-            )
+    Surface(
+        modifier = modifier,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
         TextField(
             value = query,
             onValueChange = onQueryChange,
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp)
+                )
+            },
             placeholder = {
                 Text(
                     text = hint,
-                    style = TextStyle(
-                        color = if (isDark) Color.White.copy(alpha = 0.38f) else Color.Black.copy(alpha = 0.38f),
-                        fontSize = 14.sp
-                    )
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             },
             trailingIcon = {
@@ -872,15 +881,14 @@ fun SearchBarBox(
                         Icon(
                             imageVector = Icons.Default.Clear,
                             contentDescription = stringResource(R.string.cd_clear),
-                            tint = if (isDark) Color.White.copy(alpha = 0.54f) else Color.Black.copy(alpha = 0.45f)
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
             },
             singleLine = true,
-            textStyle = TextStyle(
-                color = if (isDark) Color.White else Color.Black,
-                fontSize = 14.sp
+            textStyle = MaterialTheme.typography.bodyMedium.copy(
+                color = MaterialTheme.colorScheme.onSurface
             ),
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = Color.Transparent,
@@ -894,6 +902,7 @@ fun SearchBarBox(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FilterSegmentChip(
     label: String,
@@ -901,37 +910,21 @@ fun FilterSegmentChip(
     onClick: () -> Unit,
     isDark: Boolean
 ) {
-    val bg = if (isSelected) {
-        MaterialTheme.colorScheme.primary
-    } else {
-        if (isDark) DarkElevatedSurface else LightSurface
-    }
-    val textColor = if (isSelected) {
-        MaterialTheme.colorScheme.onPrimary
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
-    val borderColor = if (isSelected) {
-        Color.Transparent
-    } else {
-        if (isDark) DarkBorder else LightBorder
-    }
-
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
-            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
-            .background(bg)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        contentAlignment = Alignment.Center
+    ToggleButton(
+        checked = isSelected,
+        onCheckedChange = { onClick() },
+        shapes = ToggleButtonDefaults.shapesFor(ButtonDefaults.MinHeight),
+        colors = ToggleButtonDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        )
     ) {
         Text(
             text = label,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-            color = textColor,
-            letterSpacing = 0.6.sp
+            style = MaterialTheme.typography.labelMedium,
+            letterSpacing = 0.4.sp
         )
     }
 }
@@ -950,20 +943,26 @@ fun EmptyStateView(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(32.dp)
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(80.dp),
-                tint = if (isDark) Color.White.copy(alpha = 0.24f) else Color.Black.copy(alpha = 0.26f)
-            )
+            Surface(
+                modifier = Modifier.size(96.dp),
+                shape = RoundedCornerShape(32.dp),
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(44.dp)
+                    )
+                }
+            }
             Spacer(modifier = Modifier.height(20.dp))
             Text(
                 text = message,
                 textAlign = TextAlign.Center,
-                fontSize = 14.sp,
-                color = if (isDark) Color.White.copy(alpha = 0.54f) else Color.Black.copy(alpha = 0.45f),
-                fontWeight = FontWeight.Normal,
-                lineHeight = 20.sp
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

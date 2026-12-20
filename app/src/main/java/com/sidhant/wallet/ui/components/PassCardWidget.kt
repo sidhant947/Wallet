@@ -163,7 +163,7 @@ fun PassCardWidget(
 
     val isRedeemed = pass.fields?.get("isRedeemed") == true
     val typeKey = pass.type.lowercase()
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(28.dp)
     val isSquareBarcode = remember(pass.barcodeFormat) {
         BarcodeUtils.isSquareFormat(pass.barcodeFormat)
     }
@@ -199,10 +199,11 @@ fun PassCardWidget(
         }
     }
 
+    val barcodeEncoding = pass.fields?.get("barcodeEncoding")?.toString()
     val barcodeW = if (isSquareBarcode) 320 else 480
     val barcodeH = if (isSquareBarcode) 320 else 180
-    val barcodeCacheKey = "bc:${pass.barcodeFormat}:${pass.barcodeValue}:${barcodeW}x${barcodeH}"
-    LaunchedEffect(showBarcode, pass.barcodeValue, pass.barcodeFormat) {
+    val barcodeCacheKey = "bc:${pass.barcodeFormat}:${barcodeEncoding.orEmpty()}:${pass.barcodeValue}:${barcodeW}x${barcodeH}"
+    LaunchedEffect(showBarcode, pass.barcodeValue, pass.barcodeFormat, barcodeEncoding) {
         if (showBarcode) {
             val cached = passBitmapCache.get(barcodeCacheKey)
             if (cached != null) {
@@ -215,7 +216,8 @@ fun PassCardWidget(
                         width = barcodeW,
                         height = barcodeH,
                         foregroundColor = android.graphics.Color.BLACK,
-                        backgroundColor = android.graphics.Color.WHITE
+                        backgroundColor = android.graphics.Color.WHITE,
+                        encoding = barcodeEncoding
                     )?.also { bmp ->
                         passBitmapCache.put(barcodeCacheKey, bmp)
                     }
@@ -595,7 +597,7 @@ private fun collectPassMetadata(pass: PassCard, typeKey: String): List<Pair<Stri
                 pass.fields
                     ?.entries
                     ?.filter {
-                        it.key !in setOf("pdfPath", "isRedeemed", "logoImagePath") &&
+                        it.key !in setOf("pdfPath", "isRedeemed", "logoImagePath", "barcodeEncoding") &&
                             it.value != null &&
                             it.value.toString().isNotBlank()
                     }

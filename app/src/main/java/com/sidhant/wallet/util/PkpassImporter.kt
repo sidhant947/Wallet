@@ -81,6 +81,7 @@ object PkpassImporter {
                 ?: "PKPASS"
             val barcodeFormat = mapBarcodeFormat(barcodeObj?.optString("format"))
             val barcodeAltText = barcodeObj?.optString("altText")?.takeIf { it.isNotBlank() }
+            val barcodeEncoding = barcodeObj?.optString("messageEncoding")?.takeIf { it.isNotBlank() }
 
             val orgName = json.optString("organizationName").takeIf { it.isNotBlank() }
                 ?: json.optString("description").takeIf { it.isNotBlank() }
@@ -113,6 +114,9 @@ object PkpassImporter {
             val logoPath = (logoBytes ?: iconBytes)?.let { AttachmentUtils.saveBytes(context, it, crypto) }
             if (logoPath != null) {
                 fields["logoImagePath"] = logoPath
+            }
+            if (barcodeEncoding != null) {
+                fields["barcodeEncoding"] = barcodeEncoding
             }
 
             PassCard(
