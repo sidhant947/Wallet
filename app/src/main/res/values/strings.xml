@@ -88,6 +88,8 @@
     <string name="section_startup_layout">Startup &amp; Layout</string>
     <string name="setting_auth_screen">Authentication Screen</string>
     <string name="setting_auth_subtitle">Require biometrics when app starts</string>
+    <string name="setting_screen_protection">Screen Protection</string>
+    <string name="setting_screen_protection_subtitle">Block screenshots and hide content in recents</string>
     <string name="setting_default_screen">Default Screen</string>
     <string name="setting_payment_cards_only">Payment Cards Only</string>
     <string name="setting_payment_cards_only_subtitle">Hide passes and identity tabs</string>
@@ -155,6 +157,7 @@
     <string name="section_pass_color">PASS COLOR</string>
     <string name="section_pass_type">PASS TYPE</string>
     <string name="section_barcode_format">BARCODE FORMAT</string>
+    <string name="section_barcode_encoding">BARCODE ENCODING</string>
     <string name="section_id_card_type">ID CARD TYPE</string>
 
     <string name="detail_cardholder">Cardholder</string>

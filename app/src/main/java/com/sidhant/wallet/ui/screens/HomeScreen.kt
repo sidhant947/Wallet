@@ -324,7 +324,7 @@ fun HomeScreen(
         ) {
             when (effectiveTab) {
                 0 -> {
-                    val networks = listOf("all", "visa", "mastercard", "rupay", "amex", "discover", "unionpay")
+                    val networks = listOf("all", "visa", "mastercard", "rupay", "amex", "discover", "unionpay", "carte bancaire", "girocard")
                     val availableNetworks = remember(wallets) {
                         networks.filter { net ->
                             net == "all" || wallets.any { it.network?.equals(net, ignoreCase = true) == true }

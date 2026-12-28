@@ -99,6 +99,7 @@ import com.sidhant.wallet.ui.theme.DarkBackground
 import com.sidhant.wallet.ui.theme.DarkElevatedSurface
 import com.sidhant.wallet.ui.theme.LightElevatedSurface
 import com.sidhant.wallet.util.AttachmentUtils
+import com.sidhant.wallet.util.BarcodeUtils
 import com.sidhant.wallet.util.PkpassImporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -667,7 +668,7 @@ private fun AddWalletForm(
         pdfName = name ?: "Card Document.pdf"
     }
 
-    val networks = listOf("visa", "mastercard", "rupay", "amex", "discover", "unionpay")
+    val networks = listOf("visa", "mastercard", "rupay", "amex", "discover", "unionpay", "carte bancaire", "girocard")
 
     fun detectNetwork(num: String): String? {
         val clean = num.replace(" ", "")
@@ -908,6 +909,7 @@ private fun AddPassForm(
     var passType by remember { mutableStateOf(editPass?.type ?: "generic") }
     var transitType by remember { mutableStateOf(editPass?.transitType ?: "RAIL") }
     var barcodeFormat by remember { mutableStateOf(editPass?.barcodeFormat ?: "QR_CODE") }
+    var barcodeEncoding by remember { mutableStateOf(BarcodeUtils.resolveCharset(editPass?.fields?.get("barcodeEncoding")?.toString())) }
     var selectedColor by remember { mutableStateOf(editPass?.backgroundColor ?: "") }
 
     fun initField(vararg keys: String): String {
@@ -987,6 +989,11 @@ private fun AddPassForm(
     fun buildPassFields(): Map<String, Any?>? {
         val map = (editPass?.fields?.toMutableMap() ?: mutableMapOf()).apply {
             if (pdfPath != null) put("pdfPath", pdfPath) else remove("pdfPath")
+            if (BarcodeUtils.isSquareFormat(barcodeFormat) && barcodeEncoding != "UTF-8") {
+                put("barcodeEncoding", barcodeEncoding)
+            } else {
+                remove("barcodeEncoding")
+            }
             when (passType) {
                 "boardingPass" -> {
                     putOrRemove("origin", origin)
@@ -1400,6 +1407,27 @@ private fun AddPassForm(
                     selected = barcodeFormat == fmt,
                     onClick = { barcodeFormat = fmt }
                 )
+            }
+        }
+
+        if (BarcodeUtils.isSquareFormat(barcodeFormat)) {
+            Text(stringResource(R.string.section_barcode_encoding), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val encodings = remember(barcodeEncoding) {
+                (listOf("UTF-8", "ISO-8859-1") + barcodeEncoding).distinct()
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                for (enc in encodings) {
+                    ExpressiveOptionChip(
+                        label = enc,
+                        selected = barcodeEncoding == enc,
+                        onClick = { barcodeEncoding = enc }
+                    )
+                }
             }
         }
 

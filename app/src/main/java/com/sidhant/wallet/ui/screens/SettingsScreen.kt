@@ -49,6 +49,7 @@ import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.TextFields
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -105,6 +106,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun SettingsScreen(
     requireBiometric: Boolean,
+    screenProtection: Boolean,
     themeMode: String,
     useSystemFont: Boolean,
     showPassBarcode: Boolean,
@@ -114,6 +116,7 @@ fun SettingsScreen(
     backupManager: BackupManager,
     onBack: () -> Unit,
     onBiometricToggle: (Boolean) -> Unit,
+    onScreenProtectionToggle: (Boolean) -> Unit,
     onThemeChange: (String) -> Unit,
     onSystemFontToggle: (Boolean) -> Unit,
     onShowPassBarcodeToggle: (Boolean) -> Unit,
@@ -580,7 +583,7 @@ fun SettingsScreen(
                 icon = Icons.Default.RocketLaunch,
                 isDark = isDark
             ) {
-                val itemCount = if (!paymentCardsOnly) 3 else 2
+                val itemCount = if (!paymentCardsOnly) 4 else 3
                 LiquidGlassTile(
                     icon = Icons.Default.Shield,
                     title = stringResource(R.string.setting_auth_screen),
@@ -596,6 +599,20 @@ fun SettingsScreen(
                     count = itemCount
                 )
                 LiquidGlassTile(
+                    icon = Icons.Default.VisibilityOff,
+                    title = stringResource(R.string.setting_screen_protection),
+                    subtitle = stringResource(R.string.setting_screen_protection_subtitle),
+                    trailing = {
+                        ExpressiveSwitch(
+                            checked = screenProtection,
+                            onCheckedChange = onScreenProtectionToggle
+                        )
+                    },
+                    isDark = isDark,
+                    index = 1,
+                    count = itemCount
+                )
+                LiquidGlassTile(
                     icon = Icons.Default.CreditCard,
                     title = stringResource(R.string.setting_payment_cards_only),
                     subtitle = stringResource(R.string.setting_payment_cards_only_subtitle),
@@ -606,7 +623,7 @@ fun SettingsScreen(
                         )
                     },
                     isDark = isDark,
-                    index = 1,
+                    index = 2,
                     count = itemCount
                 )
                 if (!paymentCardsOnly) {
@@ -621,7 +638,7 @@ fun SettingsScreen(
                         subtitle = defaultTabLabel,
                         onTap = { showDefaultTabDialog = true },
                         isDark = isDark,
-                        index = 2,
+                        index = 3,
                         count = itemCount
                     )
                 }

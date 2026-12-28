@@ -155,10 +155,6 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         handleIncomingIntent(intent)
-        window.setFlags(
-            WindowManager.LayoutParams.FLAG_SECURE,
-            WindowManager.LayoutParams.FLAG_SECURE
-        )
         enableEdgeToEdge()
 
         val appContext = applicationContext
@@ -184,6 +180,7 @@ class MainActivity : FragmentActivity() {
             var themeMode by remember { mutableStateOf(prefs.getString("theme_mode", "system") ?: "system") }
             var languageCode by remember { mutableStateOf(prefs.getString("app_language", LocaleHelper.SYSTEM_DEFAULT) ?: LocaleHelper.SYSTEM_DEFAULT) }
             var biometricEnabled by remember { mutableStateOf(requireBiometric) }
+            var screenProtection by remember { mutableStateOf(prefs.getBoolean("screen_protection", true)) }
             var defaultHomeTab by remember { mutableIntStateOf(initialDefaultTab) }
             var useSystemFont by remember { mutableStateOf(prefs.getBoolean("use_system_font", false)) }
             var showPassBarcode by remember { mutableStateOf(prefs.getBoolean("show_pass_barcode", false)) }
@@ -203,6 +200,15 @@ class MainActivity : FragmentActivity() {
                 onDispose {
                     lifecycleOwner.lifecycle.removeObserver(observer)
                 }
+            }
+
+            DisposableEffect(screenProtection) {
+                if (screenProtection) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
+                onDispose {}
             }
 
             val darkTheme = when (themeMode) {
@@ -271,6 +277,7 @@ class MainActivity : FragmentActivity() {
                                     crypto = readyDeps.first,
                                     backupManager = readyDeps.third,
                                     requireBiometric = biometricEnabled,
+                                    screenProtection = screenProtection,
                                     themeMode = themeMode,
                                     useSystemFont = useSystemFont,
                                     showPassBarcode = showPassBarcode,
@@ -283,6 +290,10 @@ class MainActivity : FragmentActivity() {
                                     onBiometricToggle = { enabled ->
                                         biometricEnabled = enabled
                                         prefs.edit().putBoolean("require_biometric", enabled).apply()
+                                    },
+                                    onScreenProtectionToggle = { enabled ->
+                                        screenProtection = enabled
+                                        prefs.edit().putBoolean("screen_protection", enabled).apply()
                                     },
                                     onThemeChange = { mode ->
                                         themeMode = mode
@@ -422,6 +433,7 @@ fun MainAppContent(
     crypto: CryptoManager,
     backupManager: BackupManager,
     requireBiometric: Boolean,
+    screenProtection: Boolean,
     themeMode: String,
     useSystemFont: Boolean,
     showPassBarcode: Boolean,
@@ -432,6 +444,7 @@ fun MainAppContent(
     pendingImport: PendingPassImport?,
     onClearPendingImport: () -> Unit,
     onBiometricToggle: (Boolean) -> Unit,
+    onScreenProtectionToggle: (Boolean) -> Unit,
     onThemeChange: (String) -> Unit,
     onSystemFontToggle: (Boolean) -> Unit,
     onShowPassBarcodeToggle: (Boolean) -> Unit,
@@ -787,6 +800,7 @@ fun MainAppContent(
         is Screen.Settings -> {
             SettingsScreen(
                 requireBiometric = requireBiometric,
+                screenProtection = screenProtection,
                 themeMode = themeMode,
                 useSystemFont = useSystemFont,
                 showPassBarcode = showPassBarcode,
@@ -796,6 +810,7 @@ fun MainAppContent(
                 backupManager = backupManager,
                 onBack = { navigateBack() },
                 onBiometricToggle = onBiometricToggle,
+                onScreenProtectionToggle = onScreenProtectionToggle,
                 onThemeChange = onThemeChange,
                 onSystemFontToggle = onSystemFontToggle,
                 onShowPassBarcodeToggle = onShowPassBarcodeToggle,
